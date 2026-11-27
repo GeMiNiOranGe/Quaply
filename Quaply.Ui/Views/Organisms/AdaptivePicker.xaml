@@ -1,0 +1,104 @@
+<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:atoms="clr-namespace:Quaply.Ui.Views.Atoms"
+  xmlns:converters="clr-namespace:Quaply.Ui.Converters"
+  xmlns:layout="clr-namespace:Quaply.Ui.AttachedProperties"
+  xmlns:molecules="clr-namespace:Quaply.Ui.Views.Molecules"
+  xmlns:organisms="clr-namespace:Quaply.Ui.Views.Organisms"
+  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+  <!--
+    Menu auto-generated from ItemsSource. DataContext = AdaptivePicker
+    (inherited from PlacementTarget).
+  -->
+  <ContextMenu
+    x:Key="AdaptivePickerMenu"
+    x:Shared="False"
+    ItemTemplate="{Binding ItemTemplate}"
+    ItemsSource="{Binding ItemsSource}"
+    Placement="Bottom">
+    <ContextMenu.ItemContainerStyle>
+      <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="MenuItem">
+        <Setter Property="Command" Value="{x:Static organisms:AdaptivePicker.SelectItemCommand}" />
+        <Setter Property="CommandParameter" Value="{Binding}" />
+        <Setter Property="CommandTarget" Value="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+        <Setter Property="IsCheckable" Value="True" />
+        <Setter Property="IsChecked">
+          <Setter.Value>
+            <MultiBinding Converter="{converters:EnumEqualityConverter}" Mode="OneWay">
+              <Binding Path="DataContext.SelectedValue" RelativeSource="{RelativeSource AncestorType=ContextMenu}" />
+              <Binding />
+            </MultiBinding>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ContextMenu.ItemContainerStyle>
+  </ContextMenu>
+
+  <Style TargetType="{x:Type organisms:AdaptivePicker}">
+    <!--
+      Default behavior when the Page does not have an ExpandedTemplate set
+      (a local value will override this)
+    -->
+    <Setter Property="ExpandedTemplate">
+      <Setter.Value>
+        <DataTemplate>
+          <molecules:LabeledComboBox
+            ComboBoxMinWidth="{Binding ComboBoxMinWidth}"
+            ItemTemplate="{Binding ItemTemplate}"
+            ItemsSource="{Binding ItemsSource}"
+            Label="{Binding Label}"
+            SelectedItem="{Binding SelectedValue, Mode=TwoWay}" />
+        </DataTemplate>
+      </Setter.Value>
+    </Setter>
+
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type organisms:AdaptivePicker}">
+          <ControlTemplate.Resources>
+            <DataTemplate x:Key="MediumTemplate">
+              <ui:DropDownButton
+                MinWidth="{Binding MediumMinWidth}"
+                Padding="8,6"
+                HorizontalContentAlignment="Stretch"
+                Background="Transparent"
+                Flyout="{StaticResource AdaptivePickerMenu}"
+                Icon="{Binding Icon}"
+                ToolTip="{Binding ButtonToolTip}">
+                <!--
+                  ContentPresenter sets its own DataContext to Content,
+                  so read the picker from the parent button instead.
+                -->
+                <ContentPresenter Content="{Binding DataContext.SelectedValue, RelativeSource={RelativeSource AncestorType=ui:DropDownButton}}" ContentTemplate="{Binding DataContext.ItemTemplate, RelativeSource={RelativeSource AncestorType=ui:DropDownButton}}" />
+              </ui:DropDownButton>
+            </DataTemplate>
+
+            <DataTemplate x:Key="CompactTemplate">
+              <ui:Button
+                MinWidth="{Binding CompactMinWidth}"
+                Padding="8,6"
+                HorizontalContentAlignment="Left"
+                layout:ContextMenuBehavior.OpenOnClick="True"
+                Appearance="Transparent"
+                Content="{Binding SelectedValue}"
+                ContentTemplate="{Binding ItemTemplate}"
+                ContextMenu="{StaticResource AdaptivePickerMenu}"
+                Icon="{Binding Icon}"
+                ToolTip="{Binding ButtonToolTip}" />
+            </DataTemplate>
+          </ControlTemplate.Resources>
+
+          <atoms:AdaptiveContent
+            Breakpoints="{Binding Breakpoints, RelativeSource={RelativeSource TemplatedParent}}"
+            Compact="{StaticResource CompactTemplate}"
+            Content="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+            ContentTemplate="{StaticResource CompactTemplate}"
+            Expanded="{TemplateBinding ExpandedTemplate}"
+            Medium="{StaticResource MediumTemplate}"
+            ReferenceWidth="{TemplateBinding ReferenceWidth}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

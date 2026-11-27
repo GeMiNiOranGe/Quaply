@@ -49,61 +49,26 @@
       <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </Style>
 
-    <ContextMenu
-      x:Key="DateRangeMenu"
-      x:Shared="False"
-      ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
-      Placement="Bottom">
-      <ContextMenu.ItemContainerStyle>
-        <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="MenuItem">
-          <Setter Property="Command" Value="{Binding Data.SetDateRangeCommand, Source={StaticResource ProfileRecoveryPageProxy}}" />
+    <DataTemplate x:Key="EnumNameTemplate">
+      <TextBlock Text="{Binding Converter={converters:EnumDisplayNameConverter}}" />
+    </DataTemplate>
 
-          <Setter Property="CommandParameter" Value="{Binding}" />
+    <DataTemplate x:Key="SegmentedExpandedTemplate">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock
+          Margin="0,0,8,0"
+          VerticalAlignment="Center"
+          Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+          Text="{Binding Label}" />
 
-          <Setter Property="Header" Value="{Binding Converter={converters:EnumDisplayNameConverter}}" />
-
-          <Setter Property="IsCheckable" Value="True" />
-
-          <Setter Property="IsChecked">
-            <Setter.Value>
-              <MultiBinding Converter="{converters:EnumEqualityConverter}" Mode="OneWay">
-                <Binding Path="Data.SelectedDateRange" Source="{StaticResource ProfileRecoveryPageProxy}" />
-
-                <Binding />
-              </MultiBinding>
-            </Setter.Value>
-          </Setter>
-        </Style>
-      </ContextMenu.ItemContainerStyle>
-    </ContextMenu>
-
-    <ContextMenu
-      x:Key="SortFieldMenu"
-      x:Shared="False"
-      ItemsSource="{markup:EnumBindingSource {x:Type queryingProfiles:DeletedProfileSortField}}"
-      Placement="Bottom">
-      <ContextMenu.ItemContainerStyle>
-        <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="MenuItem">
-          <Setter Property="Command" Value="{Binding Data.SetSortFieldCommand, Source={StaticResource ProfileRecoveryPageProxy}}" />
-
-          <Setter Property="CommandParameter" Value="{Binding}" />
-
-          <Setter Property="Header" Value="{Binding Converter={converters:EnumDisplayNameConverter}}" />
-
-          <Setter Property="IsCheckable" Value="True" />
-
-          <Setter Property="IsChecked">
-            <Setter.Value>
-              <MultiBinding Converter="{converters:EnumEqualityConverter}" Mode="OneWay">
-                <Binding Path="Data.SortField" Source="{StaticResource ProfileRecoveryPageProxy}" />
-
-                <Binding />
-              </MultiBinding>
-            </Setter.Value>
-          </Setter>
-        </Style>
-      </ContextMenu.ItemContainerStyle>
-    </ContextMenu>
+        <molecules:SegmentedButton
+          Appearance="Transparent"
+          ItemTemplate="{Binding ItemTemplate}"
+          ItemsSource="{Binding ItemsSource}"
+          SelectedAppearance="Secondary"
+          SelectedValue="{Binding SelectedValue, Mode=TwoWay}" />
+      </StackPanel>
+    </DataTemplate>
   </UserControl.Resources>
 
   <Grid MaxWidth="{StaticResource PageMaxWidthTable}" Margin="24,16">
@@ -185,61 +150,18 @@
 
               <StackPanel Grid.Column="2" Orientation="Horizontal">
                 <!--  Filter: scoping the current view, not an action  -->
-                <atoms:AdaptiveContent Breakpoints="0;720;1120" ReferenceWidth="{Binding ActualWidth, ElementName=listCardGrid}">
-                  <atoms:AdaptiveContent.Expanded>
-                    <DataTemplate>
-                      <StackPanel Orientation="Horizontal">
-                        <TextBlock
-                          Margin="0,0,8,0"
-                          VerticalAlignment="Center"
-                          Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                          Text="Deleted" />
-
-                        <molecules:SegmentedButton
-                          Appearance="Transparent"
-                          ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
-                          SelectedAppearance="Secondary"
-                          SelectedValue="{Binding SelectedDateRange}">
-                          <molecules:SegmentedButton.ItemTemplate>
-                            <DataTemplate>
-                              <TextBlock Text="{Binding Converter={converters:EnumDisplayNameConverter}}" />
-                            </DataTemplate>
-                          </molecules:SegmentedButton.ItemTemplate>
-                        </molecules:SegmentedButton>
-                      </StackPanel>
-                    </DataTemplate>
-                  </atoms:AdaptiveContent.Expanded>
-
-                  <atoms:AdaptiveContent.Medium>
-                    <DataTemplate>
-                      <ui:DropDownButton
-                        MinWidth="136"
-                        Padding="8,6"
-                        HorizontalContentAlignment="Stretch"
-                        layout:ContextMenuBehavior.OpenOnClick="True"
-                        Background="Transparent"
-                        Content="{Binding SelectedDateRange, Converter={converters:EnumDisplayNameConverter}}"
-                        ContextMenu="{StaticResource DateRangeMenu}"
-                        Icon="{ui:SymbolIcon Filter24}"
-                        ToolTip="Filter by deleted date" />
-                    </DataTemplate>
-                  </atoms:AdaptiveContent.Medium>
-
-                  <atoms:AdaptiveContent.Compact>
-                    <DataTemplate>
-                      <ui:Button
-                        MinWidth="120"
-                        Padding="8,6"
-                        HorizontalContentAlignment="Left"
-                        layout:ContextMenuBehavior.OpenOnClick="True"
-                        Appearance="Transparent"
-                        Content="{Binding SelectedDateRange, Converter={converters:EnumDisplayNameConverter}}"
-                        ContextMenu="{StaticResource DateRangeMenu}"
-                        Icon="{ui:SymbolIcon Filter24}"
-                        ToolTip="Filter by deleted date" />
-                    </DataTemplate>
-                  </atoms:AdaptiveContent.Compact>
-                </atoms:AdaptiveContent>
+                <organisms:AdaptivePicker
+                  Breakpoints="0;720;1120"
+                  ButtonToolTip="Filter by deleted date"
+                  CompactMinWidth="120"
+                  ExpandedTemplate="{StaticResource SegmentedExpandedTemplate}"
+                  Icon="{ui:SymbolIcon Filter16}"
+                  ItemTemplate="{StaticResource EnumNameTemplate}"
+                  ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
+                  Label="Deleted"
+                  MediumMinWidth="136"
+                  ReferenceWidth="{Binding ActualWidth, ElementName=listCardGrid}"
+                  SelectedValue="{Binding SelectedDateRange}" />
 
                 <ui:Button
                   Margin="8,0,0,0"
@@ -251,56 +173,19 @@
                 <atoms:Divider Margin="12,8" Orientation="Vertical" />
 
                 <!--  Sort field  -->
-                <atoms:AdaptiveContent Breakpoints="0;720;1200" ReferenceWidth="{Binding ActualWidth, ElementName=listCardGrid}">
-                  <atoms:AdaptiveContent.Expanded>
-                    <DataTemplate>
-                      <molecules:LabeledComboBox
-                        Margin="0,0,8,0"
-                        ComboBoxMinWidth="144"
-                        ItemsSource="{markup:EnumBindingSource {x:Type queryingProfiles:DeletedProfileSortField}}"
-                        Label="Sort by"
-                        SelectedItem="{Binding SortField}">
-                        <molecules:LabeledComboBox.ItemTemplate>
-                          <DataTemplate>
-                            <TextBlock Text="{Binding Converter={converters:EnumDisplayNameConverter}}" />
-                          </DataTemplate>
-                        </molecules:LabeledComboBox.ItemTemplate>
-                      </molecules:LabeledComboBox>
-                    </DataTemplate>
-                  </atoms:AdaptiveContent.Expanded>
-
-                  <atoms:AdaptiveContent.Medium>
-                    <DataTemplate>
-                      <ui:DropDownButton
-                        MinWidth="160"
-                        Margin="0,0,8,0"
-                        Padding="8,6"
-                        HorizontalContentAlignment="Stretch"
-                        layout:ContextMenuBehavior.OpenOnClick="True"
-                        Background="Transparent"
-                        Content="{Binding SortField, Converter={converters:EnumDisplayNameConverter}}"
-                        ContextMenu="{StaticResource SortFieldMenu}"
-                        Icon="{ui:SymbolIcon ArrowSort24}"
-                        ToolTip="Sort by field" />
-                    </DataTemplate>
-                  </atoms:AdaptiveContent.Medium>
-
-                  <atoms:AdaptiveContent.Compact>
-                    <DataTemplate>
-                      <ui:Button
-                        MinWidth="144"
-                        Margin="0,0,8,0"
-                        Padding="8,6"
-                        HorizontalContentAlignment="Left"
-                        layout:ContextMenuBehavior.OpenOnClick="True"
-                        Appearance="Transparent"
-                        Content="{Binding SortField, Converter={converters:EnumDisplayNameConverter}}"
-                        ContextMenu="{StaticResource SortFieldMenu}"
-                        Icon="{ui:SymbolIcon ArrowSort24}"
-                        ToolTip="Sort by field" />
-                    </DataTemplate>
-                  </atoms:AdaptiveContent.Compact>
-                </atoms:AdaptiveContent>
+                <organisms:AdaptivePicker
+                  Margin="0,0,8,0"
+                  Breakpoints="0;720;1200"
+                  ButtonToolTip="Sort by field"
+                  ComboBoxMinWidth="144"
+                  CompactMinWidth="144"
+                  Icon="{ui:SymbolIcon ArrowSort16}"
+                  ItemTemplate="{StaticResource EnumNameTemplate}"
+                  ItemsSource="{markup:EnumBindingSource {x:Type queryingProfiles:DeletedProfileSortField}}"
+                  Label="Sort by"
+                  MediumMinWidth="160"
+                  ReferenceWidth="{Binding ActualWidth, ElementName=listCardGrid}"
+                  SelectedValue="{Binding SortField}" />
 
                 <ui:Button
                   Command="{Binding ToggleSortDirectionCommand}"
