@@ -9,5 +9,6 @@
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/PageNavigationBar.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/Pager.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/SegmentedButton.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/SelectionActionBar.xaml" />
   </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

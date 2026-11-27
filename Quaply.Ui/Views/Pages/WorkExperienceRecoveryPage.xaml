@@ -525,8 +525,10 @@
               HorizontalAlignment="Stretch"
               VerticalAlignment="Bottom"
               ClearCommand="{Binding ClearSelectionCommand}"
+              ClearToolTip="Clear selection"
               IsOpen="{Binding HasSelection}"
-              SelectedCount="{Binding SelectedCount}">
+              SelectedCount="{Binding SelectedCount}"
+              SummaryFormat="{}{0} selected">
               <StackPanel Orientation="Horizontal">
                 <ui:Button
                   Margin="0,0,8,0"

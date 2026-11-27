@@ -703,8 +703,10 @@
               HorizontalAlignment="Stretch"
               VerticalAlignment="Bottom"
               ClearCommand="{Binding ClearSelectionCommand}"
+              ClearToolTip="Clear selection"
               IsOpen="{Binding HasSelection}"
-              SelectedCount="{Binding SelectedCount}">
+              SelectedCount="{Binding SelectedCount}"
+              SummaryFormat="{}{0} selected">
               <ui:Button
                 Command="{Binding DeleteSelectedCommand}"
                 Content="Move to Trash"
