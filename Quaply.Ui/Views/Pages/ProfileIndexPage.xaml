@@ -137,116 +137,73 @@
             <RowDefinition Height="Auto" />
           </Grid.RowDefinitions>
 
-          <!--  Toolbar: search, filter, sort, page-level actions  -->
           <Border
             Grid.Row="0"
-            Padding="24,12"
             BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-            BorderThickness="0,0,0,1">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
+            BorderThickness="0,0,0,1"
+            UseLayoutRounding="True">
+            <organisms:SearchToolbar
+              x:Name="searchToolbar"
+              IsSearching="{Binding IsSearching}"
+              ReferenceWidth="{Binding ActualWidth, ElementName=listCardGrid}"
+              SearchPlaceholderText="Search by name or email..."
+              SearchText="{Binding SearchText}">
+              <organisms:SearchToolbar.LeadingContent>
+                <StackPanel Orientation="Horizontal">
+                  <organisms:AdaptivePicker
+                    Breakpoints="0;720;880"
+                    ButtonToolTip="Filter by updated date"
+                    CompactMinWidth="120"
+                    ExpandedTemplate="{StaticResource SegmentedExpandedTemplate}"
+                    Icon="{ui:SymbolIcon Filter16}"
+                    ItemTemplate="{StaticResource EnumNameTemplate}"
+                    ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
+                    Label="Updated"
+                    MediumMinWidth="136"
+                    ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
+                    SelectedValue="{Binding SelectedDateRange}" />
 
-              <molecules:SearchBox
-                Grid.Column="0"
-                IsBusy="{Binding IsSearching}"
-                PlaceholderText="Search by name or email..."
-                ProgressRingSize="12"
-                Text="{Binding SearchText}"
-                TextBoxPadding="8,6">
-                <molecules:SearchBox.Width>
-                  <Binding
-                    Converter="{converters:LinearInterpolationConverter}"
-                    ConverterParameter="SourceMin=720;SourceMax=880;TargetMin=160;TargetMax=320"
-                    ElementName="listCardGrid"
-                    Path="ActualWidth" />
-                </molecules:SearchBox.Width>
-              </molecules:SearchBox>
+                  <ui:Button
+                    Margin="8,0,0,0"
+                    Command="{Binding ResetFiltersCommand}"
+                    Icon="{ui:SymbolIcon FilterDismiss16}"
+                    Style="{StaticResource IconOnlyButtonStyle}"
+                    ToolTip="Clear filters" />
+                </StackPanel>
+              </organisms:SearchToolbar.LeadingContent>
 
-              <StackPanel Grid.Column="2" Orientation="Horizontal">
-                <!--  Filter: scoping the current view, not an action  -->
-                <organisms:AdaptivePicker
-                  Breakpoints="0;720;1120"
-                  ButtonToolTip="Filter by updated date"
-                  CompactMinWidth="120"
-                  ExpandedTemplate="{StaticResource SegmentedExpandedTemplate}"
-                  Icon="{ui:SymbolIcon Filter16}"
-                  ItemTemplate="{StaticResource EnumNameTemplate}"
-                  ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
-                  Label="Updated"
-                  MediumMinWidth="136"
-                  ReferenceWidth="{Binding ActualWidth, ElementName=listCardGrid}"
-                  SelectedValue="{Binding SelectedDateRange}" />
+              <organisms:SearchToolbar.CenterContent>
+                <StackPanel Orientation="Horizontal">
+                  <organisms:AdaptivePicker
+                    Margin="0,0,8,0"
+                    Breakpoints="0;720;880"
+                    ButtonToolTip="Sort by field"
+                    ComboBoxMinWidth="144"
+                    CompactMinWidth="144"
+                    Icon="{ui:SymbolIcon ArrowSort16}"
+                    ItemTemplate="{StaticResource EnumNameTemplate}"
+                    ItemsSource="{markup:EnumBindingSource {x:Type queryingProfiles:ProfileSortField}}"
+                    Label="Sort by"
+                    MediumMinWidth="160"
+                    ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
+                    SelectedValue="{Binding SortField}" />
 
+                  <ui:Button
+                    Command="{Binding ToggleSortDirectionCommand}"
+                    Icon="{Binding IsSortDescending, Converter={converters:SortDirectionIconConverter}}"
+                    Style="{StaticResource IconOnlyButtonStyle}"
+                    ToolTip="{Binding SortDirectionTooltip}" />
+                </StackPanel>
+              </organisms:SearchToolbar.CenterContent>
+
+              <organisms:SearchToolbar.TrailingContent>
                 <ui:Button
-                  Margin="8,0,0,0"
-                  Command="{Binding ResetFiltersCommand}"
-                  Icon="{ui:SymbolIcon FilterDismiss24}"
+                  Command="{Binding RefreshCommand}"
+                  Icon="{ui:SymbolIcon ArrowClockwise16}"
                   Style="{StaticResource IconOnlyButtonStyle}"
-                  ToolTip="Clear filters" />
-
-                <atoms:Divider Margin="12,8" Orientation="Vertical" />
-
-                <!--  Sort field  -->
-                <organisms:AdaptivePicker
-                  Margin="0,0,8,0"
-                  Breakpoints="0;720;1200"
-                  ButtonToolTip="Sort by field"
-                  ComboBoxMinWidth="144"
-                  CompactMinWidth="144"
-                  Icon="{ui:SymbolIcon ArrowSort16}"
-                  ItemTemplate="{StaticResource EnumNameTemplate}"
-                  ItemsSource="{markup:EnumBindingSource {x:Type queryingProfiles:ProfileSortField}}"
-                  Label="Sort by"
-                  MediumMinWidth="160"
-                  ReferenceWidth="{Binding ActualWidth, ElementName=listCardGrid}"
-                  SelectedValue="{Binding SortField}" />
-
-                <ui:Button
-                  Command="{Binding ToggleSortDirectionCommand}"
-                  Icon="{Binding IsSortDescending, Converter={converters:SortDirectionIconConverter}}"
-                  Style="{StaticResource IconOnlyButtonStyle}"
-                  ToolTip="{Binding SortDirectionTooltip}" />
-
-                <atoms:Divider Margin="12,8" Orientation="Vertical" />
-
-                <!--  Page-level actions. Refresh is always available directly; folds into "More" only when very tight on space.  -->
-                <atoms:AdaptiveContent Breakpoints="0;720" ReferenceWidth="{Binding ActualWidth, ElementName=listCardGrid}">
-                  <atoms:AdaptiveContent.Medium>
-                    <DataTemplate>
-                      <ui:Button
-                        Command="{Binding RefreshCommand}"
-                        Icon="{ui:SymbolIcon ArrowClockwise24}"
-                        Style="{StaticResource IconOnlyButtonStyle}"
-                        ToolTip="Refresh" />
-                    </DataTemplate>
-                  </atoms:AdaptiveContent.Medium>
-
-                  <atoms:AdaptiveContent.Compact>
-                    <DataTemplate>
-                      <ui:Button
-                        layout:ContextMenuBehavior.OpenOnClick="True"
-                        Icon="{ui:SymbolIcon MoreVertical24}"
-                        Style="{StaticResource IconOnlyButtonStyle}"
-                        ToolTip="More">
-                        <ui:Button.ContextMenu>
-                          <ContextMenu Placement="Bottom">
-                            <MenuItem Command="{Binding Data.RefreshCommand, Source={StaticResource ProfileIndexPageProxy}}" Header="Refresh">
-                              <MenuItem.Icon>
-                                <ui:SymbolIcon Symbol="ArrowClockwise24" />
-                              </MenuItem.Icon>
-                            </MenuItem>
-                          </ContextMenu>
-                        </ui:Button.ContextMenu>
-                      </ui:Button>
-                    </DataTemplate>
-                  </atoms:AdaptiveContent.Compact>
-                </atoms:AdaptiveContent>
-              </StackPanel>
-            </Grid>
+                  ToolTip="Refresh" />
+              </organisms:SearchToolbar.TrailingContent>
+            </organisms:SearchToolbar>
           </Border>
 
           <!--  Table row hosts BOTH the DataGrid and the floating bulk-action bar  -->
