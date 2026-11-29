@@ -24,9 +24,9 @@
       <molecules:PageNavigationBar
         Grid.Column="0"
         GoBackCommand="{Binding GoBackCommand, ElementName=pageHeaderSection}"
-        GoBackToolTip="Back"
+        GoBackToolTip="{Binding GoBackToolTip, ElementName=pageHeaderSection}"
         GoForwardCommand="{Binding GoForwardCommand, ElementName=pageHeaderSection}"
-        GoForwardToolTip="Forward" />
+        GoForwardToolTip="{Binding GoForwardToolTip, ElementName=pageHeaderSection}" />
 
       <ContentPresenter
         Grid.Column="1"

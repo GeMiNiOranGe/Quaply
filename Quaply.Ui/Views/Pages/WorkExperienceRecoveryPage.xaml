@@ -65,7 +65,9 @@
       Grid.Row="0"
       Margin="0,0,0,24"
       GoBackCommand="{Binding GoBackCommand}"
+      GoBackToolTip="Back"
       GoForwardCommand="{Binding GoForwardCommand}"
+      GoForwardToolTip="Forward"
       Subtitle="View deleted work experiences and restore them to your Resume anytime." />
 
     <!--  Row 1: Card - list + optional detail panel  -->

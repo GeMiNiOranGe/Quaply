@@ -19,8 +19,7 @@ namespace Quaply.Ui.Views.Organisms;
 ///   <item>
 ///   <b>Actions slot:</b> business buttons (Trash, Add, ...) are not part of this
 ///   control. A page supplies them through <see cref="Actions"/>, which is rendered
-///   on the right side of the navigation row. Pages that need none (e.g. recovery)
-///   leave it unset.
+///   on the right side of the navigation row. Pages that need none leave it unset.
 ///   </item>
 ///   <item>
 ///   <b>Single element:</b> <see cref="Actions"/> accepts one element. To supply
@@ -43,7 +42,9 @@ namespace Quaply.Ui.Views.Organisms;
 ///   Title="The title"
 ///   Subtitle="The subtitle."
 ///   GoBackCommand="{Binding GoBackCommand}"
+///   GoBackToolTip="{Binding PreviousText}"
 ///   GoForwardCommand="{Binding GoForwardCommand}"
+///   GoForwardToolTip="{Binding NextText}"
 /// &gt;
 ///   &lt;organisms:PageHeaderSection.Actions&gt;
 ///     &lt;StackPanel Orientation="Horizontal"&gt;
@@ -90,12 +91,34 @@ public partial class PageHeaderSection : UserControl
         );
 
     /// <summary>
+    /// Identifies the <see cref="GoBackToolTip"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty GoBackToolTipProperty =
+        DependencyProperty.Register(
+            nameof(GoBackToolTip),
+            typeof(object),
+            typeof(PageHeaderSection),
+            new PropertyMetadata(null)
+        );
+
+    /// <summary>
     /// Identifies the <see cref="GoForwardCommand"/> dependency property.
     /// </summary>
     public static readonly DependencyProperty GoForwardCommandProperty =
         DependencyProperty.Register(
             nameof(GoForwardCommand),
             typeof(ICommand),
+            typeof(PageHeaderSection),
+            new PropertyMetadata(null)
+        );
+
+    /// <summary>
+    /// Identifies the <see cref="GoForwardToolTip"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty GoForwardToolTipProperty =
+        DependencyProperty.Register(
+            nameof(GoForwardToolTip),
+            typeof(object),
             typeof(PageHeaderSection),
             new PropertyMetadata(null)
         );
@@ -151,6 +174,18 @@ public partial class PageHeaderSection : UserControl
         set => SetValue(GoBackCommandProperty, value);
     }
 
+    // --- GoBackToolTip ---
+
+    /// <summary>
+    /// Gets or sets the tooltip of the back button. The default is
+    /// <see langword="null"/>, which shows no tooltip.
+    /// </summary>
+    public object? GoBackToolTip
+    {
+        get => GetValue(GoBackToolTipProperty);
+        set => SetValue(GoBackToolTipProperty, value);
+    }
+
     // --- GoForwardCommand ---
 
     /// <summary>
@@ -161,6 +196,18 @@ public partial class PageHeaderSection : UserControl
     {
         get => (ICommand?)GetValue(GoForwardCommandProperty);
         set => SetValue(GoForwardCommandProperty, value);
+    }
+
+    // --- GoForwardToolTip ---
+
+    /// <summary>
+    /// Gets or sets the tooltip of the forward button. The default is
+    /// <see langword="null"/>, which shows no tooltip.
+    /// </summary>
+    public object? GoForwardToolTip
+    {
+        get => GetValue(GoForwardToolTipProperty);
+        set => SetValue(GoForwardToolTipProperty, value);
     }
 
     // --- Actions ---
