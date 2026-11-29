@@ -47,6 +47,17 @@ namespace Quaply.Ui.Views.Atoms;
 [ContentProperty(nameof(Layout))]
 public sealed class AdaptiveDataGrid : DataGrid
 {
+    /// <summary>
+    /// Identifies the <see cref="ContentPadding"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty ContentPaddingProperty =
+        DependencyProperty.Register(
+            nameof(ContentPadding),
+            typeof(Thickness),
+            typeof(AdaptiveDataGrid),
+            new PropertyMetadata(new Thickness(0), OnContentPaddingChanged)
+        );
+
     public static readonly DependencyProperty ReferenceWidthProperty =
         DependencyProperty.Register(
             nameof(ReferenceWidth),
@@ -75,6 +86,16 @@ public sealed class AdaptiveDataGrid : DataGrid
     public AdaptiveColumns Layout { get; } = [];
 
     /// <summary>
+    /// Gets or sets the space reserved around the scrolling rows, inside the
+    /// scroll viewer. The default is a thickness of zero.
+    /// </summary>
+    public Thickness ContentPadding
+    {
+        get => (Thickness)GetValue(ContentPaddingProperty);
+        set => SetValue(ContentPaddingProperty, value);
+    }
+
+    /// <summary>
     /// Width used to pick each <see cref="AdaptiveColumn"/>'s size class.
     /// <see cref="double.NaN"/> (default) = use own ActualWidth.
     /// </summary>
@@ -82,6 +103,12 @@ public sealed class AdaptiveDataGrid : DataGrid
     {
         get => (double)GetValue(ReferenceWidthProperty);
         set => SetValue(ReferenceWidthProperty, value);
+    }
+
+    public override void OnApplyTemplate()
+    {
+        base.OnApplyTemplate();
+        ApplyContentPadding();
     }
 
     protected override void OnInitialized(EventArgs e)
@@ -99,6 +126,14 @@ public sealed class AdaptiveDataGrid : DataGrid
         Refresh();
     }
 
+    private static void OnContentPaddingChanged(
+        DependencyObject d,
+        DependencyPropertyChangedEventArgs e
+    )
+    {
+        ((AdaptiveDataGrid)d).ApplyContentPadding();
+    }
+
     private static void OnReferenceWidthChanged(
         DependencyObject d,
         DependencyPropertyChangedEventArgs e
@@ -112,6 +147,21 @@ public sealed class AdaptiveDataGrid : DataGrid
         if (double.IsNaN(ReferenceWidth))
         {
             Refresh();
+        }
+    }
+
+    private void ApplyContentPadding()
+    {
+        // In the default DataGrid template, the ItemsPresenter is the direct
+        // content of the "DG_ScrollViewer" part.
+        if (
+            GetTemplateChild("DG_ScrollViewer") is ScrollViewer
+            {
+                Content: ItemsPresenter presenter
+            }
+        )
+        {
+            presenter.Margin = ContentPadding;
         }
     }
 

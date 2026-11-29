@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
   x:Class="Quaply.Ui.Views.Pages.ProfileRecoveryPage"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -263,7 +263,6 @@
             <!--  Table  -->
             <atoms:AdaptiveDataGrid
               x:Name="profileRecoveryDataGrid"
-              Padding="{Binding SelectedCount, Converter={converters:ConditionalBottomInsetConverter}, ConverterParameter='0,0,0,0|72'}"
               layout:DataGridMultiSelectBehavior.AfterSyncCommand="{Binding ToggleSelectionCommand}"
               layout:DataGridMultiSelectBehavior.IsEnabled="True"
               AutoGenerateColumns="False"
@@ -276,9 +275,21 @@
               ReferenceWidth="{Binding ActualWidth, ElementName=listCardGrid}"
               RowHeight="52"
               RowStyle="{StaticResource SelectableDataGridRowStyle}"
+              ScrollViewer.CanContentScroll="False"
+              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
               SelectedItem="{Binding SelectedItem}"
               SelectionMode="Extended"
               Visibility="{Binding HasVisibleItems, Converter={converters:BooleanToVisibilityConverter}}">
+              <atoms:AdaptiveDataGrid.Style>
+                <Style BasedOn="{StaticResource {x:Type DataGrid}}" TargetType="atoms:AdaptiveDataGrid">
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding HasSelection}" Value="True">
+                      <Setter Property="ContentPadding" Value="0,0,0,80" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </atoms:AdaptiveDataGrid.Style>
+
               <atoms:AdaptiveDataGrid.Layout>
                 <!--  Bulk select checkbox  -->
                 <DataGridTemplateColumn Width="Auto">
@@ -398,7 +409,7 @@
 
             <molecules:SelectionActionBar
               MaxWidth="{StaticResource PageMaxWidthForm}"
-              Margin="24,8"
+              Margin="16,0,16,16"
               HorizontalAlignment="Stretch"
               VerticalAlignment="Bottom"
               ClearCommand="{Binding ClearSelectionCommand}"

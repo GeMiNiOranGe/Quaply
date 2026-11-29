@@ -16,7 +16,7 @@
           <Border
             x:Name="bar"
             Padding="16,8,12,8"
-            Background="{DynamicResource ControlFillColorDefaultBrush}"
+            Background="{DynamicResource ControlSolidFillColorDefaultBrush}"
             BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
             BorderThickness="1"
             CornerRadius="4"
