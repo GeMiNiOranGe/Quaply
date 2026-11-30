@@ -1,4 +1,4 @@
-<UserControl
+﻿<UserControl
   x:Class="Quaply.Ui.Views.Pages.ProfileRecoveryPage"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -13,6 +13,7 @@
   xmlns:organisms="clr-namespace:Quaply.Ui.Views.Organisms"
   xmlns:queryingBase="clr-namespace:Quaply.Data.Querying.Base;assembly=Quaply.Data"
   xmlns:queryingProfiles="clr-namespace:Quaply.Data.Querying.Profiles;assembly=Quaply.Data"
+  xmlns:shells="clr-namespace:Quaply.Ui.Views.Shells"
   xmlns:system="clr-namespace:System;assembly=mscorlib"
   xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
   xmlns:viewModels="clr-namespace:Quaply.Ui.ViewModels"
@@ -106,115 +107,79 @@
         </ColumnDefinition>
       </Grid.ColumnDefinitions>
 
-      <!--  List  -->
-      <ui:Card
+      <shells:CollectionShell
+        x:Name="collectionShell"
         Grid.Column="0"
-        Padding="0"
-        HorizontalAlignment="Stretch"
-        VerticalAlignment="Stretch"
-        HorizontalContentAlignment="Stretch"
-        VerticalContentAlignment="Stretch">
-        <Grid x:Name="listCardGrid">
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-          </Grid.RowDefinitions>
+        FooterPadding="24,8"
+        HasItems="{Binding HasVisibleItems}"
+        ViewMode="Table">
+        <shells:CollectionShell.HeaderContent>
+          <organisms:SearchToolbar
+            x:Name="searchToolbar"
+            IsSearching="{Binding IsSearching}"
+            ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
+            SearchPlaceholderText="Search by name or email..."
+            SearchText="{Binding SearchText}">
+            <organisms:SearchToolbar.LeadingContent>
+              <StackPanel Orientation="Horizontal">
+                <organisms:AdaptivePicker
+                  Breakpoints="0;720;880"
+                  ButtonToolTip="Filter by deleted date"
+                  CompactMinWidth="120"
+                  ExpandedTemplate="{StaticResource SegmentedExpandedTemplate}"
+                  Icon="{ui:SymbolIcon Filter16}"
+                  ItemTemplate="{StaticResource EnumNameTemplate}"
+                  ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
+                  Label="Deleted"
+                  MediumMinWidth="136"
+                  ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
+                  SelectedValue="{Binding SelectedDateRange}" />
 
-          <Border
-            Grid.Row="0"
-            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-            BorderThickness="0,0,0,1"
-            UseLayoutRounding="True">
-            <organisms:SearchToolbar
-              x:Name="searchToolbar"
-              IsSearching="{Binding IsSearching}"
-              ReferenceWidth="{Binding ActualWidth, ElementName=listCardGrid}"
-              SearchPlaceholderText="Search by name or email..."
-              SearchText="{Binding SearchText}">
-              <organisms:SearchToolbar.LeadingContent>
-                <StackPanel Orientation="Horizontal">
-                  <organisms:AdaptivePicker
-                    Breakpoints="0;720;880"
-                    ButtonToolTip="Filter by deleted date"
-                    CompactMinWidth="120"
-                    ExpandedTemplate="{StaticResource SegmentedExpandedTemplate}"
-                    Icon="{ui:SymbolIcon Filter16}"
-                    ItemTemplate="{StaticResource EnumNameTemplate}"
-                    ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
-                    Label="Deleted"
-                    MediumMinWidth="136"
-                    ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
-                    SelectedValue="{Binding SelectedDateRange}" />
+                <ui:Button
+                  Margin="8,0,0,0"
+                  Command="{Binding ResetFiltersCommand}"
+                  Icon="{ui:SymbolIcon FilterDismiss16}"
+                  Style="{StaticResource IconOnlyButtonStyle}"
+                  ToolTip="Clear filters" />
+              </StackPanel>
+            </organisms:SearchToolbar.LeadingContent>
 
-                  <ui:Button
-                    Margin="8,0,0,0"
-                    Command="{Binding ResetFiltersCommand}"
-                    Icon="{ui:SymbolIcon FilterDismiss16}"
-                    Style="{StaticResource IconOnlyButtonStyle}"
-                    ToolTip="Clear filters" />
-                </StackPanel>
-              </organisms:SearchToolbar.LeadingContent>
+            <organisms:SearchToolbar.CenterContent>
+              <StackPanel Orientation="Horizontal">
+                <organisms:AdaptivePicker
+                  Margin="0,0,8,0"
+                  Breakpoints="0;720;880"
+                  ButtonToolTip="Sort by field"
+                  ComboBoxMinWidth="144"
+                  CompactMinWidth="144"
+                  Icon="{ui:SymbolIcon ArrowSort16}"
+                  ItemTemplate="{StaticResource EnumNameTemplate}"
+                  ItemsSource="{markup:EnumBindingSource {x:Type queryingProfiles:DeletedProfileSortField}}"
+                  Label="Sort by"
+                  MediumMinWidth="160"
+                  ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
+                  SelectedValue="{Binding SortField}" />
 
-              <organisms:SearchToolbar.CenterContent>
-                <StackPanel Orientation="Horizontal">
-                  <organisms:AdaptivePicker
-                    Margin="0,0,8,0"
-                    Breakpoints="0;720;880"
-                    ButtonToolTip="Sort by field"
-                    ComboBoxMinWidth="144"
-                    CompactMinWidth="144"
-                    Icon="{ui:SymbolIcon ArrowSort16}"
-                    ItemTemplate="{StaticResource EnumNameTemplate}"
-                    ItemsSource="{markup:EnumBindingSource {x:Type queryingProfiles:DeletedProfileSortField}}"
-                    Label="Sort by"
-                    MediumMinWidth="160"
-                    ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
-                    SelectedValue="{Binding SortField}" />
+                <ui:Button
+                  Command="{Binding ToggleSortDirectionCommand}"
+                  Icon="{Binding IsSortDescending, Converter={converters:SortDirectionIconConverter}}"
+                  Style="{StaticResource IconOnlyButtonStyle}"
+                  ToolTip="{Binding SortDirectionTooltip}" />
+              </StackPanel>
+            </organisms:SearchToolbar.CenterContent>
 
-                  <ui:Button
-                    Command="{Binding ToggleSortDirectionCommand}"
-                    Icon="{Binding IsSortDescending, Converter={converters:SortDirectionIconConverter}}"
-                    Style="{StaticResource IconOnlyButtonStyle}"
-                    ToolTip="{Binding SortDirectionTooltip}" />
-                </StackPanel>
-              </organisms:SearchToolbar.CenterContent>
+            <organisms:SearchToolbar.TrailingContent>
+              <atoms:AdaptiveContent Breakpoints="0;720" ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}">
+                <atoms:AdaptiveContent.Medium>
+                  <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                      <ui:Button
+                        Margin="0,0,8,0"
+                        Command="{Binding RefreshCommand}"
+                        Icon="{ui:SymbolIcon ArrowClockwise16}"
+                        Style="{StaticResource IconOnlyButtonStyle}"
+                        ToolTip="Refresh" />
 
-              <organisms:SearchToolbar.TrailingContent>
-                <atoms:AdaptiveContent Breakpoints="0;720" ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}">
-                  <atoms:AdaptiveContent.Medium>
-                    <DataTemplate>
-                      <StackPanel Orientation="Horizontal">
-                        <ui:Button
-                          Margin="0,0,8,0"
-                          Command="{Binding RefreshCommand}"
-                          Icon="{ui:SymbolIcon ArrowClockwise16}"
-                          Style="{StaticResource IconOnlyButtonStyle}"
-                          ToolTip="Refresh" />
-
-                        <ui:Button
-                          layout:ContextMenuBehavior.OpenOnClick="True"
-                          Icon="{ui:SymbolIcon MoreVertical16}"
-                          Style="{StaticResource IconOnlyButtonStyle}"
-                          ToolTip="More">
-                          <ui:Button.ContextMenu>
-                            <ContextMenu Placement="Bottom">
-                              <!--  Destructive action: buried behind an extra click on purpose  -->
-                              <MenuItem
-                                Command="{Binding Data.EmptyCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
-                                Foreground="IndianRed"
-                                Header="Empty Trash"
-                                Icon="{ui:SymbolIcon Delete16}"
-                                IsEnabled="{Binding Data.HasAnyItems, Source={StaticResource ProfileRecoveryPageProxy}}" />
-                            </ContextMenu>
-                          </ui:Button.ContextMenu>
-                        </ui:Button>
-                      </StackPanel>
-                    </DataTemplate>
-                  </atoms:AdaptiveContent.Medium>
-
-                  <atoms:AdaptiveContent.Compact>
-                    <DataTemplate>
                       <ui:Button
                         layout:ContextMenuBehavior.OpenOnClick="True"
                         Icon="{ui:SymbolIcon MoreVertical16}"
@@ -222,15 +187,7 @@
                         ToolTip="More">
                         <ui:Button.ContextMenu>
                           <ContextMenu Placement="Bottom">
-                            <MenuItem Command="{Binding Data.RefreshCommand, Source={StaticResource ProfileRecoveryPageProxy}}" Header="Refresh">
-                              <MenuItem.Icon>
-                                <ui:SymbolIcon Symbol="ArrowClockwise16" />
-                              </MenuItem.Icon>
-                            </MenuItem>
-
-                            <Separator />
-
-                            <!--  Destructive action: last, apart from the safe ones  -->
+                            <!--  Destructive action: buried behind an extra click on purpose  -->
                             <MenuItem
                               Command="{Binding Data.EmptyCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
                               Foreground="IndianRed"
@@ -240,27 +197,58 @@
                           </ContextMenu>
                         </ui:Button.ContextMenu>
                       </ui:Button>
-                    </DataTemplate>
-                  </atoms:AdaptiveContent.Compact>
-                </atoms:AdaptiveContent>
-              </organisms:SearchToolbar.TrailingContent>
-            </organisms:SearchToolbar>
-          </Border>
+                    </StackPanel>
+                  </DataTemplate>
+                </atoms:AdaptiveContent.Medium>
 
-          <!--  Table row hosts BOTH the DataGrid and the floating bulk-action bar  -->
-          <Grid Grid.Row="1">
-            <molecules:EmptyState
-              Title="{Binding EmptyStateTitle}"
-              Description="{Binding EmptyStateMessage}"
-              Icon="{ui:SymbolIcon Delete48}"
-              Visibility="{Binding HasVisibleItems, Converter={converters:InverseBooleanToVisibilityConverter}}">
-              <ui:Button
-                Command="{Binding ResetFiltersCommand}"
-                Content="Clear filters"
-                Visibility="{Binding HasAnyItems, Converter={converters:BooleanToVisibilityConverter}}" />
-            </molecules:EmptyState>
+                <atoms:AdaptiveContent.Compact>
+                  <DataTemplate>
+                    <ui:Button
+                      layout:ContextMenuBehavior.OpenOnClick="True"
+                      Icon="{ui:SymbolIcon MoreVertical16}"
+                      Style="{StaticResource IconOnlyButtonStyle}"
+                      ToolTip="More">
+                      <ui:Button.ContextMenu>
+                        <ContextMenu Placement="Bottom">
+                          <MenuItem Command="{Binding Data.RefreshCommand, Source={StaticResource ProfileRecoveryPageProxy}}" Header="Refresh">
+                            <MenuItem.Icon>
+                              <ui:SymbolIcon Symbol="ArrowClockwise16" />
+                            </MenuItem.Icon>
+                          </MenuItem>
 
-            <!--  Table  -->
+                          <Separator />
+
+                          <!--  Destructive action: last, apart from the safe ones  -->
+                          <MenuItem
+                            Command="{Binding Data.EmptyCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
+                            Foreground="IndianRed"
+                            Header="Empty Trash"
+                            Icon="{ui:SymbolIcon Delete16}"
+                            IsEnabled="{Binding Data.HasAnyItems, Source={StaticResource ProfileRecoveryPageProxy}}" />
+                        </ContextMenu>
+                      </ui:Button.ContextMenu>
+                    </ui:Button>
+                  </DataTemplate>
+                </atoms:AdaptiveContent.Compact>
+              </atoms:AdaptiveContent>
+            </organisms:SearchToolbar.TrailingContent>
+          </organisms:SearchToolbar>
+        </shells:CollectionShell.HeaderContent>
+
+        <shells:CollectionShell.EmptyContent>
+          <molecules:EmptyState
+            Title="{Binding EmptyStateTitle}"
+            Description="{Binding EmptyStateMessage}"
+            Icon="{ui:SymbolIcon Delete48}">
+            <ui:Button
+              Command="{Binding ResetFiltersCommand}"
+              Content="Clear filters"
+              Visibility="{Binding HasAnyItems, Converter={converters:BooleanToVisibilityConverter}}" />
+          </molecules:EmptyState>
+        </shells:CollectionShell.EmptyContent>
+
+        <shells:CollectionShell.TableContent>
+          <Grid>
             <atoms:AdaptiveDataGrid
               x:Name="profileRecoveryDataGrid"
               layout:DataGridMultiSelectBehavior.AfterSyncCommand="{Binding ToggleSelectionCommand}"
@@ -272,14 +260,13 @@
               HeadersVisibility="Column"
               IsReadOnly="True"
               ItemsSource="{Binding Items}"
-              ReferenceWidth="{Binding ActualWidth, ElementName=listCardGrid}"
+              ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
               RowHeight="52"
               RowStyle="{StaticResource SelectableDataGridRowStyle}"
               ScrollViewer.CanContentScroll="False"
               ScrollViewer.HorizontalScrollBarVisibility="Disabled"
               SelectedItem="{Binding SelectedItem}"
-              SelectionMode="Extended"
-              Visibility="{Binding HasVisibleItems, Converter={converters:BooleanToVisibilityConverter}}">
+              SelectionMode="Extended">
               <atoms:AdaptiveDataGrid.Style>
                 <Style BasedOn="{StaticResource {x:Type DataGrid}}" TargetType="atoms:AdaptiveDataGrid">
                   <Style.Triggers>
@@ -434,29 +421,23 @@
               </StackPanel>
             </molecules:SelectionActionBar>
           </Grid>
+        </shells:CollectionShell.TableContent>
 
-          <!--  Footer  -->
-          <Border
-            Grid.Row="2"
-            Padding="24,8"
-            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-            BorderThickness="0,1,0,0">
-            <organisms:PaginationFooter
-              Grid.Row="2"
-              IsSecondaryTextVisible="{Binding IsFiltering}"
-              NextPageCommand="{Binding GoToNextPageCommand}"
-              NextPageToolTip="Next page"
-              PageIndicatorText="{Binding PageIndicator}"
-              PageSize="{Binding PageSize}"
-              PageSizeLabel="Show"
-              PageSizeOptions="{Binding PageSizeOptions}"
-              PreviousPageCommand="{Binding GoToPreviousPageCommand}"
-              PreviousPageToolTip="Previous page"
-              SecondaryText="{Binding TotalCount, StringFormat='({0} in trash)'}"
-              Text="{Binding ResultSummary}" />
-          </Border>
-        </Grid>
-      </ui:Card>
+        <shells:CollectionShell.FooterContent>
+          <organisms:PaginationFooter
+            IsSecondaryTextVisible="{Binding IsFiltering}"
+            NextPageCommand="{Binding GoToNextPageCommand}"
+            NextPageToolTip="Next page"
+            PageIndicatorText="{Binding PageIndicator}"
+            PageSize="{Binding PageSize}"
+            PageSizeLabel="Show"
+            PageSizeOptions="{Binding PageSizeOptions}"
+            PreviousPageCommand="{Binding GoToPreviousPageCommand}"
+            PreviousPageToolTip="Previous page"
+            SecondaryText="{Binding TotalCount, StringFormat='({0} in trash)'}"
+            Text="{Binding ResultSummary}" />
+        </shells:CollectionShell.FooterContent>
+      </shells:CollectionShell>
 
       <GridSplitter
         Grid.Column="1"

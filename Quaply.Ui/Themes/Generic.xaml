@@ -12,5 +12,6 @@
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/SelectionActionBar.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Organisms/AdaptivePicker.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Organisms/SearchToolbar.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Shells/CollectionShell.xaml" />
   </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

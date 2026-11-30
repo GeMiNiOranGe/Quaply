@@ -1,0 +1,120 @@
+﻿<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:shells="clr-namespace:Quaply.Ui.Views.Shells"
+  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+  <!--  Table mode: wrapped in ui:Card  -->
+  <ControlTemplate x:Key="CollectionShellTableTemplate" TargetType="{x:Type shells:CollectionShell}">
+    <ui:Card
+      Padding="0"
+      HorizontalAlignment="Stretch"
+      VerticalAlignment="Stretch"
+      HorizontalContentAlignment="Stretch"
+      VerticalContentAlignment="Stretch">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <!--  Header  -->
+        <Border
+          x:Name="headerHost"
+          Grid.Row="0"
+          BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+          BorderThickness="0,0,0,1"
+          UseLayoutRounding="True">
+          <ContentPresenter Content="{TemplateBinding HeaderContent}" />
+        </Border>
+
+        <!--  Body  -->
+        <Grid Grid.Row="1">
+          <ContentPresenter x:Name="tableHost" Content="{TemplateBinding TableContent}" />
+          <ContentPresenter
+            x:Name="emptyHost"
+            Content="{TemplateBinding EmptyContent}"
+            Visibility="Collapsed" />
+        </Grid>
+
+        <!--  Footer  -->
+        <Border
+          x:Name="footerHost"
+          Grid.Row="2"
+          Padding="{TemplateBinding FooterPadding}"
+          BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+          BorderThickness="0,1,0,0"
+          UseLayoutRounding="True">
+          <ContentPresenter Content="{TemplateBinding FooterContent}" />
+        </Border>
+      </Grid>
+    </ui:Card>
+
+    <ControlTemplate.Triggers>
+      <Trigger Property="HeaderContent" Value="{x:Null}">
+        <Setter TargetName="headerHost" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <Trigger Property="FooterContent" Value="{x:Null}">
+        <Setter TargetName="footerHost" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <Trigger Property="HasItems" Value="False">
+        <Setter TargetName="tableHost" Property="Visibility" Value="Collapsed" />
+        <Setter TargetName="emptyHost" Property="Visibility" Value="Visible" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!--  Card mode: no ui:Card wrapper at all  -->
+  <ControlTemplate x:Key="CollectionShellCardTemplate" TargetType="{x:Type shells:CollectionShell}">
+    <Grid RowDefinitions="Auto,*,Auto">
+      <!--  Header  -->
+      <Border
+        x:Name="headerHost"
+        Grid.Row="0"
+        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+        BorderThickness="0,0,0,1"
+        UseLayoutRounding="True">
+        <ContentPresenter Content="{TemplateBinding HeaderContent}" />
+      </Border>
+
+      <!--  Body  -->
+      <Grid Grid.Row="1">
+        <ContentPresenter x:Name="cardHost" Content="{TemplateBinding CardContent}" />
+        <ContentPresenter
+          x:Name="emptyHost"
+          Content="{TemplateBinding EmptyContent}"
+          Visibility="Collapsed" />
+      </Grid>
+
+      <!--  Footer  -->
+      <Border
+        x:Name="footerHost"
+        Grid.Row="2"
+        Padding="{TemplateBinding FooterPadding}"
+        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+        BorderThickness="0,1,0,0"
+        UseLayoutRounding="True">
+        <ContentPresenter Content="{TemplateBinding FooterContent}" />
+      </Border>
+    </Grid>
+
+    <ControlTemplate.Triggers>
+      <Trigger Property="HeaderContent" Value="{x:Null}">
+        <Setter TargetName="headerHost" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <Trigger Property="FooterContent" Value="{x:Null}">
+        <Setter TargetName="footerHost" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <Trigger Property="HasItems" Value="False">
+        <Setter TargetName="cardHost" Property="Visibility" Value="Collapsed" />
+        <Setter TargetName="emptyHost" Property="Visibility" Value="Visible" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!--  Default style: Table template, swapped by ViewMode  -->
+  <Style TargetType="{x:Type shells:CollectionShell}">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template" Value="{StaticResource CollectionShellTableTemplate}" />
+    <Style.Triggers>
+      <Trigger Property="ViewMode" Value="Card">
+        <Setter Property="Template" Value="{StaticResource CollectionShellCardTemplate}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>
