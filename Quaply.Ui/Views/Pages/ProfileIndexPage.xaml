@@ -354,6 +354,9 @@
 
                 <atoms:AdaptiveColumn Breakpoints="0;800;1120">
                   <atoms:AdaptiveColumn.Compact>
+                    <!--  GitHub  -->
+                    <StaticResource ResourceKey="GitHubColumn" />
+
                     <!--  Details  -->
                     <DataGridTemplateColumn Width="*" Header="Details">
                       <DataGridTemplateColumn.CellTemplate>

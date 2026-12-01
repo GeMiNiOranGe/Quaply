@@ -334,7 +334,7 @@
                                 Margin="6,0,0,0"
                                 VerticalAlignment="Center"
                                 FontSize="12"
-                                Text="{Binding Projects.Count, StringFormat='{}{0} projects'}" />
+                                Text="{Binding Projects.Count, StringFormat='{}{0} project(s)'}" />
                             </StackPanel>
 
                             <TextBlock
