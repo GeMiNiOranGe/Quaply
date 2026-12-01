@@ -27,6 +27,8 @@ public partial class WorkExperienceRecoveryItem(WorkExperience workExperience)
 
     public string? Description => WorkExperience.Description;
 
+    public DateOnly StartDate => WorkExperience.StartDate;
+
     public DateOnly? EndDate => WorkExperience.EndDate;
 
     public DateTime? DeletedAt => WorkExperience.DeletedAt;
