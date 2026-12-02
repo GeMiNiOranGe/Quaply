@@ -324,14 +324,14 @@
                                 StartDate="{Binding StartDate}" />
 
                               <TextBlock
-                                Margin="6,0,0,0"
+                                Margin="4,0,0,0"
                                 VerticalAlignment="Center"
                                 FontSize="12"
                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                 Text="•" />
 
                               <TextBlock
-                                Margin="6,0,0,0"
+                                Margin="4,0,0,0"
                                 VerticalAlignment="Center"
                                 FontSize="12"
                                 Text="{Binding Projects.Count, StringFormat='{}{0} project(s)'}" />
@@ -693,17 +693,33 @@
                 <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
                   <ui:SymbolIcon
                     Margin="0,0,8,0"
+                    VerticalAlignment="Center"
                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                     Symbol="CalendarLtr24" />
 
                   <molecules:DateRangeLabel
                     MinHeight="24"
+                    VerticalAlignment="Center"
                     DateFormat="MMM yyyy"
                     EndDate="{Binding PreviewedItem.EndDate}"
                     FontSize="12"
                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                     OpenEndText="Present"
                     Separator="&#x2013;"
+                    StartDate="{Binding PreviewedItem.StartDate}" />
+
+                  <TextBlock
+                    Margin="4,0"
+                    VerticalAlignment="Center"
+                    FontSize="12"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="•" />
+
+                  <atoms:DateSpanLabel
+                    VerticalAlignment="Center"
+                    EndDate="{Binding PreviewedItem.EndDate}"
+                    FontSize="12"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                     StartDate="{Binding PreviewedItem.StartDate}" />
                 </StackPanel>
 
