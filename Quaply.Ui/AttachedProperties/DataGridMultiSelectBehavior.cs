@@ -290,9 +290,10 @@ public static class DataGridMultiSelectBehavior
         GetAfterSyncCommand(grid)?.Execute(null);
     }
 
-    // Walks up the visual tree from the click point to check whether it
-    // landed on a CheckBox. Stops at DataGridRow since a checkbox can only
-    // ever live within its own row's bounds.
+    // Walks up the tree from the click point to check whether it landed on a
+    // CheckBox. Stops at DataGridRow since a checkbox can only ever live within
+    // its own row's bounds. Handles non-visual elements (e.g. Run inside a
+    // TextBlock) which VisualTreeHelper cannot walk.
     private static bool IsWithinCheckBox(DependencyObject? source)
     {
         while (source is not null)
@@ -307,9 +308,27 @@ public static class DataGridMultiSelectBehavior
                 return false;
             }
 
-            source = VisualTreeHelper.GetParent(source);
+            source = GetParentSafe(source);
         }
 
         return false;
+    }
+
+    private static DependencyObject? GetParentSafe(DependencyObject source)
+    {
+        // Run, Hyperlink, Span... are ContentElements, not Visuals.
+        if (source is ContentElement contentElement)
+        {
+            return ContentOperations.GetParent(contentElement)
+                ?? (contentElement as FrameworkContentElement)?.Parent;
+        }
+
+        if (source is Visual or System.Windows.Media.Media3D.Visual3D)
+        {
+            return VisualTreeHelper.GetParent(source);
+        }
+
+        // Fallback to the logical tree for anything else.
+        return LogicalTreeHelper.GetParent(source);
     }
 }
