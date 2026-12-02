@@ -337,21 +337,13 @@
                 </atoms:AdaptiveColumn>
 
                 <!--  Deleted On  -->
-                <DataGridTextColumn Width="*" Header="Deleted On">
-                  <DataGridTextColumn.ElementStyle>
-                    <Style TargetType="TextBlock">
-                      <Setter Property="Text" Value="{Binding DeletedAt, Converter={converters:RelativeDateTimeConverter}}" />
-
-                      <Setter Property="ToolTip">
-                        <Setter.Value>
-                          <ToolTip MaxWidth="{x:Static system:Double.PositiveInfinity}">
-                            <TextBlock Text="{Binding DeletedAt, Converter={converters:FullLocalDateTimeConverter}}" TextWrapping="NoWrap" />
-                          </ToolTip>
-                        </Setter.Value>
-                      </Setter>
-                    </Style>
-                  </DataGridTextColumn.ElementStyle>
-                </DataGridTextColumn>
+                <DataGridTemplateColumn Width="*" Header="Deleted On">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <atoms:RelativeDateTimeLabel Value="{Binding DeletedAt}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
 
                 <!--  Actions  -->
                 <DataGridTemplateColumn

@@ -364,10 +364,10 @@
                           <StackPanel VerticalAlignment="Center">
                             <TextBlock FontSize="12" Text="{Binding ResumeUsageText}" />
 
-                            <TextBlock
-                              FontSize="11"
-                              Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                              Text="{Binding UpdatedAt, Converter={converters:RelativeDateTimeConverter}}" />
+                            <atoms:RelativeDateTimeLabel
+                              Prefix="Updated"
+                              Style="{StaticResource CaptionRelativeDateTimeLabelStyle}"
+                              Value="{Binding UpdatedAt}" />
                           </StackPanel>
                         </DataTemplate>
                       </DataGridTemplateColumn.CellTemplate>
@@ -385,10 +385,10 @@
                           <StackPanel VerticalAlignment="Center">
                             <TextBlock FontSize="12" Text="{Binding ResumeUsageText}" />
 
-                            <TextBlock
-                              FontSize="11"
-                              Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                              Text="{Binding UpdatedAt, Converter={converters:RelativeDateTimeConverter}}" />
+                            <atoms:RelativeDateTimeLabel
+                              Prefix="Updated"
+                              Style="{StaticResource CaptionRelativeDateTimeLabelStyle}"
+                              Value="{Binding UpdatedAt}" />
                           </StackPanel>
                         </DataTemplate>
                       </DataGridTemplateColumn.CellTemplate>
@@ -413,20 +413,13 @@
                     </DataGridTemplateColumn>
 
                     <!--  Last Modified  -->
-                    <DataGridTextColumn Width="Auto" Header="Last Modified">
-                      <DataGridTextColumn.ElementStyle>
-                        <Style TargetType="TextBlock">
-                          <Setter Property="Text" Value="{Binding UpdatedAt, Converter={converters:RelativeDateTimeConverter}}" />
-                          <Setter Property="ToolTip">
-                            <Setter.Value>
-                              <ToolTip MaxWidth="{x:Static system:Double.PositiveInfinity}">
-                                <TextBlock Text="{Binding UpdatedAt, Converter={converters:FullLocalDateTimeConverter}}" TextWrapping="NoWrap" />
-                              </ToolTip>
-                            </Setter.Value>
-                          </Setter>
-                        </Style>
-                      </DataGridTextColumn.ElementStyle>
-                    </DataGridTextColumn>
+                    <DataGridTemplateColumn Width="Auto" Header="Last Modified">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <atoms:RelativeDateTimeLabel Value="{Binding UpdatedAt}" />
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                   </atoms:AdaptiveColumn.Expanded>
                 </atoms:AdaptiveColumn>
 
