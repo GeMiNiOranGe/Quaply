@@ -559,7 +559,7 @@
 
                 <!--  Duration  -->
                 <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
-                  <molecules:DateRangeLabel
+                  <molecules:DateRangeDisplay
                     MinHeight="24"
                     VerticalAlignment="Center"
                     DateFormat="MMM yyyy"

@@ -23,7 +23,7 @@ namespace Quaply.Ui.Views.Molecules;
 ///
 /// <para><b>Example</b></para>
 /// <code>
-/// &lt;molecules:DateRangeLabel
+/// &lt;molecules:DateRangeDisplay
 ///   StartDate="{Binding RangeStart}"
 ///   EndDate="{Binding RangeEnd}"
 ///   DateFormat="MMM yyyy"
@@ -32,13 +32,13 @@ namespace Quaply.Ui.Views.Molecules;
 /// /&gt;
 /// </code>
 /// </remarks>
-public class DateRangeLabel : Control
+public class DateRangeDisplay : Control
 {
-    static DateRangeLabel()
+    static DateRangeDisplay()
     {
         DefaultStyleKeyProperty.OverrideMetadata(
-            typeof(DateRangeLabel),
-            new FrameworkPropertyMetadata(typeof(DateRangeLabel))
+            typeof(DateRangeDisplay),
+            new FrameworkPropertyMetadata(typeof(DateRangeDisplay))
         );
     }
 
@@ -49,7 +49,7 @@ public class DateRangeLabel : Control
         DependencyProperty.Register(
             nameof(Icon),
             typeof(IconElement),
-            typeof(DateRangeLabel),
+            typeof(DateRangeDisplay),
             new PropertyMetadata(null)
         );
 
@@ -60,7 +60,7 @@ public class DateRangeLabel : Control
         DependencyProperty.Register(
             nameof(StartDate),
             typeof(DateOnly?),
-            typeof(DateRangeLabel),
+            typeof(DateRangeDisplay),
             new PropertyMetadata(null, OnDisplayValueChanged)
         );
 
@@ -71,7 +71,7 @@ public class DateRangeLabel : Control
         DependencyProperty.Register(
             nameof(EndDate),
             typeof(DateOnly?),
-            typeof(DateRangeLabel),
+            typeof(DateRangeDisplay),
             new PropertyMetadata(null, OnDisplayValueChanged)
         );
 
@@ -82,7 +82,7 @@ public class DateRangeLabel : Control
         DependencyProperty.Register(
             nameof(DateFormat),
             typeof(string),
-            typeof(DateRangeLabel),
+            typeof(DateRangeDisplay),
             new PropertyMetadata(null, OnDisplayValueChanged)
         );
 
@@ -93,7 +93,7 @@ public class DateRangeLabel : Control
         DependencyProperty.Register(
             nameof(Separator),
             typeof(string),
-            typeof(DateRangeLabel),
+            typeof(DateRangeDisplay),
             new PropertyMetadata(string.Empty)
         );
 
@@ -104,7 +104,7 @@ public class DateRangeLabel : Control
         DependencyProperty.Register(
             nameof(OpenEndText),
             typeof(string),
-            typeof(DateRangeLabel),
+            typeof(DateRangeDisplay),
             new PropertyMetadata(string.Empty)
         );
 
@@ -112,7 +112,7 @@ public class DateRangeLabel : Control
         DependencyProperty.RegisterReadOnly(
             nameof(StartText),
             typeof(string),
-            typeof(DateRangeLabel),
+            typeof(DateRangeDisplay),
             new PropertyMetadata(string.Empty)
         );
 
@@ -120,7 +120,7 @@ public class DateRangeLabel : Control
         DependencyProperty.RegisterReadOnly(
             nameof(EndText),
             typeof(string),
-            typeof(DateRangeLabel),
+            typeof(DateRangeDisplay),
             new PropertyMetadata(string.Empty)
         );
 
@@ -128,7 +128,7 @@ public class DateRangeLabel : Control
         DependencyProperty.RegisterReadOnly(
             nameof(IsOpenEnded),
             typeof(bool),
-            typeof(DateRangeLabel),
+            typeof(DateRangeDisplay),
             new PropertyMetadata(true)
         );
 
@@ -239,7 +239,7 @@ public class DateRangeLabel : Control
         DependencyPropertyChangedEventArgs e
     )
     {
-        var control = (DateRangeLabel)d;
+        var control = (DateRangeDisplay)d;
         var format = control.DateFormat;
 
         control.SetValue(
