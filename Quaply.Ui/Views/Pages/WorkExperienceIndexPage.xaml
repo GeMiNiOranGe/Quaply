@@ -691,12 +691,6 @@
 
                 <!--  Duration  -->
                 <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
-                  <ui:SymbolIcon
-                    Margin="0,0,8,0"
-                    VerticalAlignment="Center"
-                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    Symbol="CalendarLtr24" />
-
                   <molecules:DateRangeLabel
                     MinHeight="24"
                     VerticalAlignment="Center"
@@ -704,6 +698,7 @@
                     EndDate="{Binding PreviewedItem.EndDate}"
                     FontSize="12"
                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Icon="{ui:SymbolIcon CalendarLtr12}"
                     OpenEndText="Present"
                     Separator="&#x2013;"
                     StartDate="{Binding PreviewedItem.StartDate}" />

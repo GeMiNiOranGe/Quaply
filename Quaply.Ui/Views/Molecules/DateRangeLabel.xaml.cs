@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
+using Wpf.Ui.Controls;
 
 namespace Quaply.Ui.Views.Molecules;
 
@@ -40,6 +41,17 @@ public class DateRangeLabel : Control
             new FrameworkPropertyMetadata(typeof(DateRangeLabel))
         );
     }
+
+    /// <summary>
+    /// Identifies the <see cref="Icon"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty IconProperty =
+        DependencyProperty.Register(
+            nameof(Icon),
+            typeof(IconElement),
+            typeof(DateRangeLabel),
+            new PropertyMetadata(null)
+        );
 
     /// <summary>
     /// Identifies the <see cref="StartDate"/> dependency property.
@@ -137,6 +149,20 @@ public class DateRangeLabel : Control
     /// </summary>
     public static readonly DependencyProperty IsOpenEndedProperty =
         IsOpenEndedPropertyKey.DependencyProperty;
+
+    /// <summary>
+    /// Gets or sets the icon displayed. The default is <see langword="null"/>,
+    /// in which case the icon area is collapsed.
+    /// </summary>
+    /// <remarks>
+    /// Usage in XAML: <c>Icon="{ui:SymbolIcon Briefcase24}"</c>. The control
+    /// applies its own size and foreground; set them on the icon only to override.
+    /// </remarks>
+    public IconElement? Icon
+    {
+        get => (IconElement?)GetValue(IconProperty);
+        set => SetValue(IconProperty, value);
+    }
 
     /// <summary>
     /// Gets or sets the first date of the range. The default is
