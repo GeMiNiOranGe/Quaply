@@ -284,8 +284,11 @@
                                 FontSize="14"
                                 Foreground="{DynamicResource SystemFillColorCautionBrush}"
                                 Symbol="Warning24"
-                                ToolTip="{Binding MissingFieldsText}"
-                                Visibility="{Binding IsComplete, Converter={converters:InverseBooleanToVisibilityConverter}}" />
+                                Visibility="{Binding IsComplete, Converter={converters:InverseBooleanToVisibilityConverter}}">
+                                <ui:SymbolIcon.ToolTip>
+                                  <ToolTip Content="{Binding MissingFieldsText}" ContentStringFormat="Missing: {0}" />
+                                </ui:SymbolIcon.ToolTip>
+                              </ui:SymbolIcon>
                             </Grid>
 
                             <!--  Line 2: Email (trims) + Phone (never trims)  -->
@@ -337,8 +340,11 @@
                               FontSize="14"
                               Foreground="{DynamicResource SystemFillColorCautionBrush}"
                               Symbol="Warning24"
-                              ToolTip="{Binding MissingFieldsText}"
-                              Visibility="{Binding IsComplete, Converter={converters:InverseBooleanToVisibilityConverter}}" />
+                              Visibility="{Binding IsComplete, Converter={converters:InverseBooleanToVisibilityConverter}}">
+                              <ui:SymbolIcon.ToolTip>
+                                <ToolTip Content="{Binding MissingFieldsText}" ContentStringFormat="Missing: {0}" />
+                              </ui:SymbolIcon.ToolTip>
+                            </ui:SymbolIcon>
                           </StackPanel>
                         </DataTemplate>
                       </DataGridTemplateColumn.CellTemplate>
@@ -377,8 +383,11 @@
                               FontSize="14"
                               Foreground="{DynamicResource SystemFillColorCautionBrush}"
                               Symbol="Warning24"
-                              ToolTip="{Binding MissingFieldsText}"
-                              Visibility="{Binding IsComplete, Converter={converters:InverseBooleanToVisibilityConverter}}" />
+                              Visibility="{Binding IsComplete, Converter={converters:InverseBooleanToVisibilityConverter}}">
+                              <ui:SymbolIcon.ToolTip>
+                                <ToolTip Content="{Binding MissingFieldsText}" ContentStringFormat="Missing: {0}" />
+                              </ui:SymbolIcon.ToolTip>
+                            </ui:SymbolIcon>
                           </StackPanel>
                         </DataTemplate>
                       </DataGridTemplateColumn.CellTemplate>
@@ -742,27 +751,14 @@
                   Visibility="{Binding PreviewedItem.Email, Converter={converters:InverseNullToVisibilityConverter}}" />
 
                 <!--  Incomplete profile notice: tells the user what to fix before exporting  -->
-                <Border
-                  Margin="0,12,0,0"
-                  Padding="10,8"
-                  Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
-                  CornerRadius="4"
-                  Visibility="{Binding PreviewedItem.IsComplete, Converter={converters:InverseBooleanToVisibilityConverter}}">
-                  <StackPanel Orientation="Horizontal">
-                    <ui:SymbolIcon
-                      Margin="0,0,8,0"
-                      VerticalAlignment="Center"
-                      FontSize="14"
-                      Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                      Symbol="Warning24" />
-
-                    <TextBlock
-                      VerticalAlignment="Center"
-                      FontSize="13"
-                      Text="{Binding PreviewedItem.MissingFieldsText}"
-                      TextWrapping="Wrap" />
-                  </StackPanel>
-                </Border>
+                <ui:InfoBar
+                  Title="Missing"
+                  Margin="0,16,0,0"
+                  BorderThickness="0"
+                  IsClosable="False"
+                  Message="{Binding PreviewedItem.MissingFieldsText}"
+                  Severity="Warning"
+                  Visibility="{Binding PreviewedItem.IsComplete, Converter={converters:InverseBooleanToVisibilityConverter}}" />
 
                 <atoms:Divider Margin="0,16" />
 

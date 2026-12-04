@@ -63,7 +63,7 @@ public partial class ProfileItem(Profile profile) : ObservableObject, IIndexItem
     public bool IsComplete => MissingFields.Count == 0;
 
     public string? MissingFieldsText =>
-        IsComplete ? null : $"Missing: {string.Join(", ", MissingFields)}";
+        IsComplete ? null : string.Join(", ", MissingFields);
 
     private static List<string> BuildMissingFields(Profile profile)
     {
