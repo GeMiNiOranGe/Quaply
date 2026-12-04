@@ -8,6 +8,7 @@
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/DateRangeDisplay.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/EmptyState.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/LabeledComboBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/LabeledValue.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/PageHeader.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/PageNavigationBar.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/Pager.xaml" />

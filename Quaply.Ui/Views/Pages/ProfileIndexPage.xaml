@@ -40,16 +40,6 @@
       <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
     </Style>
 
-    <Style x:Key="PreviewLabelStyle" TargetType="TextBlock">
-      <Setter Property="FontSize" Value="13" />
-      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
-    </Style>
-
-    <Style x:Key="PreviewValueStyle" TargetType="TextBlock">
-      <Setter Property="FontSize" Value="14" />
-      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-    </Style>
-
     <DataTemplate x:Key="EnumNameTemplate">
       <TextBlock Text="{Binding Converter={converters:EnumDisplayNameConverter}}" />
     </DataTemplate>
@@ -729,7 +719,7 @@
               Grid.Row="1"
               VerticalScrollBarVisibility="Auto"
               Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
-              <StackPanel Margin="24,16">
+              <StackPanel Margin="24,16" Grid.IsSharedSizeScope="True">
                 <!--  Identity: full name + email  -->
                 <TextBlock
                   FontSize="18"
@@ -797,80 +787,35 @@
                 <!--  Contact & links  -->
                 <TextBlock Style="{StaticResource PreviewSectionHeaderStyle}" Text="Contact &amp; links" />
 
-                <Grid Margin="0,0,0,8" Visibility="{Binding PreviewedItem.PhoneNumber, Converter={converters:NullToVisibilityConverter}}">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="104" />
-                    <ColumnDefinition Width="*" />
-                  </Grid.ColumnDefinitions>
+                <molecules:LabeledValue
+                  Margin="0,0,0,8"
+                  Label="Phone"
+                  Visibility="{Binding PreviewedItem.PhoneNumber, Converter={converters:NullToVisibilityConverter}}"
+                  Value="{Binding PreviewedItem.PhoneNumber}" />
 
-                  <TextBlock Style="{StaticResource PreviewLabelStyle}" Text="Phone" />
+                <molecules:LabeledValue
+                  Margin="0,0,0,8"
+                  Label="LinkedIn"
+                  Visibility="{Binding PreviewedItem.LinkedInUsername, Converter={converters:NullToVisibilityConverter}}"
+                  Value="{Binding PreviewedItem.LinkedInUsername}" />
 
-                  <TextBlock
-                    Grid.Column="1"
-                    Style="{StaticResource PreviewValueStyle}"
-                    Text="{Binding PreviewedItem.PhoneNumber}"
-                    ToolTip="{Binding PreviewedItem.PhoneNumber}" />
-                </Grid>
+                <molecules:LabeledValue
+                  Margin="0,0,0,8"
+                  Label="GitHub"
+                  Visibility="{Binding PreviewedItem.GitHubUsername, Converter={converters:NullToVisibilityConverter}}"
+                  Value="{Binding PreviewedItem.GitHubUsername}" />
 
-                <Grid Margin="0,0,0,8" Visibility="{Binding PreviewedItem.LinkedInUsername, Converter={converters:NullToVisibilityConverter}}">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="104" />
-                    <ColumnDefinition Width="*" />
-                  </Grid.ColumnDefinitions>
+                <molecules:LabeledValue
+                  Margin="0,0,0,8"
+                  Label="Portfolio"
+                  Visibility="{Binding PreviewedItem.PortfolioUrl, Converter={converters:NullToVisibilityConverter}}"
+                  Value="{Binding PreviewedItem.PortfolioUrl}" />
 
-                  <TextBlock Style="{StaticResource PreviewLabelStyle}" Text="LinkedIn" />
-
-                  <TextBlock
-                    Grid.Column="1"
-                    Style="{StaticResource PreviewValueStyle}"
-                    Text="{Binding PreviewedItem.LinkedInUsername}"
-                    ToolTip="{Binding PreviewedItem.LinkedInUsername}" />
-                </Grid>
-
-                <Grid Margin="0,0,0,8" Visibility="{Binding PreviewedItem.GitHubUsername, Converter={converters:NullToVisibilityConverter}}">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="104" />
-                    <ColumnDefinition Width="*" />
-                  </Grid.ColumnDefinitions>
-
-                  <TextBlock Style="{StaticResource PreviewLabelStyle}" Text="GitHub" />
-
-                  <TextBlock
-                    Grid.Column="1"
-                    Style="{StaticResource PreviewValueStyle}"
-                    Text="{Binding PreviewedItem.GitHubUsername}"
-                    ToolTip="{Binding PreviewedItem.GitHubUsername}" />
-                </Grid>
-
-                <Grid Margin="0,0,0,8" Visibility="{Binding PreviewedItem.PortfolioUrl, Converter={converters:NullToVisibilityConverter}}">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="104" />
-                    <ColumnDefinition Width="*" />
-                  </Grid.ColumnDefinitions>
-
-                  <TextBlock Style="{StaticResource PreviewLabelStyle}" Text="Portfolio" />
-
-                  <TextBlock
-                    Grid.Column="1"
-                    Style="{StaticResource PreviewValueStyle}"
-                    Text="{Binding PreviewedItem.PortfolioUrl}"
-                    ToolTip="{Binding PreviewedItem.PortfolioUrl}" />
-                </Grid>
-
-                <Grid Margin="0,0,0,8" Visibility="{Binding PreviewedItem.DateOfBirth, Converter={converters:NullToVisibilityConverter}}">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="104" />
-                    <ColumnDefinition Width="*" />
-                  </Grid.ColumnDefinitions>
-
-                  <TextBlock Style="{StaticResource PreviewLabelStyle}" Text="Date of birth" />
-
-                  <TextBlock
-                    Grid.Column="1"
-                    Style="{StaticResource PreviewValueStyle}"
-                    Text="{Binding PreviewedItem.DateOfBirth, StringFormat='{}{0:dd MMM yyyy}'}"
-                    ToolTip="{Binding PreviewedItem.DateOfBirth, StringFormat='{}{0:dd MMM yyyy}'}" />
-                </Grid>
+                <molecules:LabeledValue
+                  Margin="0,0,0,8"
+                  Label="Date of birth"
+                  Visibility="{Binding PreviewedItem.DateOfBirth, Converter={converters:NullToVisibilityConverter}}"
+                  Value="{Binding PreviewedItem.DateOfBirth, StringFormat='{}{0:dd MMM yyyy}'}" />
 
                 <TextBlock
                   FontSize="13"
@@ -884,35 +829,15 @@
                 <!--  Timeline  -->
                 <TextBlock Style="{StaticResource PreviewSectionHeaderStyle}" Text="Timeline" />
 
-                <Grid Margin="0,0,0,8">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="104" />
-                    <ColumnDefinition Width="*" />
-                  </Grid.ColumnDefinitions>
+                <molecules:LabeledValue
+                  Margin="0,0,0,8"
+                  Label="Created"
+                  Value="{Binding PreviewedItem.CreatedAt, Converter={converters:RelativeDateTimeConverter}}" />
 
-                  <TextBlock Style="{StaticResource PreviewLabelStyle}" Text="Created" />
-
-                  <TextBlock
-                    Grid.Column="1"
-                    FontSize="14"
-                    Text="{Binding PreviewedItem.CreatedAt, Converter={converters:RelativeDateTimeConverter}}"
-                    ToolTip="{Binding PreviewedItem.CreatedAt, Converter={converters:FullLocalDateTimeConverter}}" />
-                </Grid>
-
-                <Grid Margin="0,0,0,8">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="104" />
-                    <ColumnDefinition Width="*" />
-                  </Grid.ColumnDefinitions>
-
-                  <TextBlock Style="{StaticResource PreviewLabelStyle}" Text="Last updated" />
-
-                  <TextBlock
-                    Grid.Column="1"
-                    FontSize="14"
-                    Text="{Binding PreviewedItem.UpdatedAt, Converter={converters:RelativeDateTimeConverter}}"
-                    ToolTip="{Binding PreviewedItem.UpdatedAt, Converter={converters:FullLocalDateTimeConverter}}" />
-                </Grid>
+                <molecules:LabeledValue
+                  Margin="0,0,0,8"
+                  Label="Last updated"
+                  Value="{Binding PreviewedItem.UpdatedAt, Converter={converters:RelativeDateTimeConverter}}" />
               </StackPanel>
             </ScrollViewer>
 
