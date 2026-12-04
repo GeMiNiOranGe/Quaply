@@ -247,22 +247,6 @@
                 </Style>
               </atoms:AdaptiveDataGrid.Style>
 
-              <atoms:AdaptiveDataGrid.Resources>
-                <DataGridTemplateColumn
-                  x:Key="GitHubColumn"
-                  Width="*"
-                  Header="GitHub">
-                  <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                      <TextBlock
-                        VerticalAlignment="Center"
-                        Text="{Binding GitHubUsername, TargetNullValue='—'}"
-                        TextTrimming="CharacterEllipsis" />
-                    </DataTemplate>
-                  </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-              </atoms:AdaptiveDataGrid.Resources>
-
               <atoms:AdaptiveDataGrid.Layout>
                 <!--  Bulk select checkbox  -->
                 <DataGridTemplateColumn Width="Auto">
@@ -288,18 +272,23 @@
                   </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
 
-                <atoms:AdaptiveColumn Breakpoints="0;960">
+                <atoms:AdaptiveColumn Breakpoints="0;800;1200">
                   <atoms:AdaptiveColumn.Compact>
-                    <!--  Full Name + Email  -->
-                    <DataGridTemplateColumn Width="*" Header="Name / Email">
+                    <!--  Full Name + Contact  -->
+                    <DataGridTemplateColumn Width="*" Header="Name / Contact">
                       <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                           <StackPanel VerticalAlignment="Center">
-                            <StackPanel Orientation="Horizontal">
-                              <TextBlock FontWeight="SemiBold" Text="{Binding FullName}" />
+                            <!--  Line 1: Full Name + incomplete hint  -->
+                            <Grid ColumnDefinitions="*,Auto">
+                              <TextBlock
+                                FontWeight="SemiBold"
+                                Text="{Binding FullName}"
+                                TextTrimming="CharacterEllipsis" />
 
                               <!--  Incomplete profile hint  -->
                               <ui:SymbolIcon
+                                Grid.Column="1"
                                 Margin="8,0,0,0"
                                 VerticalAlignment="Center"
                                 FontSize="14"
@@ -307,12 +296,33 @@
                                 Symbol="Warning24"
                                 ToolTip="{Binding MissingFieldsText}"
                                 Visibility="{Binding IsComplete, Converter={converters:InverseBooleanToVisibilityConverter}}" />
-                            </StackPanel>
+                            </Grid>
 
-                            <TextBlock
-                              FontSize="12"
-                              Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                              Text="{Binding Email, TargetNullValue='No email'}" />
+                            <!--  Line 2: Email (trims) + Phone (never trims)  -->
+                            <Grid ColumnDefinitions="*,Auto">
+                              <TextBlock
+                                FontSize="12"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Text="{Binding Email, TargetNullValue='No email'}"
+                                TextTrimming="CharacterEllipsis" />
+
+                              <TextBlock
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                FontSize="12"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Text="{Binding PhoneNumber, StringFormat='· {0}'}">
+                                <TextBlock.Style>
+                                  <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                      <DataTrigger Binding="{Binding PhoneNumber}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                      </DataTrigger>
+                                    </Style.Triggers>
+                                  </Style>
+                                </TextBlock.Style>
+                              </TextBlock>
+                            </Grid>
                           </StackPanel>
                         </DataTemplate>
                       </DataGridTemplateColumn.CellTemplate>
@@ -321,7 +331,7 @@
 
                   <atoms:AdaptiveColumn.Medium>
                     <!--  Full Name  -->
-                    <DataGridTemplateColumn Width="2*" Header="Full Name">
+                    <DataGridTemplateColumn Width="*" Header="Full Name">
                       <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                           <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
@@ -344,21 +354,62 @@
                       </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <!--  Email  -->
+                    <DataGridTemplateColumn Width="*" Header="Contact">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Email, TargetNullValue='—'}" TextTrimming="CharacterEllipsis" />
+
+                            <TextBlock
+                              FontSize="12"
+                              Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                              Text="{Binding PhoneNumber, TargetNullValue='—'}" />
+                          </StackPanel>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                  </atoms:AdaptiveColumn.Medium>
+
+                  <atoms:AdaptiveColumn.Expanded>
+                    <DataGridTemplateColumn Width="*" Header="Full Name">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                            <TextBlock
+                              VerticalAlignment="Center"
+                              Text="{Binding FullName}"
+                              TextTrimming="CharacterEllipsis" />
+
+                            <!--  Incomplete profile hint  -->
+                            <ui:SymbolIcon
+                              Margin="8,0,0,0"
+                              VerticalAlignment="Center"
+                              FontSize="14"
+                              Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                              Symbol="Warning24"
+                              ToolTip="{Binding MissingFieldsText}"
+                              Visibility="{Binding IsComplete, Converter={converters:InverseBooleanToVisibilityConverter}}" />
+                          </StackPanel>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
                     <DataGridTextColumn
-                      Width="2*"
+                      Width="*"
                       Binding="{Binding Email, TargetNullValue='—'}"
                       Header="Email" />
-                  </atoms:AdaptiveColumn.Medium>
+
+                    <DataGridTextColumn
+                      Width="*"
+                      Binding="{Binding PhoneNumber, TargetNullValue='—'}"
+                      Header="Phone" />
+                  </atoms:AdaptiveColumn.Expanded>
                 </atoms:AdaptiveColumn>
 
-                <atoms:AdaptiveColumn Breakpoints="0;800;1120">
+                <atoms:AdaptiveColumn Breakpoints="0;960">
                   <atoms:AdaptiveColumn.Compact>
-                    <!--  GitHub  -->
-                    <StaticResource ResourceKey="GitHubColumn" />
-
-                    <!--  Details  -->
-                    <DataGridTemplateColumn Width="*" Header="Details">
+                    <!--  Resume usage + Last Modified  -->
+                    <DataGridTemplateColumn Width="Auto" Header="Usage / Modified">
                       <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                           <StackPanel VerticalAlignment="Center">
@@ -375,30 +426,6 @@
                   </atoms:AdaptiveColumn.Compact>
 
                   <atoms:AdaptiveColumn.Medium>
-                    <!--  GitHub  -->
-                    <StaticResource ResourceKey="GitHubColumn" />
-
-                    <!--  Resume usage + Last Modified  -->
-                    <DataGridTemplateColumn Width="Auto" Header="Usage / Modified">
-                      <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                          <StackPanel VerticalAlignment="Center">
-                            <TextBlock FontSize="12" Text="{Binding ResumeUsageText}" />
-
-                            <atoms:RelativeDateTimeLabel
-                              Prefix="Updated"
-                              Style="{StaticResource CaptionRelativeDateTimeLabelStyle}"
-                              Value="{Binding UpdatedAt}" />
-                          </StackPanel>
-                        </DataTemplate>
-                      </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                  </atoms:AdaptiveColumn.Medium>
-
-                  <atoms:AdaptiveColumn.Expanded>
-                    <!--  GitHub  -->
-                    <StaticResource ResourceKey="GitHubColumn" />
-
                     <!--  Resumes count  -->
                     <DataGridTemplateColumn Width="Auto" Header="Resumes">
                       <DataGridTemplateColumn.CellTemplate>
@@ -420,7 +447,7 @@
                         </DataTemplate>
                       </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                  </atoms:AdaptiveColumn.Expanded>
+                  </atoms:AdaptiveColumn.Medium>
                 </atoms:AdaptiveColumn>
 
                 <!--  Actions  -->
