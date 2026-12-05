@@ -6,37 +6,34 @@ using Wpf.Ui.Controls;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that shows an icon, a title, a description and an
-/// optional action area. It has no knowledge of why it is shown or which actions apply.
+/// A presentational molecule that displays an optional icon, title,
+/// description and action area.
 /// </summary>
+///
 /// <remarks>
-/// The consumer decides when the control is visible (bind <see cref="UIElement.Visibility"/>)
-/// and which actions appear (put them in <see cref="Actions"/> and control their visibility).
-/// The control does not set its own DataContext, so bindings resolve against the consumer.
-/// The visual structure lives in the default template (Themes/Generic.xaml).
+/// <para>
+/// The control does not decide when it is shown or which actions apply.
+/// The consumer binds <see cref="UIElement.Visibility"/> and controls the
+/// visibility of the content placed in <see cref="Actions"/>.
+/// </para>
+/// <para>
+/// Every part is optional. An area whose value is empty or <see langword="null"/>
+/// is collapsed together with its spacing.
+/// </para>
+/// <para>
+/// The visual structure lives in the default <see cref="ControlTemplate"/>
+/// (Themes/Generic.xaml) and can be replaced by the consumer.
+/// </para>
 ///
 /// <para><b>Example</b></para>
-/// <code language="xml">
+/// <code>
 /// &lt;molecules:EmptyState
-///   Title="{Binding EmptyStateTitle}"
-///   Description="{Binding EmptyStateDescription}"
-///   Icon="{ui:SymbolIcon Briefcase24}"
-///   Visibility="{Binding HasVisibleItems, Converter={converters:InverseBooleanToVisibilityConverter}}"
+///   Title="{Binding TitleText}"
+///   Description="{Binding DescriptionText}"
+///   Icon="{ui:SymbolIcon Icon24}"
+///   Visibility="{Binding HasItems, Converter={converters:InverseBooleanToVisibilityConverter}}"
 /// &gt;
-///   &lt;StackPanel&gt;
-///     &lt;ui:Button
-///       Appearance="Primary"
-///       Command="{Binding AddItemCommand}"
-///       Content="Add item"
-///       Icon="{ui:SymbolIcon Add24}"
-///       Visibility="{Binding HasAnyItems, Converter={converters:InverseBooleanToVisibilityConverter}}"
-///     /&gt;
-///     &lt;ui:Button
-///       Command="{Binding ClearFiltersCommand}"
-///       Content="Clear filters"
-///       Visibility="{Binding HasAnyItems, Converter={converters:BooleanToVisibilityConverter}}"
-///     /&gt;
-///   &lt;/StackPanel&gt;
+///   &lt;ui:Button Command="{Binding GoToNextCommand}" Content="Continue" /&gt;
 /// &lt;/molecules:EmptyState&gt;
 /// </code>
 /// </remarks>
@@ -96,13 +93,9 @@ public class EmptyState : Control
         );
 
     /// <summary>
-    /// Gets or sets the icon displayed above the title. The default is <see langword="null"/>,
-    /// in which case the icon area is collapsed.
+    /// Gets or sets the icon displayed above the title. The default is
+    /// <see langword="null"/>, in which case the icon area is collapsed.
     /// </summary>
-    /// <remarks>
-    /// Usage in XAML: <c>Icon="{ui:SymbolIcon Briefcase24}"</c>.
-    /// The control applies its own size and foreground; set them on the icon only to override.
-    /// </remarks>
     public IconElement? Icon
     {
         get => (IconElement?)GetValue(IconProperty);
@@ -110,7 +103,8 @@ public class EmptyState : Control
     }
 
     /// <summary>
-    /// Gets or sets the headline text. The default is an empty string.
+    /// Gets or sets the headline text. The default is
+    /// <see cref="string.Empty"/>, in which case the title area is collapsed.
     /// </summary>
     public string Title
     {
@@ -119,8 +113,9 @@ public class EmptyState : Control
     }
 
     /// <summary>
-    /// Gets or sets the secondary text shown below <see cref="Title"/>.
-    /// The default is an empty string.
+    /// Gets or sets the secondary text shown below <see cref="Title"/>. The
+    /// default is <see cref="string.Empty"/>, in which case the description
+    /// area is collapsed.
     /// </summary>
     public string Description
     {
@@ -130,7 +125,9 @@ public class EmptyState : Control
 
     /// <summary>
     /// Gets or sets the content shown below the description, usually buttons.
-    /// Wrap several elements in a panel, because this is a single object.
+    /// The default is <see langword="null"/>, in which case the action area is
+    /// collapsed. Wrap several elements in a panel, because this is a single
+    /// object.
     /// </summary>
     public object? Actions
     {

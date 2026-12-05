@@ -179,10 +179,11 @@
         </shells:CollectionShell.HeaderContent>
 
         <shells:CollectionShell.EmptyContent>
-          <molecules:EmptyState
-            Title="{Binding EmptyStateTitle}"
-            Description="{Binding EmptyStateMessage}"
-            Icon="{ui:SymbolIcon Briefcase48}">
+          <molecules:EmptyState Title="{Binding EmptyStateTitle}" Description="{Binding EmptyStateMessage}">
+            <molecules:EmptyState.Icon>
+              <ui:SymbolIcon FontSize="48" Symbol="Briefcase48" />
+            </molecules:EmptyState.Icon>
+
             <StackPanel>
               <ui:Button
                 Appearance="Primary"
@@ -650,26 +651,15 @@
             </Border>
 
             <!--  Empty state: panel is pinned but nothing selected yet  -->
-            <StackPanel
+            <molecules:EmptyState
               Grid.Row="1"
               Margin="16"
-              HorizontalAlignment="Center"
-              VerticalAlignment="Center"
+              Description="Select a row to preview its details"
               Visibility="{Binding PreviewedItem, Converter={converters:InverseNullToVisibilityConverter}}">
-              <ui:SymbolIcon
-                HorizontalAlignment="Center"
-                FontSize="32"
-                Foreground="{DynamicResource TextFillColorDisabledBrush}"
-                Symbol="DocumentSearch24" />
-
-              <TextBlock
-                Margin="0,8,0,0"
-                HorizontalAlignment="Center"
-                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                Text="Select a row to preview its details"
-                TextAlignment="Center"
-                TextWrapping="Wrap" />
-            </StackPanel>
+              <molecules:EmptyState.Icon>
+                <ui:SymbolIcon FontSize="32" Symbol="DocumentSearch24" />
+              </molecules:EmptyState.Icon>
+            </molecules:EmptyState>
 
             <!--  Content  -->
             <ScrollViewer
