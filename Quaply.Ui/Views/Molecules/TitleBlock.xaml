@@ -1,0 +1,65 @@
+﻿<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:molecules="clr-namespace:Quaply.Ui.Views.Molecules">
+  <Style TargetType="{x:Type molecules:TitleBlock}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type molecules:TitleBlock}">
+          <StackPanel>
+            <TextBlock
+              x:Name="PART_Title"
+              Text="{TemplateBinding Title}"
+              TextWrapping="Wrap" />
+
+            <Grid x:Name="subtitleHost" Margin="0,4,0,0">
+              <TextBlock
+                x:Name="subtitle"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{TemplateBinding Subtitle}"
+                TextWrapping="Wrap" />
+
+              <TextBlock
+                x:Name="subtitlePlaceholder"
+                FontStyle="Italic"
+                Foreground="{DynamicResource TextFillColorDisabledBrush}"
+                Text="{TemplateBinding SubtitlePlaceholder}"
+                TextWrapping="Wrap"
+                Visibility="Collapsed" />
+            </Grid>
+          </StackPanel>
+
+          <ControlTemplate.Triggers>
+            <!--  Subtitle empty: swap to placeholder  -->
+            <Trigger Property="Subtitle" Value="">
+              <Setter TargetName="subtitle" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="subtitlePlaceholder" Property="Visibility" Value="Visible" />
+            </Trigger>
+
+            <Trigger Property="Subtitle" Value="{x:Null}">
+              <Setter TargetName="subtitle" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="subtitlePlaceholder" Property="Visibility" Value="Visible" />
+            </Trigger>
+
+            <!--  Both empty: hide the whole subtitle line  -->
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Subtitle" Value="" />
+                <Condition Property="SubtitlePlaceholder" Value="" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="subtitleHost" Property="Visibility" Value="Collapsed" />
+            </MultiTrigger>
+
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Subtitle" Value="{x:Null}" />
+                <Condition Property="SubtitlePlaceholder" Value="" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="subtitleHost" Property="Visibility" Value="Collapsed" />
+            </MultiTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

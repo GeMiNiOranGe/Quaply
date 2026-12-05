@@ -677,17 +677,11 @@
               VerticalScrollBarVisibility="Auto"
               Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
               <StackPanel Margin="24,16">
-                <TextBlock
-                  FontSize="18"
-                  FontWeight="SemiBold"
-                  Text="{Binding PreviewedItem.CompanyName}"
-                  TextWrapping="Wrap" />
-
-                <TextBlock
-                  Margin="0,2,0,0"
-                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                  Text="{Binding PreviewedItem.PositionTitle}"
-                  TextWrapping="Wrap" />
+                <molecules:TitleBlock
+                  Title="{Binding PreviewedItem.CompanyName}"
+                  Subtitle="{Binding PreviewedItem.PositionTitle}"
+                  TitleFontSize="18"
+                  TitleFontWeight="SemiBold" />
 
                 <!--  Duration  -->
                 <StackPanel Margin="0,8,0,0" Orientation="Horizontal">

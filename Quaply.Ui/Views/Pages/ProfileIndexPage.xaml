@@ -729,26 +729,12 @@
               VerticalScrollBarVisibility="Auto"
               Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
               <StackPanel Margin="24,16" Grid.IsSharedSizeScope="True">
-                <!--  Identity: full name + email  -->
-                <TextBlock
-                  FontSize="18"
-                  FontWeight="SemiBold"
-                  Text="{Binding PreviewedItem.FullName}"
-                  TextWrapping="Wrap" />
-
-                <TextBlock
-                  Margin="0,2,0,0"
-                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                  Text="{Binding PreviewedItem.Email}"
-                  TextWrapping="Wrap"
-                  Visibility="{Binding PreviewedItem.Email, Converter={converters:NullToVisibilityConverter}}" />
-
-                <TextBlock
-                  Margin="0,2,0,0"
-                  FontStyle="Italic"
-                  Foreground="{DynamicResource TextFillColorDisabledBrush}"
-                  Text="No email added."
-                  Visibility="{Binding PreviewedItem.Email, Converter={converters:InverseNullToVisibilityConverter}}" />
+                <molecules:TitleBlock
+                  Title="{Binding PreviewedItem.FullName}"
+                  Subtitle="{Binding PreviewedItem.Email}"
+                  SubtitlePlaceholder="No email added."
+                  TitleFontSize="18"
+                  TitleFontWeight="SemiBold" />
 
                 <!--  Incomplete profile notice: tells the user what to fix before exporting  -->
                 <ui:InfoBar
