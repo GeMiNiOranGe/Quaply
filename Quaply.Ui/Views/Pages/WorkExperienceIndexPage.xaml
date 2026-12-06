@@ -746,43 +746,18 @@
               BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
               BorderThickness="0,1,0,0"
               Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition />
-                  <ColumnDefinition Width="8" />
-                  <ColumnDefinition />
-                  <ColumnDefinition Width="8" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-
-                <ui:Button
-                  Grid.Column="0"
-                  Padding="16,8"
-                  HorizontalAlignment="Stretch"
-                  Command="{Binding EditCommand}"
-                  CommandParameter="{Binding PreviewedItem}"
-                  Content="Edit"
-                  Icon="{ui:SymbolIcon Edit24}" />
-
-                <ui:Button
-                  Grid.Column="2"
-                  Padding="16,8"
-                  HorizontalAlignment="Stretch"
-                  Appearance="Transparent"
-                  Command="{Binding DuplicateCommand}"
-                  CommandParameter="{Binding PreviewedItem}"
-                  Content="Duplicate"
-                  Icon="{ui:SymbolIcon Copy24}" />
-
-                <ui:Button
-                  Grid.Column="4"
-                  Command="{Binding DeleteCommand}"
-                  CommandParameter="{Binding PreviewedItem}"
-                  Style="{StaticResource IconOnlyButtonStyle}"
-                  ToolTip="Delete">
-                  <ui:SymbolIcon Foreground="IndianRed" Symbol="Delete24" />
-                </ui:Button>
-              </Grid>
+              <molecules:ActionBar
+                CommandParameter="{Binding PreviewedItem}"
+                PrimaryCommand="{Binding EditCommand}"
+                PrimaryIcon="{ui:SymbolIcon Edit16}"
+                PrimaryText="Edit"
+                SecondaryCommand="{Binding DuplicateCommand}"
+                SecondaryIcon="{ui:SymbolIcon Copy16}"
+                SecondaryText="Duplicate"
+                TertiaryCommand="{Binding DeleteCommand}"
+                TertiaryForeground="IndianRed"
+                TertiaryIcon="{ui:SymbolIcon Delete16}"
+                TertiaryToolTip="Move to trash" />
             </Border>
           </Grid>
         </ui:Card>

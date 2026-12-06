@@ -1,0 +1,63 @@
+﻿<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:molecules="clr-namespace:Quaply.Ui.Views.Molecules"
+  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+  <Style TargetType="{x:Type molecules:ActionBar}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type molecules:ActionBar}">
+          <Grid ColumnDefinitions="*,8,*,8,Auto">
+            <!--  TODO: replace Appearance="Secondary" with SecondaryTextButtonStyle  -->
+            <ui:Button
+              Grid.Column="0"
+              HorizontalAlignment="Stretch"
+              Appearance="Secondary"
+              Command="{TemplateBinding PrimaryCommand}"
+              CommandParameter="{TemplateBinding CommandParameter}"
+              Content="{TemplateBinding PrimaryText}"
+              Icon="{TemplateBinding PrimaryIcon}"
+              Style="{DynamicResource TextButtonStyle}" />
+
+            <ui:Button
+              x:Name="secondaryButton"
+              Grid.Column="2"
+              HorizontalAlignment="Stretch"
+              Command="{TemplateBinding SecondaryCommand}"
+              CommandParameter="{TemplateBinding CommandParameter}"
+              Content="{TemplateBinding SecondaryText}"
+              Foreground="{TemplateBinding SecondaryForeground}"
+              Icon="{TemplateBinding SecondaryIcon}"
+              Style="{DynamicResource TextButtonStyle}"
+              ToolTip="{TemplateBinding SecondaryToolTip}" />
+
+            <ui:Button
+              x:Name="tertiaryButton"
+              Grid.Column="4"
+              Command="{TemplateBinding TertiaryCommand}"
+              CommandParameter="{TemplateBinding CommandParameter}"
+              Content="{TemplateBinding TertiaryIcon}"
+              Foreground="{TemplateBinding TertiaryForeground}"
+              Style="{DynamicResource IconOnlyButtonStyle}"
+              ToolTip="{TemplateBinding TertiaryToolTip}" />
+          </Grid>
+
+          <ControlTemplate.Triggers>
+            <!--  Hide the tertiary button when no icon is supplied.  -->
+            <Trigger Property="TertiaryIcon" Value="{x:Null}">
+              <Setter TargetName="tertiaryButton" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+
+            <!--  A null foreground falls back to the theme foreground.  -->
+            <Trigger Property="SecondaryForeground" Value="{x:Null}">
+              <Setter TargetName="secondaryButton" Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            </Trigger>
+            <Trigger Property="TertiaryForeground" Value="{x:Null}">
+              <Setter TargetName="tertiaryButton" Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

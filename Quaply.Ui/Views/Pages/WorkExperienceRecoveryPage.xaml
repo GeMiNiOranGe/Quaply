@@ -602,34 +602,16 @@
               BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
               BorderThickness="0,1,0,0"
               Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition />
-                  <ColumnDefinition Width="8" />
-                  <ColumnDefinition />
-                </Grid.ColumnDefinitions>
-
-                <ui:Button
-                  Grid.Column="0"
-                  Padding="16,8"
-                  HorizontalAlignment="Stretch"
-                  Command="{Binding RestoreCommand}"
-                  CommandParameter="{Binding PreviewedItem}"
-                  Content="Restore"
-                  Icon="{ui:SymbolIcon ArrowUndo24}" />
-
-                <ui:Button
-                  Grid.Column="2"
-                  Padding="16,8"
-                  HorizontalAlignment="Stretch"
-                  Appearance="Transparent"
-                  Command="{Binding PurgeCommand}"
-                  CommandParameter="{Binding PreviewedItem}"
-                  Content="Delete"
-                  Foreground="IndianRed"
-                  Icon="{ui:SymbolIcon Delete24}"
-                  ToolTip="Delete permanently" />
-              </Grid>
+              <molecules:ActionBar
+                CommandParameter="{Binding PreviewedItem}"
+                PrimaryCommand="{Binding RestoreCommand}"
+                PrimaryIcon="{ui:SymbolIcon ArrowUndo16}"
+                PrimaryText="Restore"
+                SecondaryCommand="{Binding PurgeCommand}"
+                SecondaryForeground="IndianRed"
+                SecondaryIcon="{ui:SymbolIcon Delete16}"
+                SecondaryText="Delete"
+                SecondaryToolTip="Delete permanently" />
             </Border>
           </Grid>
         </ui:Card>
