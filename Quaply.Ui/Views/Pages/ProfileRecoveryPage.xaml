@@ -464,193 +464,167 @@
           </Style>
         </Grid.Style>
 
-        <ui:Card
-          Padding="0"
-          HorizontalAlignment="Stretch"
-          VerticalAlignment="Stretch"
-          HorizontalContentAlignment="Stretch"
-          VerticalContentAlignment="Stretch">
-          <ui:Card.Style>
-            <Style BasedOn="{StaticResource {x:Type ui:Card}}" TargetType="ui:Card">
-              <Style.Triggers>
-                <DataTrigger Binding="{Binding IsPreviewOverlayMode}" Value="True">
-                  <Setter Property="Effect" Value="{StaticResource FloatingBarShadow}" />
-                  <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" />
-                </DataTrigger>
-              </Style.Triggers>
-            </Style>
-          </ui:Card.Style>
+        <shells:PanelShell
+          FooterPadding="24,8"
+          FooterVisibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}"
+          HeaderPadding="24,8"
+          IsElevated="{Binding IsPreviewOverlayMode}">
+          <shells:PanelShell.HeaderContent>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
 
-          <Grid>
-            <Grid.RowDefinitions>
-              <RowDefinition Height="Auto" />
-              <RowDefinition Height="*" />
-              <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+              <TextBlock
+                VerticalAlignment="Center"
+                FontSize="18"
+                FontWeight="SemiBold"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="Details" />
 
-            <!--  Panel header  -->
-            <Border
-              Grid.Row="0"
-              Padding="24,12"
-              BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-              BorderThickness="0,0,0,1">
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <!--  Pin toggle  -->
+                <ui:Button
+                  Command="{Binding TogglePreviewPanelPinCommand}"
+                  Icon="{Binding IsPreviewPanelPinned, Converter={converters:PinIconConverter}}"
+                  Style="{StaticResource IconOnlyButtonStyle}"
+                  ToolTip="{Binding PinTooltip}"
+                  Visibility="{Binding IsPreviewOverlayMode, Converter={converters:InverseBooleanToVisibilityConverter}}" />
 
-                <TextBlock
-                  VerticalAlignment="Center"
-                  FontSize="18"
-                  FontWeight="SemiBold"
-                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                  Text="Details" />
+                <ui:Button
+                  Margin="8,0,0,0"
+                  Command="{Binding ClosePreviewPanelCommand}"
+                  Icon="{ui:SymbolIcon Dismiss24}"
+                  Style="{StaticResource IconOnlyButtonStyle}"
+                  ToolTip="Close" />
+              </StackPanel>
+            </Grid>
+          </shells:PanelShell.HeaderContent>
 
-                <StackPanel Grid.Column="1" Orientation="Horizontal">
-                  <!--  Pin toggle  -->
-                  <ui:Button
-                    Command="{Binding TogglePreviewPanelPinCommand}"
-                    Icon="{Binding IsPreviewPanelPinned, Converter={converters:PinIconConverter}}"
-                    Style="{StaticResource IconOnlyButtonStyle}"
-                    ToolTip="{Binding PinTooltip}"
-                    Visibility="{Binding IsPreviewOverlayMode, Converter={converters:InverseBooleanToVisibilityConverter}}" />
+          <shells:PanelShell.BodyContent>
+            <Grid>
+              <!--  Empty state: panel is pinned but nothing selected yet  -->
+              <molecules:EmptyState
+                Grid.Row="1"
+                Margin="16"
+                Description="Select a row to preview its details"
+                Visibility="{Binding PreviewedItem, Converter={converters:InverseNullToVisibilityConverter}}">
+                <molecules:EmptyState.Icon>
+                  <ui:SymbolIcon FontSize="32" Symbol="DocumentSearch24" />
+                </molecules:EmptyState.Icon>
+              </molecules:EmptyState>
 
-                  <ui:Button
-                    Margin="8,0,0,0"
-                    Command="{Binding ClosePreviewPanelCommand}"
-                    Icon="{ui:SymbolIcon Dismiss24}"
-                    Style="{StaticResource IconOnlyButtonStyle}"
-                    ToolTip="Close" />
-                </StackPanel>
-              </Grid>
-            </Border>
+              <!--  Content  -->
+              <ScrollViewer
+                Grid.Row="1"
+                VerticalScrollBarVisibility="Auto"
+                Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
+                <StackPanel Margin="24,16" Grid.IsSharedSizeScope="True">
+                  <molecules:TitleBlock
+                    Title="{Binding PreviewedItem.FullName}"
+                    Subtitle="{Binding PreviewedItem.Email}"
+                    SubtitlePlaceholder="No email added."
+                    TitleFontSize="18"
+                    TitleFontWeight="SemiBold" />
 
-            <!--  Empty state: panel is pinned but nothing selected yet  -->
-            <molecules:EmptyState
-              Grid.Row="1"
-              Margin="16"
-              Description="Select a row to preview its details"
-              Visibility="{Binding PreviewedItem, Converter={converters:InverseNullToVisibilityConverter}}">
-              <molecules:EmptyState.Icon>
-                <ui:SymbolIcon FontSize="32" Symbol="DocumentSearch24" />
-              </molecules:EmptyState.Icon>
-            </molecules:EmptyState>
+                  <atoms:Divider Margin="0,16" />
 
-            <!--  Content  -->
-            <ScrollViewer
-              Grid.Row="1"
-              VerticalScrollBarVisibility="Auto"
-              Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
-              <StackPanel Margin="24,16" Grid.IsSharedSizeScope="True">
-                <molecules:TitleBlock
-                  Title="{Binding PreviewedItem.FullName}"
-                  Subtitle="{Binding PreviewedItem.Email}"
-                  SubtitlePlaceholder="No email added."
-                  TitleFontSize="18"
-                  TitleFontWeight="SemiBold" />
+                  <!--  Usage: helps decide restore vs. delete permanently  -->
+                  <TextBlock Style="{StaticResource PreviewSectionHeaderStyle}" Text="Usage" />
 
-                <atoms:Divider Margin="0,16" />
+                  <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon
+                      Margin="0,0,6,0"
+                      FontSize="14"
+                      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                      Symbol="Document24" />
 
-                <!--  Usage: helps decide restore vs. delete permanently  -->
-                <TextBlock Style="{StaticResource PreviewSectionHeaderStyle}" Text="Usage" />
+                    <TextBlock
+                      VerticalAlignment="Center"
+                      FontSize="14"
+                      Text="{Binding PreviewedItem.ResumeUsageText}" />
+                  </StackPanel>
 
-                <StackPanel Orientation="Horizontal">
-                  <ui:SymbolIcon
-                    Margin="0,0,6,0"
-                    FontSize="14"
-                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    Symbol="Document24" />
+                  <atoms:Divider Margin="0,16" />
+
+                  <!--  Contact & links  -->
+                  <TextBlock Style="{StaticResource PreviewSectionHeaderStyle}" Text="Contact &amp; links" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Phone"
+                    Visibility="{Binding PreviewedItem.PhoneNumber, Converter={converters:NullToVisibilityConverter}}"
+                    Value="{Binding PreviewedItem.PhoneNumber}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="LinkedIn"
+                    Visibility="{Binding PreviewedItem.LinkedInUsername, Converter={converters:NullToVisibilityConverter}}"
+                    Value="{Binding PreviewedItem.LinkedInUsername}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="GitHub"
+                    Visibility="{Binding PreviewedItem.GitHubUsername, Converter={converters:NullToVisibilityConverter}}"
+                    Value="{Binding PreviewedItem.GitHubUsername}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Portfolio"
+                    Visibility="{Binding PreviewedItem.PortfolioUrl, Converter={converters:NullToVisibilityConverter}}"
+                    Value="{Binding PreviewedItem.PortfolioUrl}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Date of birth"
+                    Visibility="{Binding PreviewedItem.DateOfBirth, Converter={converters:NullToVisibilityConverter}}"
+                    Value="{Binding PreviewedItem.DateOfBirth, StringFormat='{}{0:dd MMM yyyy}'}" />
 
                   <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="14"
-                    Text="{Binding PreviewedItem.ResumeUsageText}" />
+                    FontSize="13"
+                    FontStyle="Italic"
+                    Foreground="{DynamicResource TextFillColorDisabledBrush}"
+                    Text="No contact details added."
+                    Visibility="{Binding PreviewedItem.HasContactDetails, Converter={converters:InverseBooleanToVisibilityConverter}}" />
+
+                  <atoms:Divider Margin="0,16" />
+
+                  <!--  Timeline  -->
+                  <TextBlock Style="{StaticResource PreviewSectionHeaderStyle}" Text="Timeline" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Created"
+                    Value="{Binding PreviewedItem.CreatedAt, Converter={converters:RelativeDateTimeConverter}}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Last updated"
+                    Value="{Binding PreviewedItem.UpdatedAt, Converter={converters:RelativeDateTimeConverter}}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Deleted"
+                    Value="{Binding PreviewedItem.DeletedAt, Converter={converters:RelativeDateTimeConverter}}" />
                 </StackPanel>
+              </ScrollViewer>
+            </Grid>
+          </shells:PanelShell.BodyContent>
 
-                <atoms:Divider Margin="0,16" />
-
-                <!--  Contact & links  -->
-                <TextBlock Style="{StaticResource PreviewSectionHeaderStyle}" Text="Contact &amp; links" />
-
-                <molecules:LabeledValue
-                  Margin="0,0,0,8"
-                  Label="Phone"
-                  Visibility="{Binding PreviewedItem.PhoneNumber, Converter={converters:NullToVisibilityConverter}}"
-                  Value="{Binding PreviewedItem.PhoneNumber}" />
-
-                <molecules:LabeledValue
-                  Margin="0,0,0,8"
-                  Label="LinkedIn"
-                  Visibility="{Binding PreviewedItem.LinkedInUsername, Converter={converters:NullToVisibilityConverter}}"
-                  Value="{Binding PreviewedItem.LinkedInUsername}" />
-
-                <molecules:LabeledValue
-                  Margin="0,0,0,8"
-                  Label="GitHub"
-                  Visibility="{Binding PreviewedItem.GitHubUsername, Converter={converters:NullToVisibilityConverter}}"
-                  Value="{Binding PreviewedItem.GitHubUsername}" />
-
-                <molecules:LabeledValue
-                  Margin="0,0,0,8"
-                  Label="Portfolio"
-                  Visibility="{Binding PreviewedItem.PortfolioUrl, Converter={converters:NullToVisibilityConverter}}"
-                  Value="{Binding PreviewedItem.PortfolioUrl}" />
-
-                <molecules:LabeledValue
-                  Margin="0,0,0,8"
-                  Label="Date of birth"
-                  Visibility="{Binding PreviewedItem.DateOfBirth, Converter={converters:NullToVisibilityConverter}}"
-                  Value="{Binding PreviewedItem.DateOfBirth, StringFormat='{}{0:dd MMM yyyy}'}" />
-
-                <TextBlock
-                  FontSize="13"
-                  FontStyle="Italic"
-                  Foreground="{DynamicResource TextFillColorDisabledBrush}"
-                  Text="No contact details added."
-                  Visibility="{Binding PreviewedItem.HasContactDetails, Converter={converters:InverseBooleanToVisibilityConverter}}" />
-
-                <atoms:Divider Margin="0,16" />
-
-                <!--  Timeline  -->
-                <TextBlock Style="{StaticResource PreviewSectionHeaderStyle}" Text="Timeline" />
-
-                <molecules:LabeledValue
-                  Margin="0,0,0,8"
-                  Label="Created"
-                  Value="{Binding PreviewedItem.CreatedAt, Converter={converters:RelativeDateTimeConverter}}" />
-
-                <molecules:LabeledValue
-                  Margin="0,0,0,8"
-                  Label="Last updated"
-                  Value="{Binding PreviewedItem.UpdatedAt, Converter={converters:RelativeDateTimeConverter}}" />
-
-                <molecules:LabeledValue
-                  Margin="0,0,0,8"
-                  Label="Deleted"
-                  Value="{Binding PreviewedItem.DeletedAt, Converter={converters:RelativeDateTimeConverter}}" />
-              </StackPanel>
-            </ScrollViewer>
-
-            <Border
-              Grid.Row="2"
-              Padding="24,12"
-              BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-              BorderThickness="0,1,0,0"
-              Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
-              <molecules:ActionBar
-                CommandParameter="{Binding PreviewedItem}"
-                PrimaryCommand="{Binding RestoreCommand}"
-                PrimaryIcon="{ui:SymbolIcon ArrowUndo16}"
-                PrimaryText="Restore"
-                SecondaryCommand="{Binding PurgeCommand}"
-                SecondaryForeground="IndianRed"
-                SecondaryIcon="{ui:SymbolIcon Delete16}"
-                SecondaryText="Delete"
-                SecondaryToolTip="Delete permanently" />
-            </Border>
-          </Grid>
-        </ui:Card>
+          <shells:PanelShell.FooterContent>
+            <molecules:ActionBar
+              CommandParameter="{Binding PreviewedItem}"
+              PrimaryCommand="{Binding RestoreCommand}"
+              PrimaryIcon="{ui:SymbolIcon ArrowUndo16}"
+              PrimaryText="Restore"
+              SecondaryCommand="{Binding PurgeCommand}"
+              SecondaryForeground="IndianRed"
+              SecondaryIcon="{ui:SymbolIcon Delete16}"
+              SecondaryText="Delete"
+              SecondaryToolTip="Delete permanently" />
+          </shells:PanelShell.FooterContent>
+        </shells:PanelShell>
       </Grid>
     </Grid>
   </Grid>

@@ -1,0 +1,64 @@
+<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:shells="clr-namespace:Quaply.Ui.Views.Shells"
+  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+  <ControlTemplate x:Key="PanelShellTemplate" TargetType="{x:Type shells:PanelShell}">
+    <ui:Card
+      x:Name="root"
+      Padding="0"
+      HorizontalAlignment="Stretch"
+      VerticalAlignment="Stretch"
+      HorizontalContentAlignment="Stretch"
+      VerticalContentAlignment="Stretch">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <!--  Header  -->
+        <Border
+          x:Name="headerHost"
+          Grid.Row="0"
+          Padding="{TemplateBinding HeaderPadding}"
+          BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+          BorderThickness="0,0,0,1"
+          UseLayoutRounding="True">
+          <ContentPresenter Content="{TemplateBinding HeaderContent}" />
+        </Border>
+
+        <!--  Body  -->
+        <ContentPresenter Grid.Row="1" Content="{TemplateBinding BodyContent}" />
+
+        <!--  Footer  -->
+        <Border
+          x:Name="footerHost"
+          Grid.Row="2"
+          Padding="{TemplateBinding FooterPadding}"
+          BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+          BorderThickness="0,1,0,0"
+          UseLayoutRounding="True"
+          Visibility="{TemplateBinding FooterVisibility}">
+          <ContentPresenter Content="{TemplateBinding FooterContent}" />
+        </Border>
+      </Grid>
+    </ui:Card>
+
+    <ControlTemplate.Triggers>
+      <Trigger Property="HeaderContent" Value="{x:Null}">
+        <Setter TargetName="headerHost" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+
+      <Trigger Property="FooterContent" Value="{x:Null}">
+        <Setter TargetName="footerHost" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+
+      <Trigger Property="IsElevated" Value="True">
+        <Setter TargetName="root" Property="Effect" Value="{DynamicResource FloatingBarShadow}" />
+        <Setter TargetName="root" Property="Background" Value="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <Style TargetType="{x:Type shells:PanelShell}">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template" Value="{StaticResource PanelShellTemplate}" />
+  </Style>
+</ResourceDictionary>

@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
   x:Class="Quaply.Ui.Views.Pages.WorkExperienceIndexPage"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -587,180 +587,153 @@
           </Style>
         </Grid.Style>
 
-        <ui:Card
-          Padding="0"
-          HorizontalAlignment="Stretch"
-          VerticalAlignment="Stretch"
-          HorizontalContentAlignment="Stretch"
-          VerticalContentAlignment="Stretch">
-          <ui:Card.Style>
-            <Style BasedOn="{StaticResource {x:Type ui:Card}}" TargetType="ui:Card">
-              <Style.Triggers>
-                <DataTrigger Binding="{Binding IsPreviewOverlayMode}" Value="True">
-                  <Setter Property="Effect" Value="{StaticResource FloatingBarShadow}" />
-                  <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" />
-                </DataTrigger>
-              </Style.Triggers>
-            </Style>
-          </ui:Card.Style>
+        <shells:PanelShell
+          FooterPadding="24,8"
+          FooterVisibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}"
+          HeaderPadding="24,8"
+          IsElevated="{Binding IsPreviewOverlayMode}">
+          <shells:PanelShell.HeaderContent>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
 
-          <Grid>
-            <Grid.RowDefinitions>
-              <RowDefinition Height="Auto" />
-              <RowDefinition Height="*" />
-              <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+              <TextBlock
+                VerticalAlignment="Center"
+                FontSize="18"
+                FontWeight="SemiBold"
+                Text="Details" />
 
-            <!--  Panel header  -->
-            <Border
-              Grid.Row="0"
-              Padding="24,12"
-              BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-              BorderThickness="0,0,0,1">
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <!--  Pin toggle  -->
+                <ui:Button
+                  Command="{Binding TogglePreviewPanelPinCommand}"
+                  Icon="{Binding IsPreviewPanelPinned, Converter={converters:PinIconConverter}}"
+                  Style="{StaticResource IconOnlyButtonStyle}"
+                  ToolTip="{Binding PinTooltip}"
+                  Visibility="{Binding IsPreviewOverlayMode, Converter={converters:InverseBooleanToVisibilityConverter}}" />
 
-                <TextBlock
-                  VerticalAlignment="Center"
-                  FontSize="18"
-                  FontWeight="SemiBold"
-                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                  Text="Details" />
+                <ui:Button
+                  Grid.Column="2"
+                  Margin="8,0,0,0"
+                  Command="{Binding ClosePreviewPanelCommand}"
+                  Icon="{ui:SymbolIcon Dismiss24}"
+                  Style="{StaticResource IconOnlyButtonStyle}"
+                  ToolTip="Close" />
+              </StackPanel>
+            </Grid>
+          </shells:PanelShell.HeaderContent>
 
-                <StackPanel Grid.Column="1" Orientation="Horizontal">
-                  <!--  Pin toggle  -->
-                  <ui:Button
-                    Command="{Binding TogglePreviewPanelPinCommand}"
-                    Icon="{Binding IsPreviewPanelPinned, Converter={converters:PinIconConverter}}"
-                    Style="{StaticResource IconOnlyButtonStyle}"
-                    ToolTip="{Binding PinTooltip}"
-                    Visibility="{Binding IsPreviewOverlayMode, Converter={converters:InverseBooleanToVisibilityConverter}}" />
+          <shells:PanelShell.BodyContent>
+            <Grid>
+              <!--  Empty state: panel is pinned but nothing selected yet  -->
+              <molecules:EmptyState
+                Grid.Row="1"
+                Margin="16"
+                Description="Select a row to preview its details"
+                Visibility="{Binding PreviewedItem, Converter={converters:InverseNullToVisibilityConverter}}">
+                <molecules:EmptyState.Icon>
+                  <ui:SymbolIcon FontSize="32" Symbol="DocumentSearch24" />
+                </molecules:EmptyState.Icon>
+              </molecules:EmptyState>
 
-                  <ui:Button
-                    Grid.Column="2"
-                    Margin="8,0,0,0"
-                    Command="{Binding ClosePreviewPanelCommand}"
-                    Icon="{ui:SymbolIcon Dismiss24}"
-                    Style="{StaticResource IconOnlyButtonStyle}"
-                    ToolTip="Close" />
-                </StackPanel>
-              </Grid>
-            </Border>
+              <!--  Content  -->
+              <ScrollViewer
+                Grid.Row="1"
+                VerticalScrollBarVisibility="Auto"
+                Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
+                <StackPanel Margin="24,16">
+                  <molecules:TitleBlock
+                    Title="{Binding PreviewedItem.CompanyName}"
+                    Subtitle="{Binding PreviewedItem.PositionTitle}"
+                    TitleFontSize="18"
+                    TitleFontWeight="SemiBold" />
 
-            <!--  Empty state: panel is pinned but nothing selected yet  -->
-            <molecules:EmptyState
-              Grid.Row="1"
-              Margin="16"
-              Description="Select a row to preview its details"
-              Visibility="{Binding PreviewedItem, Converter={converters:InverseNullToVisibilityConverter}}">
-              <molecules:EmptyState.Icon>
-                <ui:SymbolIcon FontSize="32" Symbol="DocumentSearch24" />
-              </molecules:EmptyState.Icon>
-            </molecules:EmptyState>
+                  <!--  Duration  -->
+                  <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                    <molecules:DateRangeDisplay
+                      MinHeight="24"
+                      VerticalAlignment="Center"
+                      DateFormat="MMM yyyy"
+                      EndDate="{Binding PreviewedItem.EndDate}"
+                      FontSize="12"
+                      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                      Icon="{ui:SymbolIcon CalendarLtr12}"
+                      OpenEndText="Present"
+                      Separator="&#x2013;"
+                      StartDate="{Binding PreviewedItem.StartDate}" />
 
-            <!--  Content  -->
-            <ScrollViewer
-              Grid.Row="1"
-              VerticalScrollBarVisibility="Auto"
-              Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
-              <StackPanel Margin="24,16">
-                <molecules:TitleBlock
-                  Title="{Binding PreviewedItem.CompanyName}"
-                  Subtitle="{Binding PreviewedItem.PositionTitle}"
-                  TitleFontSize="18"
-                  TitleFontWeight="SemiBold" />
+                    <TextBlock
+                      Margin="4,0"
+                      VerticalAlignment="Center"
+                      FontSize="12"
+                      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                      Text="•" />
 
-                <!--  Duration  -->
-                <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
-                  <molecules:DateRangeDisplay
-                    MinHeight="24"
-                    VerticalAlignment="Center"
-                    DateFormat="MMM yyyy"
-                    EndDate="{Binding PreviewedItem.EndDate}"
+                    <atoms:DateSpanLabel
+                      VerticalAlignment="Center"
+                      EndDate="{Binding PreviewedItem.EndDate}"
+                      FontSize="12"
+                      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                      StartDate="{Binding PreviewedItem.StartDate}" />
+                  </StackPanel>
+
+                  <atoms:Divider Margin="0,16" />
+
+                  <!--  Description  -->
+                  <TextBlock
+                    Margin="0,0,0,8"
                     FontSize="12"
+                    FontWeight="SemiBold"
                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    Icon="{ui:SymbolIcon CalendarLtr12}"
-                    OpenEndText="Present"
-                    Separator="&#x2013;"
-                    StartDate="{Binding PreviewedItem.StartDate}" />
+                    Text="Description" />
 
                   <TextBlock
-                    Margin="4,0"
-                    VerticalAlignment="Center"
-                    FontSize="12"
-                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    Text="•" />
+                    FontSize="14"
+                    LineHeight="20"
+                    Text="{Binding PreviewedItem.Description}"
+                    TextWrapping="Wrap"
+                    Visibility="{Binding PreviewedItem.Description, Converter={converters:NullToVisibilityConverter}}" />
 
-                  <atoms:DateSpanLabel
-                    VerticalAlignment="Center"
-                    EndDate="{Binding PreviewedItem.EndDate}"
+                  <TextBlock
+                    FontSize="13"
+                    FontStyle="Italic"
+                    Foreground="{DynamicResource TextFillColorDisabledBrush}"
+                    Text="No description added."
+                    Visibility="{Binding PreviewedItem.Description, Converter={converters:InverseNullToVisibilityConverter}}" />
+
+                  <atoms:Divider Margin="0,16" />
+
+                  <!--  Projects  -->
+                  <TextBlock
+                    Margin="0,0,0,8"
                     FontSize="12"
+                    FontWeight="SemiBold"
                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    StartDate="{Binding PreviewedItem.StartDate}" />
+                    Text="Projects" />
+
+                  <TextBlock FontSize="14" Text="{Binding PreviewedItem.Projects.Count, StringFormat='{}{0} linked project(s)'}" />
                 </StackPanel>
+              </ScrollViewer>
+            </Grid>
+          </shells:PanelShell.BodyContent>
 
-                <atoms:Divider Margin="0,16" />
-
-                <!--  Description  -->
-                <TextBlock
-                  Margin="0,0,0,8"
-                  FontSize="12"
-                  FontWeight="SemiBold"
-                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                  Text="Description" />
-
-                <TextBlock
-                  FontSize="14"
-                  LineHeight="20"
-                  Text="{Binding PreviewedItem.Description}"
-                  TextWrapping="Wrap"
-                  Visibility="{Binding PreviewedItem.Description, Converter={converters:NullToVisibilityConverter}}" />
-
-                <TextBlock
-                  FontSize="13"
-                  FontStyle="Italic"
-                  Foreground="{DynamicResource TextFillColorDisabledBrush}"
-                  Text="No description added."
-                  Visibility="{Binding PreviewedItem.Description, Converter={converters:InverseNullToVisibilityConverter}}" />
-
-                <atoms:Divider Margin="0,16" />
-
-                <!--  Projects  -->
-                <TextBlock
-                  Margin="0,0,0,8"
-                  FontSize="12"
-                  FontWeight="SemiBold"
-                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                  Text="Projects" />
-
-                <TextBlock FontSize="14" Text="{Binding PreviewedItem.Projects.Count, StringFormat='{}{0} linked project(s)'}" />
-              </StackPanel>
-            </ScrollViewer>
-
-            <Border
-              Grid.Row="2"
-              Padding="24,12"
-              BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-              BorderThickness="0,1,0,0"
-              Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
-              <molecules:ActionBar
-                CommandParameter="{Binding PreviewedItem}"
-                PrimaryCommand="{Binding EditCommand}"
-                PrimaryIcon="{ui:SymbolIcon Edit16}"
-                PrimaryText="Edit"
-                SecondaryCommand="{Binding DuplicateCommand}"
-                SecondaryIcon="{ui:SymbolIcon Copy16}"
-                SecondaryText="Duplicate"
-                TertiaryCommand="{Binding DeleteCommand}"
-                TertiaryForeground="IndianRed"
-                TertiaryIcon="{ui:SymbolIcon Delete16}"
-                TertiaryToolTip="Move to trash" />
-            </Border>
-          </Grid>
-        </ui:Card>
+          <shells:PanelShell.FooterContent>
+            <molecules:ActionBar
+              CommandParameter="{Binding PreviewedItem}"
+              PrimaryCommand="{Binding EditCommand}"
+              PrimaryIcon="{ui:SymbolIcon Edit16}"
+              PrimaryText="Edit"
+              SecondaryCommand="{Binding DuplicateCommand}"
+              SecondaryIcon="{ui:SymbolIcon Copy16}"
+              SecondaryText="Duplicate"
+              TertiaryCommand="{Binding DeleteCommand}"
+              TertiaryForeground="IndianRed"
+              TertiaryIcon="{ui:SymbolIcon Delete16}"
+              TertiaryToolTip="Move to trash" />
+          </shells:PanelShell.FooterContent>
+        </shells:PanelShell>
       </Grid>
     </Grid>
 
