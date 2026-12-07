@@ -10,7 +10,7 @@ Core Idea:
 Fast CV assembly via checkbox selection; exports to PDF
 
 Tech Stack:
-WPF (.NET 10), SQLite, Entity Framework, Dependency Injection
+WPF (.NET 10), WPF-UI 4.3.0 (lepoco/wpfui, Fluent Design), SQLite, Entity Framework, Dependency Injection
 
 Platform:
 Windows only.
@@ -18,6 +18,9 @@ Optimize for native Windows development. Do not design around future cross-platf
 
 Architecture:
 - Ui Layer: MVVM architecture with UI components organized following Atomic Design (Atoms, Molecules, Organisms, Templates, Pages).
+  - WPF-UI 4.3.0 provides theme, base control styles, and icons.
+  - Custom Atoms/Molecules/Organisms wrap or compose WPF-UI controls; Pages/Templates consume them.
+  - Use WPF-UI theme resources via DynamicResource; no hardcoded colors or fonts.
 - Service Layer: Business logic and use cases.
 - Data Layer: Unit Of Work + Repository pattern with local data sources.
 
@@ -27,6 +30,7 @@ user reads job description -> open Quaply -> select experience, project, skills,
 Key Decisions:
 - SQLite: bundled with the app for local-only deployment (no separate DB server needed)
 - Database-first: schema designed upfront; EF Core models scaffolded from SQLite schema
+- WPF-UI (Fluent Design): native Windows 11 look, theme switching, built-in icons; avoids a custom design system as a solo developer.
 
 Status:
 Learning-focused, not production-ready - a public release is planned soon.
