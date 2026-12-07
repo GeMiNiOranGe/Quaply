@@ -393,14 +393,14 @@
                   Command="{Binding RestoreSelectedCommand}"
                   Content="Restore"
                   Icon="{ui:SymbolIcon ArrowUndo16}"
-                  Style="{StaticResource TextButtonStyle}" />
+                  Style="{StaticResource TertiaryTextButtonStyle}" />
 
                 <ui:Button
                   Command="{Binding PurgeSelectedCommand}"
                   Content="Delete Permanently"
                   Foreground="IndianRed"
                   Icon="{ui:SymbolIcon Delete16}"
-                  Style="{StaticResource TextButtonStyle}" />
+                  Style="{StaticResource TertiaryTextButtonStyle}" />
               </StackPanel>
             </molecules:SelectionActionBar>
           </Grid>

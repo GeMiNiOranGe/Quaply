@@ -577,7 +577,7 @@
                 Content="Move to Trash"
                 Foreground="IndianRed"
                 Icon="{ui:SymbolIcon Delete16}"
-                Style="{StaticResource TextButtonStyle}" />
+                Style="{StaticResource TertiaryTextButtonStyle}" />
             </molecules:SelectionActionBar>
           </Grid>
         </shells:CollectionShell.TableContent>

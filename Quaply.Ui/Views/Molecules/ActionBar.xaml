@@ -8,16 +8,14 @@
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type molecules:ActionBar}">
           <Grid ColumnDefinitions="*,8,*,8,Auto">
-            <!--  TODO: replace Appearance="Secondary" with SecondaryTextButtonStyle  -->
             <ui:Button
               Grid.Column="0"
               HorizontalAlignment="Stretch"
-              Appearance="Secondary"
               Command="{TemplateBinding PrimaryCommand}"
               CommandParameter="{TemplateBinding CommandParameter}"
               Content="{TemplateBinding PrimaryText}"
               Icon="{TemplateBinding PrimaryIcon}"
-              Style="{DynamicResource TextButtonStyle}" />
+              Style="{DynamicResource SecondaryTextButtonStyle}" />
 
             <ui:Button
               x:Name="secondaryButton"
@@ -28,7 +26,7 @@
               Content="{TemplateBinding SecondaryText}"
               Foreground="{TemplateBinding SecondaryForeground}"
               Icon="{TemplateBinding SecondaryIcon}"
-              Style="{DynamicResource TextButtonStyle}"
+              Style="{DynamicResource TertiaryTextButtonStyle}"
               ToolTip="{TemplateBinding SecondaryToolTip}" />
 
             <ui:Button
