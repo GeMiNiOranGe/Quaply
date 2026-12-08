@@ -51,19 +51,14 @@ public class ProfileIndexViewModel(
         return service.DeleteRangeProfilesAsync(ids);
     }
 
-    protected override Task NavigateBackAsync()
-    {
-        return Navigator.NavigateToAsync<WorkExperienceIndexViewModel>();
-    }
-
     protected override Task OpenRecoveryAsync()
     {
-        return Navigator.NavigateToAsync<ProfileRecoveryViewModel>();
+        return Navigator.PushAsync<ProfileRecoveryViewModel>();
     }
 
     protected override Task OpenAddEditorAsync()
     {
-        return Navigator.NavigateToAsync<
+        return Navigator.PushAsync<
             ProfileEditorViewModel,
             ProfileEditorParameter
         >(ProfileEditorParameter.ForAdd());
@@ -71,7 +66,7 @@ public class ProfileIndexViewModel(
 
     protected override Task OpenEditEditorAsync(ProfileItem item)
     {
-        return Navigator.NavigateToAsync<
+        return Navigator.PushAsync<
             ProfileEditorViewModel,
             ProfileEditorParameter
         >(ProfileEditorParameter.ForEdit(item.Id));
@@ -79,7 +74,7 @@ public class ProfileIndexViewModel(
 
     protected override Task OpenDuplicateEditorAsync(ProfileItem item)
     {
-        return Navigator.NavigateToAsync<
+        return Navigator.PushAsync<
             ProfileEditorViewModel,
             ProfileEditorParameter
         >(ProfileEditorParameter.ForDuplicate(item.Id));

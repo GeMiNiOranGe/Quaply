@@ -149,8 +149,6 @@ public abstract partial class ItemListViewModel<
 
     protected abstract TItem CreateItem(TEntity entity);
 
-    protected abstract Task NavigateBackAsync();
-
     /// <summary>
     /// Notify the CanExecute of the commands that depend on HasSelection
     /// (e.g. DeleteSelectedCommand, RestoreSelectedCommand).
@@ -410,14 +408,6 @@ public abstract partial class ItemListViewModel<
     // -------------------------------------------------------------------------
     // Commands
     // -------------------------------------------------------------------------
-
-    // --- Navigation ----------------------------------------------------------
-
-    [RelayCommand]
-    private async Task GoBackAsync()
-    {
-        await NavigateBackAsync();
-    }
 
     // --- Search / filter / sort / paging -------------------------------------
 

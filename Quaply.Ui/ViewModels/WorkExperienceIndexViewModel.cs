@@ -55,19 +55,14 @@ public class WorkExperienceIndexViewModel(
         return service.DeleteRangeWorkExperiencesAsync(ids);
     }
 
-    protected override Task NavigateBackAsync()
-    {
-        return Navigator.NavigateToAsync<ProfileIndexViewModel>();
-    }
-
     protected override Task OpenRecoveryAsync()
     {
-        return Navigator.NavigateToAsync<WorkExperienceRecoveryViewModel>();
+        return Navigator.PushAsync<WorkExperienceRecoveryViewModel>();
     }
 
     protected override Task OpenAddEditorAsync()
     {
-        return Navigator.NavigateToAsync<
+        return Navigator.PushAsync<
             WorkExperienceEditorViewModel,
             WorkExperienceEditorParameter
         >(WorkExperienceEditorParameter.ForAdd());
@@ -75,7 +70,7 @@ public class WorkExperienceIndexViewModel(
 
     protected override Task OpenEditEditorAsync(WorkExperienceItem item)
     {
-        return Navigator.NavigateToAsync<
+        return Navigator.PushAsync<
             WorkExperienceEditorViewModel,
             WorkExperienceEditorParameter
         >(WorkExperienceEditorParameter.ForEdit(item.Id));
@@ -83,7 +78,7 @@ public class WorkExperienceIndexViewModel(
 
     protected override Task OpenDuplicateEditorAsync(WorkExperienceItem item)
     {
-        return Navigator.NavigateToAsync<
+        return Navigator.PushAsync<
             WorkExperienceEditorViewModel,
             WorkExperienceEditorParameter
         >(WorkExperienceEditorParameter.ForDuplicate(item.Id));

@@ -21,11 +21,6 @@ public class WorkExperienceRecoveryViewModel(
 {
     protected override string EntityNamePlural => "work experiences";
 
-    protected override Task NavigateBackAsync()
-    {
-        return Navigator.NavigateToAsync<WorkExperienceIndexViewModel>();
-    }
-
     protected override Task<PagedResult<WorkExperience>> FetchPageAsync(
         DeletedItemsQuery<DeletedWorkExperienceSortField> query
     )

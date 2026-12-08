@@ -21,11 +21,6 @@ public class ProfileRecoveryViewModel(
 {
     protected override string EntityNamePlural => "profiles";
 
-    protected override Task NavigateBackAsync()
-    {
-        return Navigator.NavigateToAsync<ProfileIndexViewModel>();
-    }
-
     protected override Task<PagedResult<Profile>> FetchPageAsync(
         DeletedItemsQuery<DeletedProfileSortField> query
     )
