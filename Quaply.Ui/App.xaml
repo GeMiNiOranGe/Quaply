@@ -12,6 +12,7 @@
         <ui:ThemesDictionary Theme="Dark" />
         <ui:ControlsDictionary />
 
+        <ResourceDictionary Source="Resources/DataTemplates/BreadcrumbItemTemplate.xaml" />
         <ResourceDictionary Source="Styles/ButtonStyles.xaml" />
         <ResourceDictionary Source="Styles/DataGridStyles.xaml" />
         <ResourceDictionary Source="Styles/Effects.xaml" />

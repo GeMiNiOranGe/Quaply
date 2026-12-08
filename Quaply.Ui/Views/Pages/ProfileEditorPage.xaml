@@ -8,6 +8,7 @@
   xmlns:local="clr-namespace:Quaply.Ui.Views.Pages"
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   xmlns:molecules="clr-namespace:Quaply.Ui.Views.Molecules"
+  xmlns:organisms="clr-namespace:Quaply.Ui.Views.Organisms"
   xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
   xmlns:viewModels="clr-namespace:Quaply.Ui.ViewModels"
   d:DataContext="{d:DesignInstance Type=viewModels:ProfileEditorViewModel,
@@ -23,20 +24,20 @@
     </Grid.RowDefinitions>
 
     <!--  Page header  -->
-    <StackPanel
+    <organisms:PageHeaderSection
+      Title="{Binding PageTitle}"
       Grid.Row="0"
       MaxWidth="{StaticResource PageMaxWidthForm}"
-      Margin="24,16,24,8"
-      HorizontalAlignment="Stretch">
-      <TextBlock
-        FontSize="22"
-        FontWeight="SemiBold"
-        Text="{Binding PageTitle}" />
-      <TextBlock
-        Margin="0,4,0,0"
-        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-        Text="This information will appear at the top of your Resume." />
-    </StackPanel>
+      Margin="24,16,24,24"
+      HorizontalAlignment="Stretch"
+      BreadcrumbItemCommand="{Binding NavigateToBreadcrumbCommand}"
+      BreadcrumbItemTemplate="{StaticResource BreadcrumbItemTemplate}"
+      BreadcrumbItemsSource="{Binding Breadcrumbs}"
+      GoBackCommand="{Binding GoBackCommand}"
+      GoBackToolTip="Back"
+      GoForwardCommand="{Binding GoForwardCommand}"
+      GoForwardToolTip="Forward"
+      Subtitle="This information will appear at the top of your Resume." />
 
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
       <!--  Form card  -->

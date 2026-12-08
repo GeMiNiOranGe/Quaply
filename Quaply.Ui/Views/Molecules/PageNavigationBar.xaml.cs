@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -19,6 +20,11 @@ namespace Quaply.Ui.Views.Molecules;
 /// Each button is disabled while its command is <see langword="null"/>.
 /// </para>
 /// <para>
+/// The last breadcrumb item represents the current location and cannot be
+/// clicked. <see cref="BreadcrumbItemCommand"/> may also be invoked once
+/// with a <see langword="null"/> parameter, so it must ignore null.
+/// </para>
+/// <para>
 /// The visual structure lives in the default <see cref="ControlTemplate"/>
 /// (Themes/Generic.xaml) and can be replaced by the consumer.
 /// </para>
@@ -26,6 +32,9 @@ namespace Quaply.Ui.Views.Molecules;
 /// <para><b>Example</b></para>
 /// <code>
 /// &lt;molecules:PageNavigationBar
+///   BreadcrumbItemCommand="{Binding GoToItemCommand}"
+///   BreadcrumbItemTemplate="{StaticResource PathItemTemplate}"
+///   BreadcrumbItemsSource="{Binding PathItems}"
 ///   GoBackCommand="{Binding GoToPreviousCommand}"
 ///   GoBackToolTip="{Binding PreviousText}"
 ///   GoForwardCommand="{Binding GoToNextCommand}"
@@ -87,6 +96,39 @@ public class PageNavigationBar : Control
             new PropertyMetadata(null)
         );
 
+    /// <summary>
+    /// Identifies the <see cref="BreadcrumbItemsSource"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty BreadcrumbItemsSourceProperty =
+        DependencyProperty.Register(
+            nameof(BreadcrumbItemsSource),
+            typeof(IEnumerable),
+            typeof(PageNavigationBar),
+            new PropertyMetadata(null)
+        );
+
+    /// <summary>
+    /// Identifies the <see cref="BreadcrumbItemTemplate"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty BreadcrumbItemTemplateProperty =
+        DependencyProperty.Register(
+            nameof(BreadcrumbItemTemplate),
+            typeof(DataTemplate),
+            typeof(PageNavigationBar),
+            new PropertyMetadata(null)
+        );
+
+    /// <summary>
+    /// Identifies the <see cref="BreadcrumbItemCommand"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty BreadcrumbItemCommandProperty =
+        DependencyProperty.Register(
+            nameof(BreadcrumbItemCommand),
+            typeof(ICommand),
+            typeof(PageNavigationBar),
+            new PropertyMetadata(null)
+        );
+
     // --- GoBackCommand ---
 
     /// <summary>
@@ -133,5 +175,44 @@ public class PageNavigationBar : Control
     {
         get => GetValue(GoForwardToolTipProperty);
         set => SetValue(GoForwardToolTipProperty, value);
+    }
+
+    // --- BreadcrumbItemsSource ---
+
+    /// <summary>
+    /// Gets or sets the items displayed in the breadcrumb, ordered from the
+    /// first to the current location. The default is <see langword="null"/>,
+    /// which shows an empty breadcrumb.
+    /// </summary>
+    public IEnumerable? BreadcrumbItemsSource
+    {
+        get => (IEnumerable?)GetValue(BreadcrumbItemsSourceProperty);
+        set => SetValue(BreadcrumbItemsSourceProperty, value);
+    }
+
+    // --- BreadcrumbItemTemplate ---
+
+    /// <summary>
+    /// Gets or sets the template used to display each breadcrumb item. The
+    /// default is <see langword="null"/>, which displays each item's text
+    /// representation.
+    /// </summary>
+    public DataTemplate? BreadcrumbItemTemplate
+    {
+        get => (DataTemplate?)GetValue(BreadcrumbItemTemplateProperty);
+        set => SetValue(BreadcrumbItemTemplateProperty, value);
+    }
+
+    // --- BreadcrumbItemCommand ---
+
+    /// <summary>
+    /// Gets or sets the command executed when a breadcrumb item is clicked,
+    /// with the clicked item as its parameter. The default is
+    /// <see langword="null"/>.
+    /// </summary>
+    public ICommand? BreadcrumbItemCommand
+    {
+        get => (ICommand?)GetValue(BreadcrumbItemCommandProperty);
+        set => SetValue(BreadcrumbItemCommandProperty, value);
     }
 }

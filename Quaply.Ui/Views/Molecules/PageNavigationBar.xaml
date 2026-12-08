@@ -37,12 +37,13 @@
               </StackPanel>
             </Border>
 
-            <!--  TODO: implement Breadcrumb's logic.  -->
             <ui:BreadcrumbBar
               Grid.Column="1"
               Margin="16,0,0,0"
               VerticalAlignment="Center"
-              FontSize="20" />
+              Command="{TemplateBinding BreadcrumbItemCommand}"
+              ItemTemplate="{TemplateBinding BreadcrumbItemTemplate}"
+              ItemsSource="{TemplateBinding BreadcrumbItemsSource}" />
           </Grid>
 
           <ControlTemplate.Triggers>

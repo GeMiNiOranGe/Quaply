@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -5,7 +6,7 @@ using System.Windows.Input;
 namespace Quaply.Ui.Views.Organisms;
 
 /// <summary>
-/// Page header block composed of <see cref="PageHeader"/>, <see cref="PageNavigationBar"/>
+/// Page header block composed of <see cref="TitleBlock"/>, <see cref="PageNavigationBar"/>
 /// and a slot for page-specific actions.
 /// </summary>
 ///
@@ -124,6 +125,39 @@ public partial class PageHeaderSection : UserControl
         );
 
     /// <summary>
+    /// Identifies the <see cref="BreadcrumbItemsSource"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty BreadcrumbItemsSourceProperty =
+        DependencyProperty.Register(
+            nameof(BreadcrumbItemsSource),
+            typeof(IEnumerable),
+            typeof(PageHeaderSection),
+            new PropertyMetadata(null)
+        );
+
+    /// <summary>
+    /// Identifies the <see cref="BreadcrumbItemTemplate"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty BreadcrumbItemTemplateProperty =
+        DependencyProperty.Register(
+            nameof(BreadcrumbItemTemplate),
+            typeof(DataTemplate),
+            typeof(PageHeaderSection),
+            new PropertyMetadata(null)
+        );
+
+    /// <summary>
+    /// Identifies the <see cref="BreadcrumbItemCommand"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty BreadcrumbItemCommandProperty =
+        DependencyProperty.Register(
+            nameof(BreadcrumbItemCommand),
+            typeof(ICommand),
+            typeof(PageHeaderSection),
+            new PropertyMetadata(null)
+        );
+
+    /// <summary>
     /// Identifies the <see cref="Actions"/> dependency property.
     /// </summary>
     public static readonly DependencyProperty ActionsProperty =
@@ -142,7 +176,7 @@ public partial class PageHeaderSection : UserControl
     // --- Title ---
 
     /// <summary>
-    /// Gets or sets the page title. Forwarded to <see cref="PageHeader.Title"/>.
+    /// Gets or sets the page title. Forwarded to <see cref="TitleBlock.Title"/>.
     /// </summary>
     public string Title
     {
@@ -154,7 +188,7 @@ public partial class PageHeaderSection : UserControl
 
     /// <summary>
     /// Gets or sets the description shown below the title. Hidden when null or empty.
-    /// Forwarded to <see cref="PageHeader.Subtitle"/>.
+    /// Forwarded to <see cref="TitleBlock.Subtitle"/>.
     /// </summary>
     public string Subtitle
     {
@@ -208,6 +242,46 @@ public partial class PageHeaderSection : UserControl
     {
         get => GetValue(GoForwardToolTipProperty);
         set => SetValue(GoForwardToolTipProperty, value);
+    }
+
+    // --- BreadcrumbItemsSource ---
+
+    /// <summary>
+    /// Gets or sets the items displayed in the breadcrumb, ordered from the
+    /// first to the current location. The default is <see langword="null"/>,
+    /// which shows an empty breadcrumb. Forwarded to
+    /// <see cref="PageNavigationBar.BreadcrumbItemsSource"/>.
+    /// </summary>
+    public IEnumerable? BreadcrumbItemsSource
+    {
+        get => (IEnumerable?)GetValue(BreadcrumbItemsSourceProperty);
+        set => SetValue(BreadcrumbItemsSourceProperty, value);
+    }
+
+    // --- BreadcrumbItemTemplate ---
+
+    /// <summary>
+    /// Gets or sets the template used to display each breadcrumb item. The
+    /// default is <see langword="null"/>, which displays each item's text
+    /// representation.
+    /// </summary>
+    public DataTemplate? BreadcrumbItemTemplate
+    {
+        get => (DataTemplate?)GetValue(BreadcrumbItemTemplateProperty);
+        set => SetValue(BreadcrumbItemTemplateProperty, value);
+    }
+
+    // --- BreadcrumbItemCommand ---
+
+    /// <summary>
+    /// Gets or sets the command executed when a breadcrumb item is clicked,
+    /// with the clicked item as its parameter. The default is
+    /// <see langword="null"/>.
+    /// </summary>
+    public ICommand? BreadcrumbItemCommand
+    {
+        get => (ICommand?)GetValue(BreadcrumbItemCommandProperty);
+        set => SetValue(BreadcrumbItemCommandProperty, value);
     }
 
     // --- Actions ---

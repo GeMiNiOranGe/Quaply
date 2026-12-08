@@ -1,4 +1,4 @@
-<UserControl
+﻿<UserControl
   x:Class="Quaply.Ui.Views.Organisms.PageHeaderSection"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -25,6 +25,9 @@
 
       <molecules:PageNavigationBar
         Grid.Column="0"
+        BreadcrumbItemCommand="{Binding BreadcrumbItemCommand, ElementName=pageHeaderSection}"
+        BreadcrumbItemTemplate="{Binding BreadcrumbItemTemplate, ElementName=pageHeaderSection}"
+        BreadcrumbItemsSource="{Binding BreadcrumbItemsSource, ElementName=pageHeaderSection}"
         GoBackCommand="{Binding GoBackCommand, ElementName=pageHeaderSection}"
         GoBackToolTip="{Binding GoBackToolTip, ElementName=pageHeaderSection}"
         GoForwardCommand="{Binding GoForwardCommand, ElementName=pageHeaderSection}"
