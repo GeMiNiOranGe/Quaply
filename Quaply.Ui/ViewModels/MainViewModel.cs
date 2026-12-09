@@ -1,16 +1,13 @@
 using System.ComponentModel;
-using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using Quaply.Ui.Interfaces;
 using Quaply.Ui.ViewModels.Base;
 
 namespace Quaply.Ui.ViewModels;
 
-public class MainViewModel : NavigableViewModel, IDisposable
+public partial class MainViewModel : NavigableViewModel, IDisposable
 {
     private readonly IHostNavigator _hostNavigator;
-    private readonly AsyncRelayCommand _navigateToProfileCommand;
-    private readonly AsyncRelayCommand _navigateToWorkExperienceCommand;
 
     public MainViewModel(IHostNavigator hostNavigator)
         : base(hostNavigator)
@@ -21,15 +18,6 @@ public class MainViewModel : NavigableViewModel, IDisposable
         {
             notifier.PropertyChanged += OnNavigatorPropertyChanged;
         }
-
-        _navigateToProfileCommand = new AsyncRelayCommand(
-            NavigateToProfileAsync,
-            CanNavigateToProfile
-        );
-        _navigateToWorkExperienceCommand = new AsyncRelayCommand(
-            NavigateToWorkExperienceAsync,
-            CanNavigateToWorkExperience
-        );
     }
 
     public ViewModel? CurrentViewModel => _hostNavigator.Current;
@@ -38,11 +26,6 @@ public class MainViewModel : NavigableViewModel, IDisposable
 
     public bool IsWorkExperienceSelected =>
         CurrentViewModel is WorkExperienceIndexViewModel;
-
-    public ICommand NavigateToProfileCommand => _navigateToProfileCommand;
-
-    public ICommand NavigateToWorkExperienceCommand =>
-        _navigateToWorkExperienceCommand;
 
     public void Dispose()
     {
@@ -54,9 +37,10 @@ public class MainViewModel : NavigableViewModel, IDisposable
         GC.SuppressFinalize(this);
     }
 
-    private async Task NavigateToProfileAsync()
+    [RelayCommand(CanExecute = nameof(CanNavigateToProfile))]
+    private Task NavigateToProfileAsync()
     {
-        await _hostNavigator.NavigateToAsync<ProfileIndexViewModel>();
+        return _hostNavigator.NavigateToAsync<ProfileIndexViewModel>();
     }
 
     private bool CanNavigateToProfile()
@@ -64,9 +48,10 @@ public class MainViewModel : NavigableViewModel, IDisposable
         return _hostNavigator.Current is not ProfileIndexViewModel;
     }
 
-    private async Task NavigateToWorkExperienceAsync()
+    [RelayCommand(CanExecute = nameof(CanNavigateToWorkExperience))]
+    private Task NavigateToWorkExperienceAsync()
     {
-        await _hostNavigator.NavigateToAsync<WorkExperienceIndexViewModel>();
+        return _hostNavigator.NavigateToAsync<WorkExperienceIndexViewModel>();
     }
 
     private bool CanNavigateToWorkExperience()
@@ -79,15 +64,17 @@ public class MainViewModel : NavigableViewModel, IDisposable
         PropertyChangedEventArgs e
     )
     {
-        if (e.PropertyName == nameof(IHostNavigator.Current))
+        if (e.PropertyName != nameof(IHostNavigator.Current))
         {
-            OnPropertyChanged(nameof(CurrentViewModel));
-            OnPropertyChanged(nameof(IsProfileSelected));
-            OnPropertyChanged(nameof(IsWorkExperienceSelected));
-
-            // Notify WPF that CanExecute() needs to be re-evaluated immediately.
-            _navigateToProfileCommand.NotifyCanExecuteChanged();
-            _navigateToWorkExperienceCommand.NotifyCanExecuteChanged();
+            return;
         }
+
+        OnPropertyChanged(nameof(CurrentViewModel));
+        OnPropertyChanged(nameof(IsProfileSelected));
+        OnPropertyChanged(nameof(IsWorkExperienceSelected));
+
+        // Notify WPF that CanExecute() needs to be re-evaluated immediately.
+        NavigateToProfileCommand.NotifyCanExecuteChanged();
+        NavigateToWorkExperienceCommand.NotifyCanExecuteChanged();
     }
 }
