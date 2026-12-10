@@ -154,7 +154,10 @@
             </organisms:SearchToolbar.CenterContent>
 
             <organisms:SearchToolbar.TrailingContent>
-              <atoms:AdaptiveContent Breakpoints="0;720" ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}">
+              <atoms:AdaptiveContent
+                Breakpoints="0;720"
+                Content="{Binding}"
+                ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}">
                 <atoms:AdaptiveContent.Medium>
                   <DataTemplate>
                     <StackPanel Orientation="Horizontal">

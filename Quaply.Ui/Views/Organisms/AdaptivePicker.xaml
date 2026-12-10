@@ -93,7 +93,6 @@
             Breakpoints="{Binding Breakpoints, RelativeSource={RelativeSource TemplatedParent}}"
             Compact="{StaticResource CompactTemplate}"
             Content="{Binding RelativeSource={RelativeSource TemplatedParent}}"
-            ContentTemplate="{StaticResource CompactTemplate}"
             Expanded="{TemplateBinding ExpandedTemplate}"
             Medium="{StaticResource MediumTemplate}"
             ReferenceWidth="{TemplateBinding ReferenceWidth}" />

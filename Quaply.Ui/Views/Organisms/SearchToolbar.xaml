@@ -103,7 +103,10 @@
             </Style>
           </ControlTemplate.Resources>
 
-          <atoms:AdaptiveContent Breakpoints="0;880" ReferenceWidth="{TemplateBinding ReferenceWidth}">
+          <atoms:AdaptiveContent
+            Breakpoints="0;880"
+            Content="{Binding}"
+            ReferenceWidth="{TemplateBinding ReferenceWidth}">
             <atoms:AdaptiveContent.Compact>
               <DataTemplate>
                 <Grid RowDefinitions="48,*">
