@@ -24,12 +24,14 @@ namespace Quaply.Ui.Views.Molecules;
 /// The tertiary button is collapsed while <see cref="TertiaryIcon"/> is
 /// <see langword="null"/>, and the remaining two buttons then share the
 /// full width of the row. A <see langword="null"/> foreground on the
-/// secondary or tertiary button keeps the theme foreground.
+/// secondary or tertiary button keeps the foreground of the button style.
 /// </para>
 /// <para>
 /// The visual structure lives in the default
 /// <see cref="ControlTemplate"/> (Themes/Generic.xaml) and can be replaced
-/// by the consumer.
+/// by the consumer. A replacement template should name its secondary and
+/// tertiary buttons <c>PART_SecondaryButton</c> and
+/// <c>PART_TertiaryButton</c> so the foreground properties keep working.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -45,6 +47,8 @@ namespace Quaply.Ui.Views.Molecules;
 /// /&gt;
 /// </code>
 /// </remarks>
+[TemplatePart(Name = SecondaryButtonPart, Type = typeof(Control))]
+[TemplatePart(Name = TertiaryButtonPart, Type = typeof(Control))]
 public class ActionBar : Control
 {
     static ActionBar()
@@ -54,6 +58,12 @@ public class ActionBar : Control
             new FrameworkPropertyMetadata(typeof(ActionBar))
         );
     }
+
+    private const string SecondaryButtonPart = "PART_SecondaryButton";
+    private const string TertiaryButtonPart = "PART_TertiaryButton";
+
+    private Control? _secondaryButton;
+    private Control? _tertiaryButton;
 
     /// <summary>
     /// Identifies the <see cref="CommandParameter"/> dependency property.
@@ -151,7 +161,7 @@ public class ActionBar : Control
             nameof(SecondaryForeground),
             typeof(Brush),
             typeof(ActionBar),
-            new PropertyMetadata(null)
+            new PropertyMetadata(null, OnSecondaryForegroundChanged)
         );
 
     /// <summary>
@@ -184,7 +194,7 @@ public class ActionBar : Control
             nameof(TertiaryForeground),
             typeof(Brush),
             typeof(ActionBar),
-            new PropertyMetadata(null)
+            new PropertyMetadata(null, OnTertiaryForegroundChanged)
         );
 
     /// <summary>
@@ -280,7 +290,8 @@ public class ActionBar : Control
 
     /// <summary>
     /// Gets or sets the foreground brush of the secondary button. The default
-    /// is <see langword="null"/>, which keeps the theme foreground.
+    /// is <see langword="null"/>, which keeps the foreground of the button
+    /// style.
     /// </summary>
     public Brush? SecondaryForeground
     {
@@ -312,7 +323,7 @@ public class ActionBar : Control
     /// <summary>
     /// Gets or sets the foreground brush of the tertiary button, which its
     /// icon inherits. The default is <see langword="null"/>, which keeps the
-    /// theme foreground.
+    /// foreground of the button style.
     /// </summary>
     public Brush? TertiaryForeground
     {
@@ -328,5 +339,52 @@ public class ActionBar : Control
     {
         get => (ICommand?)GetValue(TertiaryCommandProperty);
         set => SetValue(TertiaryCommandProperty, value);
+    }
+
+    /// <inheritdoc />
+    public override void OnApplyTemplate()
+    {
+        base.OnApplyTemplate();
+
+        _secondaryButton = GetTemplateChild(SecondaryButtonPart) as Control;
+        _tertiaryButton = GetTemplateChild(TertiaryButtonPart) as Control;
+
+        ApplyForeground(_secondaryButton, SecondaryForeground);
+        ApplyForeground(_tertiaryButton, TertiaryForeground);
+    }
+
+    private static void OnSecondaryForegroundChanged(
+        DependencyObject d,
+        DependencyPropertyChangedEventArgs e
+    )
+    {
+        ActionBar bar = (ActionBar)d;
+        ApplyForeground(bar._secondaryButton, (Brush?)e.NewValue);
+    }
+
+    private static void OnTertiaryForegroundChanged(
+        DependencyObject d,
+        DependencyPropertyChangedEventArgs e
+    )
+    {
+        ActionBar bar = (ActionBar)d;
+        ApplyForeground(bar._tertiaryButton, (Brush?)e.NewValue);
+    }
+
+    private static void ApplyForeground(Control? button, Brush? brush)
+    {
+        if (button is null)
+        {
+            return;
+        }
+
+        if (brush is null)
+        {
+            button.ClearValue(ForegroundProperty);
+        }
+        else
+        {
+            button.Foreground = brush;
+        }
     }
 }

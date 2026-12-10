@@ -18,24 +18,22 @@
               Style="{DynamicResource SecondaryTextButtonStyle}" />
 
             <ui:Button
-              x:Name="secondaryButton"
+              x:Name="PART_SecondaryButton"
               Grid.Column="2"
               HorizontalAlignment="Stretch"
               Command="{TemplateBinding SecondaryCommand}"
               CommandParameter="{TemplateBinding CommandParameter}"
               Content="{TemplateBinding SecondaryText}"
-              Foreground="{TemplateBinding SecondaryForeground}"
               Icon="{TemplateBinding SecondaryIcon}"
               Style="{DynamicResource TertiaryTextButtonStyle}"
               ToolTip="{TemplateBinding SecondaryToolTip}" />
 
             <ui:Button
-              x:Name="tertiaryButton"
+              x:Name="PART_TertiaryButton"
               Grid.Column="4"
               Command="{TemplateBinding TertiaryCommand}"
               CommandParameter="{TemplateBinding CommandParameter}"
               Content="{TemplateBinding TertiaryIcon}"
-              Foreground="{TemplateBinding TertiaryForeground}"
               Style="{DynamicResource IconOnlyButtonStyle}"
               ToolTip="{TemplateBinding TertiaryToolTip}" />
           </Grid>
@@ -43,15 +41,7 @@
           <ControlTemplate.Triggers>
             <!--  Hide the tertiary button when no icon is supplied.  -->
             <Trigger Property="TertiaryIcon" Value="{x:Null}">
-              <Setter TargetName="tertiaryButton" Property="Visibility" Value="Collapsed" />
-            </Trigger>
-
-            <!--  A null foreground falls back to the theme foreground.  -->
-            <Trigger Property="SecondaryForeground" Value="{x:Null}">
-              <Setter TargetName="secondaryButton" Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-            </Trigger>
-            <Trigger Property="TertiaryForeground" Value="{x:Null}">
-              <Setter TargetName="tertiaryButton" Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+              <Setter TargetName="PART_TertiaryButton" Property="Visibility" Value="Collapsed" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
