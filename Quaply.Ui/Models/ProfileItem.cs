@@ -46,15 +46,6 @@ public partial class ProfileItem(Profile profile) : ObservableObject, IIndexItem
             _ => $"Used in {ResumeCount} resumes",
         };
 
-    // True when there is anything to show in the "Contact & links" section
-    // (email is shown separately, in the identity block).
-    public bool HasContactDetails =>
-        !string.IsNullOrWhiteSpace(PhoneNumber)
-        || !string.IsNullOrWhiteSpace(LinkedInUsername)
-        || !string.IsNullOrWhiteSpace(GitHubUsername)
-        || !string.IsNullOrWhiteSpace(PortfolioUrl)
-        || DateOfBirth is not null;
-
     // A CV header without an email or a phone number is not very useful,
     // so flag those profiles instead of letting the user find out at export.
     public IReadOnlyList<string> MissingFields { get; } =

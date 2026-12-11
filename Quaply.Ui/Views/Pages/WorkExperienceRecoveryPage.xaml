@@ -556,26 +556,13 @@
                   <atoms:Divider Margin="0,16" />
 
                   <!--  Description  -->
-                  <TextBlock
-                    Margin="0,0,0,8"
-                    FontSize="12"
-                    FontWeight="SemiBold"
-                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    Text="Description" />
-
-                  <TextBlock
-                    FontSize="14"
-                    LineHeight="20"
-                    Text="{Binding PreviewedItem.Description}"
-                    TextWrapping="Wrap"
-                    Visibility="{Binding PreviewedItem.Description, Converter={converters:NullToVisibilityConverter}}" />
-
-                  <TextBlock
-                    FontSize="13"
-                    FontStyle="Italic"
-                    Foreground="{DynamicResource TextFillColorDisabledBrush}"
-                    Text="No description added."
-                    Visibility="{Binding PreviewedItem.Description, Converter={converters:InverseNullToVisibilityConverter}}" />
+                  <molecules:SectionBlock Title="Description" EmptyText="No description added.">
+                    <TextBlock
+                      LineHeight="20"
+                      Text="{Binding PreviewedItem.Description}"
+                      TextWrapping="Wrap"
+                      Visibility="{Binding PreviewedItem.Description, Converter={converters:NullToVisibilityConverter}}" />
+                  </molecules:SectionBlock>
                 </StackPanel>
               </ScrollViewer>
             </Grid>

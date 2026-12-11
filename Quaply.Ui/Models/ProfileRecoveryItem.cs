@@ -52,13 +52,4 @@ public partial class ProfileRecoveryItem(Profile profile)
             1 => "Used in 1 resume",
             _ => $"Used in {ResumeCount} resumes",
         };
-
-    // Drives the "Contact & links" section: when all of these are empty the
-    // preview shows a placeholder instead of an empty block.
-    public bool HasContactDetails =>
-        PhoneNumber is not null
-        || LinkedInUsername is not null
-        || GitHubUsername is not null
-        || PortfolioUrl is not null
-        || DateOfBirth is not null;
 }

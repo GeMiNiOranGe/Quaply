@@ -31,14 +31,6 @@
     -->
     <markup:BindingProxy x:Key="ProfileRecoveryPageProxy" Data="{Binding}" />
 
-    <!--  Preview panel text styles  -->
-    <Style x:Key="PreviewSectionHeaderStyle" TargetType="TextBlock">
-      <Setter Property="Margin" Value="0,0,0,8" />
-      <Setter Property="FontSize" Value="12" />
-      <Setter Property="FontWeight" Value="SemiBold" />
-      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
-    </Style>
-
     <DataTemplate x:Key="EnumNameTemplate">
       <TextBlock Text="{Binding Converter={converters:EnumDisplayNameConverter}}" />
     </DataTemplate>
@@ -536,82 +528,71 @@
                   <atoms:Divider Margin="0,16" />
 
                   <!--  Usage: helps decide restore vs. delete permanently  -->
-                  <TextBlock Style="{StaticResource PreviewSectionHeaderStyle}" Text="Usage" />
+                  <molecules:SectionBlock Title="Usage">
+                    <StackPanel Orientation="Horizontal">
+                      <ui:SymbolIcon
+                        Margin="0,0,6,0"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Symbol="Document24" />
 
-                  <StackPanel Orientation="Horizontal">
-                    <ui:SymbolIcon
-                      Margin="0,0,6,0"
-                      FontSize="14"
-                      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                      Symbol="Document24" />
-
-                    <TextBlock
-                      VerticalAlignment="Center"
-                      FontSize="14"
-                      Text="{Binding PreviewedItem.ResumeUsageText}" />
-                  </StackPanel>
+                      <TextBlock VerticalAlignment="Center" Text="{Binding PreviewedItem.ResumeUsageText}" />
+                    </StackPanel>
+                  </molecules:SectionBlock>
 
                   <atoms:Divider Margin="0,16" />
 
                   <!--  Contact & links  -->
-                  <TextBlock Style="{StaticResource PreviewSectionHeaderStyle}" Text="Contact &amp; links" />
+                  <molecules:SectionBlock Title="Contact &amp; links" EmptyText="No contact details added.">
+                    <molecules:LabeledValue
+                      Margin="0,0,0,8"
+                      Label="Phone"
+                      Visibility="{Binding PreviewedItem.PhoneNumber, Converter={converters:NullToVisibilityConverter}}"
+                      Value="{Binding PreviewedItem.PhoneNumber}" />
 
-                  <molecules:LabeledValue
-                    Margin="0,0,0,8"
-                    Label="Phone"
-                    Visibility="{Binding PreviewedItem.PhoneNumber, Converter={converters:NullToVisibilityConverter}}"
-                    Value="{Binding PreviewedItem.PhoneNumber}" />
+                    <molecules:LabeledValue
+                      Margin="0,0,0,8"
+                      Label="LinkedIn"
+                      Visibility="{Binding PreviewedItem.LinkedInUsername, Converter={converters:NullToVisibilityConverter}}"
+                      Value="{Binding PreviewedItem.LinkedInUsername}" />
 
-                  <molecules:LabeledValue
-                    Margin="0,0,0,8"
-                    Label="LinkedIn"
-                    Visibility="{Binding PreviewedItem.LinkedInUsername, Converter={converters:NullToVisibilityConverter}}"
-                    Value="{Binding PreviewedItem.LinkedInUsername}" />
+                    <molecules:LabeledValue
+                      Margin="0,0,0,8"
+                      Label="GitHub"
+                      Visibility="{Binding PreviewedItem.GitHubUsername, Converter={converters:NullToVisibilityConverter}}"
+                      Value="{Binding PreviewedItem.GitHubUsername}" />
 
-                  <molecules:LabeledValue
-                    Margin="0,0,0,8"
-                    Label="GitHub"
-                    Visibility="{Binding PreviewedItem.GitHubUsername, Converter={converters:NullToVisibilityConverter}}"
-                    Value="{Binding PreviewedItem.GitHubUsername}" />
+                    <molecules:LabeledValue
+                      Margin="0,0,0,8"
+                      Label="Portfolio"
+                      Visibility="{Binding PreviewedItem.PortfolioUrl, Converter={converters:NullToVisibilityConverter}}"
+                      Value="{Binding PreviewedItem.PortfolioUrl}" />
 
-                  <molecules:LabeledValue
-                    Margin="0,0,0,8"
-                    Label="Portfolio"
-                    Visibility="{Binding PreviewedItem.PortfolioUrl, Converter={converters:NullToVisibilityConverter}}"
-                    Value="{Binding PreviewedItem.PortfolioUrl}" />
-
-                  <molecules:LabeledValue
-                    Margin="0,0,0,8"
-                    Label="Date of birth"
-                    Visibility="{Binding PreviewedItem.DateOfBirth, Converter={converters:NullToVisibilityConverter}}"
-                    Value="{Binding PreviewedItem.DateOfBirth, StringFormat='{}{0:dd MMM yyyy}'}" />
-
-                  <TextBlock
-                    FontSize="13"
-                    FontStyle="Italic"
-                    Foreground="{DynamicResource TextFillColorDisabledBrush}"
-                    Text="No contact details added."
-                    Visibility="{Binding PreviewedItem.HasContactDetails, Converter={converters:InverseBooleanToVisibilityConverter}}" />
+                    <molecules:LabeledValue
+                      Margin="0,0,0,8"
+                      Label="Date of birth"
+                      Visibility="{Binding PreviewedItem.DateOfBirth, Converter={converters:NullToVisibilityConverter}}"
+                      Value="{Binding PreviewedItem.DateOfBirth, StringFormat='{}{0:dd MMM yyyy}'}" />
+                  </molecules:SectionBlock>
 
                   <atoms:Divider Margin="0,16" />
 
                   <!--  Timeline  -->
-                  <TextBlock Style="{StaticResource PreviewSectionHeaderStyle}" Text="Timeline" />
+                  <molecules:SectionBlock Title="Timeline">
+                    <molecules:LabeledValue
+                      Margin="0,0,0,8"
+                      Label="Created"
+                      Value="{Binding PreviewedItem.CreatedAt, Converter={converters:RelativeDateTimeConverter}}" />
 
-                  <molecules:LabeledValue
-                    Margin="0,0,0,8"
-                    Label="Created"
-                    Value="{Binding PreviewedItem.CreatedAt, Converter={converters:RelativeDateTimeConverter}}" />
+                    <molecules:LabeledValue
+                      Margin="0,0,0,8"
+                      Label="Last updated"
+                      Value="{Binding PreviewedItem.UpdatedAt, Converter={converters:RelativeDateTimeConverter}}" />
 
-                  <molecules:LabeledValue
-                    Margin="0,0,0,8"
-                    Label="Last updated"
-                    Value="{Binding PreviewedItem.UpdatedAt, Converter={converters:RelativeDateTimeConverter}}" />
-
-                  <molecules:LabeledValue
-                    Margin="0,0,0,8"
-                    Label="Deleted"
-                    Value="{Binding PreviewedItem.DeletedAt, Converter={converters:RelativeDateTimeConverter}}" />
+                    <molecules:LabeledValue
+                      Margin="0,0,0,8"
+                      Label="Deleted"
+                      Value="{Binding PreviewedItem.DeletedAt, Converter={converters:RelativeDateTimeConverter}}" />
+                  </molecules:SectionBlock>
                 </StackPanel>
               </ScrollViewer>
             </Grid>
