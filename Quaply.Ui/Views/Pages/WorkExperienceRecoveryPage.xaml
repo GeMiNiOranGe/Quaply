@@ -233,6 +233,7 @@
             <ui:Button
               Command="{Binding ResetFiltersCommand}"
               Content="Clear filters"
+              Style="{StaticResource SecondaryTextButtonStyle}"
               Visibility="{Binding HasAnyItems, Converter={converters:BooleanToVisibilityConverter}}" />
           </molecules:EmptyState>
         </shells:CollectionShell.EmptyContent>

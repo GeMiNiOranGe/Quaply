@@ -82,13 +82,14 @@
             Command="{Binding NavigateToRecoveryCommand}"
             Content="Trash"
             Icon="{ui:SymbolIcon Delete24}"
+            Style="{StaticResource SecondaryTextButtonStyle}"
             ToolTip="View deleted profiles" />
 
           <ui:Button
-            Appearance="Primary"
             Command="{Binding AddCommand}"
             Content="Add Profile"
-            Icon="{ui:SymbolIcon Add24}" />
+            Icon="{ui:SymbolIcon Add24}"
+            Style="{StaticResource PrimaryTextButtonStyle}" />
         </StackPanel>
       </organisms:PageHeaderSection.Actions>
     </organisms:PageHeaderSection>
@@ -190,15 +191,16 @@
 
             <StackPanel>
               <ui:Button
-                Appearance="Primary"
                 Command="{Binding AddCommand}"
                 Content="Add Profile"
                 Icon="{ui:SymbolIcon Add24}"
+                Style="{StaticResource PrimaryTextButtonStyle}"
                 Visibility="{Binding HasAnyItems, Converter={converters:InverseBooleanToVisibilityConverter}}" />
 
               <ui:Button
                 Command="{Binding ResetFiltersCommand}"
                 Content="Clear filters"
+                Style="{StaticResource SecondaryTextButtonStyle}"
                 Visibility="{Binding HasAnyItems, Converter={converters:BooleanToVisibilityConverter}}" />
             </StackPanel>
           </molecules:EmptyState>

@@ -60,11 +60,10 @@
             <DataTemplate x:Key="MediumTemplate">
               <ui:DropDownButton
                 MinWidth="{Binding MediumMinWidth}"
-                Padding="8,6"
                 HorizontalContentAlignment="Stretch"
-                Background="Transparent"
                 Flyout="{StaticResource AdaptivePickerMenu}"
                 Icon="{Binding Icon}"
+                Style="{DynamicResource TertiaryTextDropDownButtonStyle}"
                 ToolTip="{Binding ButtonToolTip}">
                 <!--
                   ContentPresenter sets its own DataContext to Content,
@@ -77,14 +76,13 @@
             <DataTemplate x:Key="CompactTemplate">
               <ui:Button
                 MinWidth="{Binding CompactMinWidth}"
-                Padding="8,6"
                 HorizontalContentAlignment="Left"
                 layout:ContextMenuBehavior.OpenOnClick="True"
-                Appearance="Transparent"
                 Content="{Binding SelectedValue}"
                 ContentTemplate="{Binding ItemTemplate}"
                 ContextMenu="{StaticResource AdaptivePickerMenu}"
                 Icon="{Binding Icon}"
+                Style="{DynamicResource TertiaryTextButtonStyle}"
                 ToolTip="{Binding ButtonToolTip}" />
             </DataTemplate>
           </ControlTemplate.Resources>
