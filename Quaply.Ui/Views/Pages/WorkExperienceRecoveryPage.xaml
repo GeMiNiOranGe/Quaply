@@ -44,7 +44,9 @@
           Text="{Binding Label}" />
 
         <molecules:SegmentedButton
+          Padding="0"
           Appearance="Transparent"
+          ItemSpacing="0"
           ItemTemplate="{Binding ItemTemplate}"
           ItemsSource="{Binding ItemsSource}"
           SelectedAppearance="Secondary"

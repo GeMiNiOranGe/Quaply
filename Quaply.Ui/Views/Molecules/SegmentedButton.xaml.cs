@@ -9,14 +9,80 @@ using Wpf.Ui.Controls;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A row of 2-3 mutually exclusive buttons. For more options use ComboBox
-/// or DropDownButton.
+/// A presentational molecule that displays 2-3 mutually exclusive buttons in
+/// a single row.
 /// </summary>
+///
+/// <remarks>
+/// <para>
+/// The control does not decide what a selection means; it only reports the
+/// clicked value through <see cref="SelectedValue"/> and
+/// <see cref="Command"/>. For more options use ComboBox or DropDownButton.
+/// </para>
+/// <para>
+/// <see cref="SelectedValue"/> binds two-way by default. The space between the
+/// frame and the segments comes from <see cref="Control.Padding"/> (zero by
+/// default) and the gap between segments from <see cref="ItemSpacing"/>
+/// (<c>2</c> by default).
+/// </para>
+/// <para>
+/// Segments always use a fixed corner radius. The frame's radius is derived
+/// from it plus the padding and is exposed read-only as
+/// <see cref="FrameCornerRadius"/>, so corners stay concentric.
+/// </para>
+/// <para>
+/// The visual structure lives in the default <see cref="ControlTemplate"/>
+/// (Themes/Generic.xaml) and can be replaced by the consumer.
+/// </para>
+///
+/// <para><b>Example</b></para>
+/// <code>
+/// &lt;molecules:SegmentedButton
+///   Padding="0"
+///   ItemSpacing="0"
+///   SelectedValue="{Binding SelectedMode}"
+/// &gt;
+///   ...
+/// &lt;/molecules:SegmentedButton&gt;
+/// </code>
+/// </remarks>
 public sealed class SegmentedButton : ItemsControl
 {
-    public const int MinItems = 2;
-    public const int MaxItems = 3;
+    private const int MinItems = 2;
+    private const int MaxItems = 3;
 
+    // Corner radius of every segment. The frame's radius is derived from it.
+    private const double SegmentCornerRadius = 4;
+
+    static SegmentedButton()
+    {
+        DefaultStyleKeyProperty.OverrideMetadata(
+            typeof(SegmentedButton),
+            new FrameworkPropertyMetadata(typeof(SegmentedButton))
+        );
+
+        // Frame radius depends on padding, so recompute when padding changes.
+        PaddingProperty.OverrideMetadata(
+            typeof(SegmentedButton),
+            new FrameworkPropertyMetadata(new Thickness(0), OnPaddingChanged)
+        );
+    }
+
+    /// <summary>
+    /// Identifies the <see cref="ItemSpacing"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty ItemSpacingProperty =
+        DependencyProperty.Register(
+            nameof(ItemSpacing),
+            typeof(double),
+            typeof(SegmentedButton),
+            new PropertyMetadata(0d, OnSegmentsPropertyChanged),
+            IsValidItemSpacing
+        );
+
+    /// <summary>
+    /// Identifies the <see cref="SelectedValue"/> dependency property.
+    /// </summary>
     public static readonly DependencyProperty SelectedValueProperty =
         DependencyProperty.Register(
             nameof(SelectedValue),
@@ -25,10 +91,13 @@ public sealed class SegmentedButton : ItemsControl
             new FrameworkPropertyMetadata(
                 null,
                 FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
-                (d, _) => ((SegmentedButton)d).RefreshSegments()
+                OnSegmentsPropertyChanged
             )
         );
 
+    /// <summary>
+    /// Identifies the <see cref="Command"/> dependency property.
+    /// </summary>
     public static readonly DependencyProperty CommandProperty =
         DependencyProperty.Register(
             nameof(Command),
@@ -37,7 +106,7 @@ public sealed class SegmentedButton : ItemsControl
         );
 
     /// <summary>
-    /// Appearance of segments that are NOT selected.
+    /// Identifies the <see cref="Appearance"/> dependency property.
     /// </summary>
     public static readonly DependencyProperty AppearanceProperty =
         DependencyProperty.Register(
@@ -46,12 +115,12 @@ public sealed class SegmentedButton : ItemsControl
             typeof(SegmentedButton),
             new PropertyMetadata(
                 ControlAppearance.Transparent,
-                (d, _) => ((SegmentedButton)d).RefreshSegments()
+                OnSegmentsPropertyChanged
             )
         );
 
     /// <summary>
-    /// Appearance of the selected segment.
+    /// Identifies the <see cref="SelectedAppearance"/> dependency property.
     /// </summary>
     public static readonly DependencyProperty SelectedAppearanceProperty =
         DependencyProperty.Register(
@@ -60,17 +129,24 @@ public sealed class SegmentedButton : ItemsControl
             typeof(SegmentedButton),
             new PropertyMetadata(
                 ControlAppearance.Secondary,
-                (d, _) => ((SegmentedButton)d).RefreshSegments()
+                OnSegmentsPropertyChanged
             )
         );
 
-    static SegmentedButton()
-    {
-        DefaultStyleKeyProperty.OverrideMetadata(
+    private static readonly DependencyPropertyKey FrameCornerRadiusPropertyKey =
+        DependencyProperty.RegisterReadOnly(
+            nameof(FrameCornerRadius),
+            typeof(CornerRadius),
             typeof(SegmentedButton),
-            new FrameworkPropertyMetadata(typeof(SegmentedButton))
+            // Segment radius + zero padding (the default padding).
+            new PropertyMetadata(new CornerRadius(SegmentCornerRadius))
         );
-    }
+
+    /// <summary>
+    /// Identifies the <see cref="FrameCornerRadius"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty FrameCornerRadiusProperty =
+        FrameCornerRadiusPropertyKey.DependencyProperty;
 
     public SegmentedButton()
     {
@@ -79,13 +155,23 @@ public sealed class SegmentedButton : ItemsControl
             new RoutedEventHandler(OnSegmentClick)
         );
         ItemContainerGenerator.StatusChanged += OnGeneratorStatusChanged;
-        Loaded += (_, _) =>
-            Debug.Assert(
-                Items.Count is >= MinItems and <= MaxItems,
-                $"{nameof(SegmentedButton)} expects {MinItems}-{MaxItems} items, got {Items.Count}."
-            );
+        Loaded += OnLoaded;
     }
 
+    /// <summary>
+    /// Gets or sets the horizontal gap between adjacent segments. The default
+    /// is <c>0</c>.
+    /// </summary>
+    public double ItemSpacing
+    {
+        get => (double)GetValue(ItemSpacingProperty);
+        set => SetValue(ItemSpacingProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the value of the selected segment. The default is
+    /// <see langword="null"/>.
+    /// </summary>
     public object? SelectedValue
     {
         get => GetValue(SelectedValueProperty);
@@ -93,7 +179,8 @@ public sealed class SegmentedButton : ItemsControl
     }
 
     /// <summary>
-    /// Executed with the clicked segment's value as parameter.
+    /// Gets or sets the command executed with the clicked segment's value as
+    /// parameter. The default is <see langword="null"/>.
     /// </summary>
     public ICommand? Command
     {
@@ -101,17 +188,33 @@ public sealed class SegmentedButton : ItemsControl
         set => SetValue(CommandProperty, value);
     }
 
+    /// <summary>
+    /// Gets or sets the appearance of segments that are not selected. The
+    /// default is <see cref="ControlAppearance.Transparent"/>.
+    /// </summary>
     public ControlAppearance Appearance
     {
         get => (ControlAppearance)GetValue(AppearanceProperty);
         set => SetValue(AppearanceProperty, value);
     }
 
+    /// <summary>
+    /// Gets or sets the appearance of the selected segment. The default is
+    /// <see cref="ControlAppearance.Secondary"/>.
+    /// </summary>
     public ControlAppearance SelectedAppearance
     {
         get => (ControlAppearance)GetValue(SelectedAppearanceProperty);
         set => SetValue(SelectedAppearanceProperty, value);
     }
+
+    /// <summary>
+    /// Gets the corner radius of the frame around the segments. It is the
+    /// segment radius plus the frame padding, so corners stay concentric. The
+    /// default is <c>4</c> (zero padding).
+    /// </summary>
+    public CornerRadius FrameCornerRadius =>
+        (CornerRadius)GetValue(FrameCornerRadiusProperty);
 
     protected override bool IsItemItsOwnContainerOverride(object item)
     {
@@ -136,6 +239,37 @@ public sealed class SegmentedButton : ItemsControl
         }
 
         RefreshSegments();
+    }
+
+    private static void OnPaddingChanged(
+        DependencyObject d,
+        DependencyPropertyChangedEventArgs e
+    )
+    {
+        ((SegmentedButton)d).UpdateFrameCornerRadius();
+    }
+
+    private static void OnSegmentsPropertyChanged(
+        DependencyObject d,
+        DependencyPropertyChangedEventArgs e
+    )
+    {
+        ((SegmentedButton)d).RefreshSegments();
+    }
+
+    private static bool IsValidItemSpacing(object value)
+    {
+        return value is double spacing
+            && spacing >= 0
+            && !double.IsNaN(spacing);
+    }
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        Debug.Assert(
+            Items.Count is >= MinItems and <= MaxItems,
+            $"{nameof(SegmentedButton)} expects {MinItems}-{MaxItems} items, got {Items.Count}."
+        );
     }
 
     private void OnGeneratorStatusChanged(object? sender, EventArgs e)
@@ -175,6 +309,22 @@ public sealed class SegmentedButton : ItemsControl
         }
     }
 
+    private void UpdateFrameCornerRadius()
+    {
+        // Concentric corners: outer radius = inner radius + padding.
+        // Padding may be non-uniform; the smallest side keeps the frame
+        // from being rounder than any gap allows.
+        double inset = Math.Min(
+            Math.Min(Padding.Left, Padding.Top),
+            Math.Min(Padding.Right, Padding.Bottom)
+        );
+
+        SetValue(
+            FrameCornerRadiusPropertyKey,
+            new CornerRadius(SegmentCornerRadius + inset)
+        );
+    }
+
     private void RefreshSegments()
     {
         int count = Items.Count;
@@ -192,11 +342,9 @@ public sealed class SegmentedButton : ItemsControl
             bool isSelected = Equals(ValueOf(Items[i]), SelectedValue);
 
             segment.Appearance = isSelected ? SelectedAppearance : Appearance;
-            segment.CornerRadius =
-                count == 1 ? new CornerRadius(4)
-                : i == 0 ? new CornerRadius(4, 0, 0, 4)
-                : i == count - 1 ? new CornerRadius(0, 4, 4, 0)
-                : new CornerRadius(0);
+            segment.CornerRadius = new CornerRadius(SegmentCornerRadius);
+            segment.BorderThickness = new Thickness(0);
+            segment.Margin = new Thickness(i == 0 ? 0 : ItemSpacing, 0, 0, 0);
         }
     }
 

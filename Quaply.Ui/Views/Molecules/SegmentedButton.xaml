@@ -5,6 +5,8 @@
   xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
   <Style TargetType="{x:Type molecules:SegmentedButton}">
     <Setter Property="Focusable" Value="False" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="ItemSpacing" Value="2" />
 
     <Setter Property="ItemsPanel">
       <Setter.Value>
@@ -17,7 +19,13 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type molecules:SegmentedButton}">
-          <ItemsPresenter />
+          <Border
+            Padding="{TemplateBinding Padding}"
+            VerticalAlignment="Center"
+            Background="{DynamicResource ControlFillColorDefaultBrush}"
+            CornerRadius="{TemplateBinding FrameCornerRadius}">
+            <ItemsPresenter />
+          </Border>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
