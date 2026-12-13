@@ -15,11 +15,10 @@
 
             <ComboBox
               MinWidth="{TemplateBinding ComboBoxMinWidth}"
-              Padding="8,6"
-              Background="Transparent"
               ItemTemplate="{TemplateBinding ItemTemplate}"
               ItemsSource="{TemplateBinding ItemsSource}"
-              SelectedItem="{Binding SelectedItem, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+              SelectedItem="{Binding SelectedItem, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+              Style="{DynamicResource TertiaryComboBoxStyle}" />
           </StackPanel>
         </ControlTemplate>
       </Setter.Value>
