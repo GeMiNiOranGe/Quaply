@@ -76,8 +76,7 @@ public sealed class SegmentedButton : ItemsControl
             nameof(ItemSpacing),
             typeof(double),
             typeof(SegmentedButton),
-            new PropertyMetadata(0d, OnSegmentsPropertyChanged),
-            IsValidItemSpacing
+            new PropertyMetadata(0d, OnSegmentsPropertyChanged)
         );
 
     /// <summary>
@@ -255,13 +254,6 @@ public sealed class SegmentedButton : ItemsControl
     )
     {
         ((SegmentedButton)d).RefreshSegments();
-    }
-
-    private static bool IsValidItemSpacing(object value)
-    {
-        return value is double spacing
-            && spacing >= 0
-            && !double.IsNaN(spacing);
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
