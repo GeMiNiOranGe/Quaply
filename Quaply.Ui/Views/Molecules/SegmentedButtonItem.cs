@@ -17,7 +17,6 @@ public sealed class SegmentedButtonItem : UiButton
         // Same style as a plain ui:Button, resolved at runtime
         // (no merge-order dependency).
         SetResourceReference(StyleProperty, typeof(UiButton));
-        SetCurrentValue(PaddingProperty, new Thickness(16, 6, 16, 7));
     }
 
     /// <summary>

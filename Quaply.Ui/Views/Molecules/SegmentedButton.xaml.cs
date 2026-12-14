@@ -21,9 +21,11 @@ namespace Quaply.Ui.Views.Molecules;
 /// </para>
 /// <para>
 /// <see cref="SelectedValue"/> binds two-way by default. The space between the
-/// frame and the segments comes from <see cref="Control.Padding"/> (zero by
+/// frame and the segments comes from <see cref="Control.Padding"/> (<c>2</c> by
 /// default) and the gap between segments from <see cref="ItemSpacing"/>
-/// (<c>2</c> by default).
+/// (<c>2</c> by default). The space inside each segment comes from
+/// <see cref="ItemPadding"/>, which together with the font decides the height
+/// of the control.
 /// </para>
 /// <para>
 /// Segments always use a fixed corner radius. The frame's radius is derived
@@ -54,6 +56,10 @@ public sealed class SegmentedButton : ItemsControl
     // Corner radius of every segment. The frame's radius is derived from it.
     private const double SegmentCornerRadius = 4;
 
+    // Default space inside each segment. Single source of truth for the
+    // ItemPadding metadata.
+    private static readonly Thickness DefaultItemPadding = new(16, 6, 16, 7);
+
     static SegmentedButton()
     {
         DefaultStyleKeyProperty.OverrideMetadata(
@@ -77,6 +83,17 @@ public sealed class SegmentedButton : ItemsControl
             typeof(double),
             typeof(SegmentedButton),
             new PropertyMetadata(0d, OnSegmentsPropertyChanged)
+        );
+
+    /// <summary>
+    /// Identifies the <see cref="ItemPadding"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty ItemPaddingProperty =
+        DependencyProperty.Register(
+            nameof(ItemPadding),
+            typeof(Thickness),
+            typeof(SegmentedButton),
+            new PropertyMetadata(DefaultItemPadding, OnSegmentsPropertyChanged)
         );
 
     /// <summary>
@@ -165,6 +182,16 @@ public sealed class SegmentedButton : ItemsControl
     {
         get => (double)GetValue(ItemSpacingProperty);
         set => SetValue(ItemSpacingProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the space between the content of a segment and its edge.
+    /// The default is <c>16,6,16,7</c>.
+    /// </summary>
+    public Thickness ItemPadding
+    {
+        get => (Thickness)GetValue(ItemPaddingProperty);
+        set => SetValue(ItemPaddingProperty, value);
     }
 
     /// <summary>
@@ -336,6 +363,7 @@ public sealed class SegmentedButton : ItemsControl
             segment.Appearance = isSelected ? SelectedAppearance : Appearance;
             segment.CornerRadius = new CornerRadius(SegmentCornerRadius);
             segment.BorderThickness = new Thickness(0);
+            segment.Padding = ItemPadding;
             segment.Margin = new Thickness(i == 0 ? 0 : ItemSpacing, 0, 0, 0);
         }
     }
