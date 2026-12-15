@@ -3,6 +3,7 @@
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Atoms/DateSpanLabel.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Atoms/Divider.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Atoms/RelativeDateTimeLabel.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/Primitives/LabeledContent.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/Primitives/ValidatedField.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/ActionBar.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/AnnotatedText.xaml" />
