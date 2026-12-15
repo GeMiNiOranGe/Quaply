@@ -56,6 +56,12 @@ public sealed class SegmentedButton : ItemsControl
     // Corner radius of every segment. The frame's radius is derived from it.
     private const double SegmentCornerRadius = 4;
 
+    // Defaults of the frame padding and the gap between segments. They live in
+    // the property metadata (not in the style) so that LabeledSegmentedButton
+    // can mirror them without repeating the numbers.
+    private const double DefaultFramePadding = 2;
+    private const double DefaultItemSpacing = 2;
+
     // Default space inside each segment. Single source of truth for the
     // ItemPadding metadata.
     private static readonly Thickness DefaultItemPadding = new(16, 6, 16, 7);
@@ -70,7 +76,10 @@ public sealed class SegmentedButton : ItemsControl
         // Frame radius depends on padding, so recompute when padding changes.
         PaddingProperty.OverrideMetadata(
             typeof(SegmentedButton),
-            new FrameworkPropertyMetadata(new Thickness(0), OnPaddingChanged)
+            new FrameworkPropertyMetadata(
+                new Thickness(DefaultFramePadding),
+                OnPaddingChanged
+            )
         );
     }
 
@@ -82,7 +91,7 @@ public sealed class SegmentedButton : ItemsControl
             nameof(ItemSpacing),
             typeof(double),
             typeof(SegmentedButton),
-            new PropertyMetadata(0d, OnSegmentsPropertyChanged)
+            new PropertyMetadata(DefaultItemSpacing, OnSegmentsPropertyChanged)
         );
 
     /// <summary>
@@ -154,8 +163,10 @@ public sealed class SegmentedButton : ItemsControl
             nameof(FrameCornerRadius),
             typeof(CornerRadius),
             typeof(SegmentedButton),
-            // Segment radius + zero padding (the default padding).
-            new PropertyMetadata(new CornerRadius(SegmentCornerRadius))
+            // Segment radius + the default frame padding.
+            new PropertyMetadata(
+                new CornerRadius(SegmentCornerRadius + DefaultFramePadding)
+            )
         );
 
     /// <summary>
@@ -176,7 +187,7 @@ public sealed class SegmentedButton : ItemsControl
 
     /// <summary>
     /// Gets or sets the horizontal gap between adjacent segments. The default
-    /// is <c>0</c>.
+    /// is <c>2</c>.
     /// </summary>
     public double ItemSpacing
     {
@@ -237,7 +248,7 @@ public sealed class SegmentedButton : ItemsControl
     /// <summary>
     /// Gets the corner radius of the frame around the segments. It is the
     /// segment radius plus the frame padding, so corners stay concentric. The
-    /// default is <c>4</c> (zero padding).
+    /// default is <c>6</c>.
     /// </summary>
     public CornerRadius FrameCornerRadius =>
         (CornerRadius)GetValue(FrameCornerRadiusProperty);
