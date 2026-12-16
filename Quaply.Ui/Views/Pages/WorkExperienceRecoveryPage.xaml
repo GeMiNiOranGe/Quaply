@@ -36,22 +36,15 @@
     </DataTemplate>
 
     <DataTemplate x:Key="SegmentedExpandedTemplate">
-      <StackPanel Orientation="Horizontal">
-        <TextBlock
-          Margin="0,0,8,0"
-          VerticalAlignment="Center"
-          Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-          Text="{Binding Label}" />
-
-        <molecules:SegmentedButton
-          Padding="0"
-          Appearance="Transparent"
-          ItemSpacing="0"
-          ItemTemplate="{Binding ItemTemplate}"
-          ItemsSource="{Binding ItemsSource}"
-          SelectedAppearance="Secondary"
-          SelectedValue="{Binding SelectedValue, Mode=TwoWay}" />
-      </StackPanel>
+      <molecules:LabeledSegmentedButton
+        Padding="0"
+        Appearance="Transparent"
+        ItemSpacing="0"
+        ItemTemplate="{Binding ItemTemplate}"
+        ItemsSource="{Binding ItemsSource}"
+        Label="{Binding Label}"
+        SelectedAppearance="Secondary"
+        SelectedValue="{Binding SelectedValue}" />
     </DataTemplate>
   </UserControl.Resources>
 
