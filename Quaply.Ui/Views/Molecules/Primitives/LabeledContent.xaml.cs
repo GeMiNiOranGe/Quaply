@@ -50,6 +50,17 @@ public class LabeledContent : ContentControl
     }
 
     /// <summary>
+    /// Identifies the <see cref="IsOutlined"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty IsOutlinedProperty =
+        DependencyProperty.Register(
+            nameof(IsOutlined),
+            typeof(bool),
+            typeof(LabeledContent),
+            new PropertyMetadata(false)
+        );
+
+    /// <summary>
     /// Identifies the <see cref="Label"/> dependency property.
     /// </summary>
     public static readonly DependencyProperty LabelProperty =
@@ -70,6 +81,16 @@ public class LabeledContent : ContentControl
             typeof(LabeledContent),
             new PropertyMetadata(null)
         );
+
+    /// <summary>
+    /// Gets or sets whether an outline is drawn around the whole row. The
+    /// default is <see langword="false"/>.
+    /// </summary>
+    public bool IsOutlined
+    {
+        get => (bool)GetValue(IsOutlinedProperty);
+        set => SetValue(IsOutlinedProperty, value);
+    }
 
     /// <summary>
     /// Gets or sets the text displayed as the label. The default is
