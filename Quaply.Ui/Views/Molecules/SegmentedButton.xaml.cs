@@ -20,12 +20,13 @@ namespace Quaply.Ui.Views.Molecules;
 /// <see cref="Command"/>. For more options use ComboBox or DropDownButton.
 /// </para>
 /// <para>
-/// <see cref="SelectedValue"/> binds two-way by default. The space between the
-/// frame and the segments comes from <see cref="Control.Padding"/> (<c>2</c> by
-/// default) and the gap between segments from <see cref="ItemSpacing"/>
-/// (<c>2</c> by default). The space inside each segment comes from
-/// <see cref="ItemPadding"/>, which together with the font decides the height
-/// of the control.
+/// <see cref="SelectedValue"/> binds two-way by default. The frame's fill
+/// comes from <see cref="Control.Background"/>, which the default style sets
+/// to a theme brush. The space between the frame and the segments comes from
+/// <see cref="Control.Padding"/> (<c>2</c> by default) and the gap between
+/// segments from <see cref="ItemSpacing"/> (<c>2</c> by default). The space
+/// inside each segment comes from <see cref="ItemPadding"/>, which together
+/// with the font decides the height of the control.
 /// </para>
 /// <para>
 /// The corner radius of the segments comes from <see cref="ItemCornerRadius"/>
