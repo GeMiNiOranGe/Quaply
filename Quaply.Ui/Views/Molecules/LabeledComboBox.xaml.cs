@@ -43,6 +43,17 @@ public class LabeledComboBox : Control
     }
 
     /// <summary>
+    /// Identifies the <see cref="IsOutlined"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty IsOutlinedProperty =
+        DependencyProperty.Register(
+            nameof(IsOutlined),
+            typeof(bool),
+            typeof(LabeledComboBox),
+            new PropertyMetadata(false)
+        );
+
+    /// <summary>
     /// Identifies the <see cref="Label"/> dependency property.
     /// </summary>
     public static readonly DependencyProperty LabelProperty =
@@ -99,6 +110,16 @@ public class LabeledComboBox : Control
                 FrameworkPropertyMetadataOptions.BindsTwoWayByDefault
             )
         );
+
+    /// <summary>
+    /// Gets or sets whether an outline is drawn around the whole row. The
+    /// default is <see langword="false"/>.
+    /// </summary>
+    public bool IsOutlined
+    {
+        get => (bool)GetValue(IsOutlinedProperty);
+        set => SetValue(IsOutlinedProperty, value);
+    }
 
     /// <summary>
     /// Gets or sets the label displayed beside the combo box. The default is

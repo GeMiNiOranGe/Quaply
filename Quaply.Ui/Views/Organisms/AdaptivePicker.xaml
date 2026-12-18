@@ -45,6 +45,7 @@
         <DataTemplate>
           <molecules:LabeledComboBox
             ComboBoxMinWidth="{Binding ComboBoxMinWidth}"
+            IsOutlined="True"
             ItemTemplate="{Binding ItemTemplate}"
             ItemsSource="{Binding ItemsSource}"
             Label="{Binding Label}"
