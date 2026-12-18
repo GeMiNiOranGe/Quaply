@@ -58,6 +58,17 @@ public sealed class LabeledSegmentedButton : Control
     }
 
     /// <summary>
+    /// Identifies the <see cref="IsOutlined"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty IsOutlinedProperty =
+        DependencyProperty.Register(
+            nameof(IsOutlined),
+            typeof(bool),
+            typeof(LabeledSegmentedButton),
+            new PropertyMetadata(false)
+        );
+
+    /// <summary>
     /// Identifies the <see cref="Label"/> dependency property.
     /// </summary>
     public static readonly DependencyProperty LabelProperty =
@@ -113,6 +124,19 @@ public sealed class LabeledSegmentedButton : Control
         );
 
     /// <summary>
+    /// Identifies the <see cref="ItemCornerRadius"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty ItemCornerRadiusProperty =
+        DependencyProperty.Register(
+            nameof(ItemCornerRadius),
+            typeof(CornerRadius),
+            typeof(LabeledSegmentedButton),
+            new PropertyMetadata(
+                DefaultOf(SegmentedButton.ItemCornerRadiusProperty)
+            )
+        );
+
+    /// <summary>
     /// Identifies the <see cref="SelectedValue"/> dependency property.
     /// </summary>
     public static readonly DependencyProperty SelectedValueProperty =
@@ -160,6 +184,16 @@ public sealed class LabeledSegmentedButton : Control
                 DefaultOf(SegmentedButton.SelectedAppearanceProperty)
             )
         );
+
+    /// <summary>
+    /// Gets or sets whether an outline is drawn around the whole row. The
+    /// default is <see langword="false"/>.
+    /// </summary>
+    public bool IsOutlined
+    {
+        get => (bool)GetValue(IsOutlinedProperty);
+        set => SetValue(IsOutlinedProperty, value);
+    }
 
     /// <summary>
     /// Gets or sets the text displayed as the label. The default is
@@ -210,6 +244,16 @@ public sealed class LabeledSegmentedButton : Control
     {
         get => (Thickness)GetValue(ItemPaddingProperty);
         set => SetValue(ItemPaddingProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the corner radius of every segment. The default is
+    /// <c>4</c>.
+    /// </summary>
+    public CornerRadius ItemCornerRadius
+    {
+        get => (CornerRadius)GetValue(ItemCornerRadiusProperty);
+        set => SetValue(ItemCornerRadiusProperty, value);
     }
 
     /// <summary>

@@ -37,13 +37,10 @@
 
     <DataTemplate x:Key="SegmentedExpandedTemplate">
       <molecules:LabeledSegmentedButton
-        Padding="0"
-        Appearance="Transparent"
-        ItemSpacing="0"
+        IsOutlined="True"
         ItemTemplate="{Binding ItemTemplate}"
         ItemsSource="{Binding ItemsSource}"
         Label="{Binding Label}"
-        SelectedAppearance="Secondary"
         SelectedValue="{Binding SelectedValue}" />
     </DataTemplate>
   </UserControl.Resources>
