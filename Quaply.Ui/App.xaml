@@ -1,4 +1,4 @@
-﻿<Application
+<Application
   x:Class="Quaply.Ui.App"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -12,7 +12,9 @@
         <ui:ThemesDictionary Theme="Dark" />
         <ui:ControlsDictionary />
 
+        <ResourceDictionary Source="Resources/DataTemplates/AdaptivePickerTemplates.xaml" />
         <ResourceDictionary Source="Resources/DataTemplates/BreadcrumbItemTemplate.xaml" />
+        <ResourceDictionary Source="Resources/DataTemplates/CommonTemplates.xaml" />
         <ResourceDictionary Source="Styles/ButtonStyles.xaml" />
         <ResourceDictionary Source="Styles/ComboBoxStyles.xaml" />
         <ResourceDictionary Source="Styles/DataGridStyles.xaml" />

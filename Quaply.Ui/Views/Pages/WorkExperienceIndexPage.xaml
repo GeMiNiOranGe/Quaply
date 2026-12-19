@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
   x:Class="Quaply.Ui.Views.Pages.WorkExperienceIndexPage"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -30,19 +30,6 @@
       CommandParameter still uses a plain {Binding}.
     -->
     <markup:BindingProxy x:Key="WorkExperienceIndexPageProxy" Data="{Binding}" />
-
-    <DataTemplate x:Key="EnumNameTemplate">
-      <TextBlock Text="{Binding Converter={converters:EnumDisplayNameConverter}}" />
-    </DataTemplate>
-
-    <DataTemplate x:Key="SegmentedExpandedTemplate">
-      <molecules:LabeledSegmentedButton
-        IsOutlined="True"
-        ItemTemplate="{Binding ItemTemplate}"
-        ItemsSource="{Binding ItemsSource}"
-        Label="{Binding Label}"
-        SelectedValue="{Binding SelectedValue}" />
-    </DataTemplate>
   </UserControl.Resources>
 
   <Grid MaxWidth="{StaticResource PageMaxWidthTable}" Margin="24,16,24,0">
@@ -121,9 +108,9 @@
                   Breakpoints="0;720;880"
                   ButtonToolTip="Filter by updated date"
                   CompactMinWidth="120"
-                  ExpandedTemplate="{StaticResource SegmentedExpandedTemplate}"
+                  ExpandedTemplate="{StaticResource AdaptivePickerLabeledSegmentedButtonTemplate}"
                   Icon="{ui:SymbolIcon Filter16}"
-                  ItemTemplate="{StaticResource EnumNameTemplate}"
+                  ItemTemplate="{StaticResource EnumDisplayNameTemplate}"
                   ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
                   Label="Updated"
                   MediumMinWidth="136"
@@ -148,7 +135,7 @@
                   ComboBoxMinWidth="144"
                   CompactMinWidth="144"
                   Icon="{ui:SymbolIcon ArrowSort16}"
-                  ItemTemplate="{StaticResource EnumNameTemplate}"
+                  ItemTemplate="{StaticResource EnumDisplayNameTemplate}"
                   ItemsSource="{markup:EnumBindingSource {x:Type queryingWorkExperiences:WorkExperienceSortField}}"
                   Label="Sort by"
                   MediumMinWidth="160"
