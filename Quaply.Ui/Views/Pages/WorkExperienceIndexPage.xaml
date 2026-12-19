@@ -440,7 +440,7 @@
                                   <MenuItem
                                     Command="{Binding Data.DeleteCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
                                     CommandParameter="{Binding}"
-                                    Foreground="IndianRed"
+                                    Foreground="{DynamicResource SystemFillColorCriticalBrush}"
                                     Header="Delete"
                                     Icon="{ui:SymbolIcon Delete24}" />
                                 </ContextMenu>
@@ -494,7 +494,7 @@
                               CommandParameter="{Binding}"
                               Style="{StaticResource IconOnlyButtonStyle}"
                               ToolTip="Delete">
-                              <ui:SymbolIcon Foreground="IndianRed" Symbol="Delete24" />
+                              <ui:SymbolIcon Foreground="{DynamicResource SystemFillColorCriticalBrush}" Symbol="Delete24" />
                             </ui:Button>
                           </StackPanel>
                         </DataTemplate>
@@ -518,7 +518,7 @@
               <ui:Button
                 Command="{Binding DeleteSelectedCommand}"
                 Content="Move to Trash"
-                Foreground="IndianRed"
+                Foreground="{DynamicResource SystemFillColorCriticalBrush}"
                 Icon="{ui:SymbolIcon Delete16}"
                 Style="{StaticResource TertiaryTextButtonStyle}" />
             </molecules:SelectionActionBar>
@@ -707,7 +707,7 @@
               SecondaryIcon="{ui:SymbolIcon Copy16}"
               SecondaryText="Duplicate"
               TertiaryCommand="{Binding DeleteCommand}"
-              TertiaryForeground="IndianRed"
+              TertiaryForeground="{DynamicResource SystemFillColorCriticalBrush}"
               TertiaryIcon="{ui:SymbolIcon Delete16}"
               TertiaryToolTip="Move to trash" />
           </shells:PanelShell.FooterContent>

@@ -169,7 +169,7 @@
                             <!--  Destructive action: buried behind an extra click on purpose  -->
                             <MenuItem
                               Command="{Binding Data.EmptyCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
-                              Foreground="IndianRed"
+                              Foreground="{DynamicResource SystemFillColorCriticalBrush}"
                               Header="Empty Trash"
                               Icon="{ui:SymbolIcon Delete16}"
                               IsEnabled="{Binding Data.HasAnyItems, Source={StaticResource WorkExperienceRecoveryPageProxy}}" />
@@ -200,7 +200,7 @@
                           <!--  Destructive action: last, apart from the safe ones  -->
                           <MenuItem
                             Command="{Binding Data.EmptyCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
-                            Foreground="IndianRed"
+                            Foreground="{DynamicResource SystemFillColorCriticalBrush}"
                             Header="Empty Trash"
                             Icon="{ui:SymbolIcon Delete16}"
                             IsEnabled="{Binding Data.HasAnyItems, Source={StaticResource WorkExperienceRecoveryPageProxy}}" />
@@ -358,7 +358,7 @@
                           CommandParameter="{Binding}"
                           Style="{StaticResource IconOnlyButtonStyle}"
                           ToolTip="Delete Permanently">
-                          <ui:SymbolIcon Foreground="IndianRed" Symbol="Delete24" />
+                          <ui:SymbolIcon Foreground="{DynamicResource SystemFillColorCriticalBrush}" Symbol="Delete24" />
                         </ui:Button>
                       </StackPanel>
                     </DataTemplate>
@@ -388,7 +388,7 @@
                 <ui:Button
                   Command="{Binding PurgeSelectedCommand}"
                   Content="Delete Permanently"
-                  Foreground="IndianRed"
+                  Foreground="{DynamicResource SystemFillColorCriticalBrush}"
                   Icon="{ui:SymbolIcon Delete16}"
                   Style="{StaticResource TertiaryTextButtonStyle}" />
               </StackPanel>
@@ -568,7 +568,7 @@
               PrimaryIcon="{ui:SymbolIcon ArrowUndo16}"
               PrimaryText="Restore"
               SecondaryCommand="{Binding PurgeCommand}"
-              SecondaryForeground="IndianRed"
+              SecondaryForeground="{DynamicResource SystemFillColorCriticalBrush}"
               SecondaryIcon="{ui:SymbolIcon Delete16}"
               SecondaryText="Delete"
               SecondaryToolTip="Delete permanently" />
