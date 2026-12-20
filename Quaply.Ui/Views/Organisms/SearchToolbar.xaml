@@ -4,7 +4,6 @@
   xmlns:atoms="clr-namespace:Quaply.Ui.Views.Atoms"
   xmlns:converters="clr-namespace:Quaply.Ui.Converters"
   xmlns:layout="clr-namespace:Quaply.Ui.AttachedProperties"
-  xmlns:molecules="clr-namespace:Quaply.Ui.Views.Molecules"
   xmlns:organisms="clr-namespace:Quaply.Ui.Views.Organisms"
   xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
   <Style TargetType="{x:Type organisms:SearchToolbar}">
@@ -85,14 +84,31 @@
             </Style>
 
             <!--  Shared: SearchBox bindings and common appearance  -->
-            <Style x:Key="ToolbarSearchBoxStyle" TargetType="molecules:SearchBox">
-              <Setter Property="IconMargin" Value="6,-1,6,0" />
+            <Style x:Key="SearchBoxStyle" TargetType="atoms:SearchBox">
+              <Setter Property="IconMargin" Value="16,-1,6,0" />
               <Setter Property="ProgressRingSize" Value="12" />
               <Setter Property="ShowIdleAccentBorder" Value="False" />
               <Setter Property="IsBusy" Value="{Binding IsSearching, RelativeSource={RelativeSource AncestorType={x:Type organisms:SearchToolbar}}}" />
               <Setter Property="PlaceholderText" Value="{Binding SearchPlaceholderText, RelativeSource={RelativeSource AncestorType={x:Type organisms:SearchToolbar}}}" />
               <Setter Property="Text" Value="{Binding SearchText, RelativeSource={RelativeSource AncestorType={x:Type organisms:SearchToolbar}}, Mode=TwoWay}" />
-              <Setter Property="TextBoxBorderThickness" Value="0" />
+            </Style>
+
+            <Style
+              x:Key="CompactSearchBoxStyle"
+              BasedOn="{StaticResource SearchBoxStyle}"
+              TargetType="atoms:SearchBox">
+              <Setter Property="BorderThickness" Value="0" />
+              <Setter Property="CornerRadius" Value="4,4,0,0" />
+            </Style>
+
+            <Style
+              x:Key="MediumSearchBoxStyle"
+              BasedOn="{StaticResource SearchBoxStyle}"
+              TargetType="atoms:SearchBox">
+              <Setter Property="Width" Value="360" />
+              <Setter Property="Background" Value="Transparent" />
+              <Setter Property="BorderThickness" Value="0,0,1,0" />
+              <Setter Property="CornerRadius" Value="4,0,0,0" />
             </Style>
 
             <!--  Shared: observes width of the content area  -->
@@ -110,10 +126,7 @@
             <atoms:AdaptiveContent.Compact>
               <DataTemplate>
                 <Grid RowDefinitions="48,*">
-                  <molecules:SearchBox
-                    Grid.Row="0"
-                    Style="{StaticResource ToolbarSearchBoxStyle}"
-                    TextBoxCornerRadius="4,4,0,0" />
+                  <atoms:SearchBox Grid.Row="0" Style="{StaticResource CompactSearchBoxStyle}" />
 
                   <Grid
                     Grid.Row="1"
@@ -138,13 +151,7 @@
             <atoms:AdaptiveContent.Medium>
               <DataTemplate>
                 <Grid MinHeight="48" ColumnDefinitions="Auto,*">
-                  <molecules:SearchBox
-                    Grid.Column="0"
-                    Width="360"
-                    Style="{StaticResource ToolbarSearchBoxStyle}"
-                    TextBoxBackground="Transparent"
-                    TextBoxBorderThickness="0,0,1,0"
-                    TextBoxCornerRadius="4,0,0,0" />
+                  <atoms:SearchBox Grid.Column="0" Style="{StaticResource MediumSearchBoxStyle}" />
 
                   <Grid Grid.Column="1" Style="{StaticResource AvailableContentGridStyle}">
                     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
