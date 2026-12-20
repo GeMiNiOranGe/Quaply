@@ -13,7 +13,7 @@
         <ui:ControlsDictionary />
 
         <ResourceDictionary Source="Resources/DataTemplates/AdaptivePickerTemplates.xaml" />
-        <ResourceDictionary Source="Resources/DataTemplates/BreadcrumbItemTemplate.xaml" />
+        <ResourceDictionary Source="Resources/DataTemplates/BreadcrumbItemTemplates.xaml" />
         <ResourceDictionary Source="Resources/DataTemplates/CommonTemplates.xaml" />
         <ResourceDictionary Source="Styles/ButtonStyles.xaml" />
         <ResourceDictionary Source="Styles/ComboBoxStyles.xaml" />
