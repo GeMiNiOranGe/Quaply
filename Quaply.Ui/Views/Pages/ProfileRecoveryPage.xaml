@@ -447,20 +447,8 @@
           HeaderPadding="24,8"
           IsElevated="{Binding IsPreviewOverlayMode}">
           <shells:PanelShell.HeaderContent>
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-
-              <TextBlock
-                VerticalAlignment="Center"
-                FontSize="18"
-                FontWeight="SemiBold"
-                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                Text="Details" />
-
-              <StackPanel Grid.Column="1" Orientation="Horizontal">
+            <molecules:TitleToolbar Title="Details">
+              <StackPanel Orientation="Horizontal">
                 <!--  Pin toggle  -->
                 <ui:Button
                   Command="{Binding TogglePreviewPanelPinCommand}"
@@ -476,7 +464,7 @@
                   Style="{StaticResource IconOnlyButtonStyle}"
                   ToolTip="Close" />
               </StackPanel>
-            </Grid>
+            </molecules:TitleToolbar>
           </shells:PanelShell.HeaderContent>
 
           <shells:PanelShell.BodyContent>
