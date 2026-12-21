@@ -15,12 +15,12 @@
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/LabeledValue.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/PageNavigationBar.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/Pager.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/SearchToolbar.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/SectionBlock.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/SegmentedButton.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/SelectionActionBar.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Molecules/TitleBlock.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Organisms/AdaptivePicker.xaml" />
-    <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Organisms/SearchToolbar.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Shells/CollectionShell.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Shells/PanelShell.xaml" />
   </ResourceDictionary.MergedDictionaries>

@@ -1,10 +1,10 @@
 using System.Windows;
 using System.Windows.Controls;
 
-namespace Quaply.Ui.Views.Organisms;
+namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational organism that displays a search box along with
+/// A presentational molecule that displays a search box along with
 /// leading, center, and trailing regions in a single row.
 /// </summary>
 ///
@@ -33,16 +33,16 @@ namespace Quaply.Ui.Views.Organisms;
 ///
 /// <para><b>Example</b></para>
 /// <code>
-/// &lt;organisms:SearchToolbar
+/// &lt;molecules:SearchToolbar
 ///   SearchText="{Binding QueryText}"
 ///   ReferenceWidth="{Binding ActualWidth, ElementName=host}"
 /// &gt;
-///   &lt;organisms:SearchToolbar.CenterContent&gt;
+///   &lt;molecules:SearchToolbar.CenterContent&gt;
 ///     &lt;StackPanel Orientation="Horizontal"&gt;
 ///       &lt;!--  sort pickers  --&gt;
 ///     &lt;/StackPanel&gt;
-///   &lt;/organisms:SearchToolbar.CenterContent&gt;
-/// &lt;/organisms:SearchToolbar&gt;
+///   &lt;/molecules:SearchToolbar.CenterContent&gt;
+/// &lt;/molecules:SearchToolbar&gt;
 /// </code>
 /// </remarks>
 public class SearchToolbar : Control

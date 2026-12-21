@@ -1,4 +1,4 @@
-<UserControl
+﻿<UserControl
   x:Class="Quaply.Ui.Views.Pages.WorkExperienceIndexPage"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -96,13 +96,13 @@
         HasItems="{Binding HasVisibleItems}"
         ViewMode="Table">
         <shells:CollectionShell.HeaderContent>
-          <organisms:SearchToolbar
+          <molecules:SearchToolbar
             x:Name="searchToolbar"
             IsSearching="{Binding IsSearching}"
             ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
             SearchPlaceholderText="Search by company or position..."
             SearchText="{Binding SearchText}">
-            <organisms:SearchToolbar.LeadingContent>
+            <molecules:SearchToolbar.LeadingContent>
               <StackPanel Orientation="Horizontal">
                 <organisms:AdaptivePicker
                   Breakpoints="0;720;880"
@@ -124,9 +124,9 @@
                   Style="{StaticResource IconOnlyButtonStyle}"
                   ToolTip="Clear filters" />
               </StackPanel>
-            </organisms:SearchToolbar.LeadingContent>
+            </molecules:SearchToolbar.LeadingContent>
 
-            <organisms:SearchToolbar.CenterContent>
+            <molecules:SearchToolbar.CenterContent>
               <StackPanel Orientation="Horizontal">
                 <organisms:AdaptivePicker
                   Margin="0,0,8,0"
@@ -148,16 +148,16 @@
                   Style="{StaticResource IconOnlyButtonStyle}"
                   ToolTip="{Binding SortDirectionTooltip}" />
               </StackPanel>
-            </organisms:SearchToolbar.CenterContent>
+            </molecules:SearchToolbar.CenterContent>
 
-            <organisms:SearchToolbar.TrailingContent>
+            <molecules:SearchToolbar.TrailingContent>
               <ui:Button
                 Command="{Binding RefreshCommand}"
                 Icon="{ui:SymbolIcon ArrowClockwise16}"
                 Style="{StaticResource IconOnlyButtonStyle}"
                 ToolTip="Refresh" />
-            </organisms:SearchToolbar.TrailingContent>
-          </organisms:SearchToolbar>
+            </molecules:SearchToolbar.TrailingContent>
+          </molecules:SearchToolbar>
         </shells:CollectionShell.HeaderContent>
 
         <shells:CollectionShell.EmptyContent>
