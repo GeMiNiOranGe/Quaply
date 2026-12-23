@@ -25,7 +25,7 @@
   <UserControl.Resources>
     <!--
       PROXY-BINDING: Bridge to this page's ViewModel for elements OUTSIDE
-      the visual tree (ContextMenu, Popup, DataGridColumn.Header/Visibility).
+      the visual tree (ContextMenu, Popup, TableColumn.Header).
       Usage: {Binding Data.XxxCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}
       CommandParameter still uses a plain {Binding}.
     -->
@@ -217,142 +217,130 @@
 
         <shells:CollectionShell.TableContent>
           <Grid>
-            <atoms:AdaptiveDataGrid
-              x:Name="workExperienceRecoveryDataGrid"
-              layout:DataGridMultiSelectBehavior.AfterSyncCommand="{Binding ToggleSelectionCommand}"
-              layout:DataGridMultiSelectBehavior.IsEnabled="True"
-              AutoGenerateColumns="False"
-              CanUserAddRows="False"
-              CanUserDeleteRows="False"
-              CanUserSortColumns="False"
-              HeadersVisibility="Column"
-              IsReadOnly="True"
+            <atoms:Table
+              layout:ListViewMultiSelectBehavior.AfterSyncCommand="{Binding ToggleSelectionCommand}"
+              layout:ListViewMultiSelectBehavior.IsEnabled="True"
+              ItemContainerStyle="{StaticResource SelectableTableItemStyle}"
               ItemsSource="{Binding Items}"
               ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
-              RowHeight="52"
-              RowStyle="{StaticResource SelectableDataGridRowStyle}"
-              ScrollViewer.CanContentScroll="False"
-              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-              SelectedItem="{Binding SelectedItem}"
-              SelectionMode="Extended">
-              <atoms:AdaptiveDataGrid.Style>
-                <Style BasedOn="{StaticResource {x:Type DataGrid}}" TargetType="atoms:AdaptiveDataGrid">
+              SelectedItem="{Binding SelectedItem}">
+              <atoms:Table.Style>
+                <Style TargetType="atoms:Table">
                   <Style.Triggers>
                     <DataTrigger Binding="{Binding HasSelection}" Value="True">
-                      <Setter Property="ContentPadding" Value="0,0,0,80" />
+                      <!--  Room for the floating SelectionActionBar  -->
+                      <Setter Property="Padding" Value="0,0,0,80" />
                     </DataTrigger>
                   </Style.Triggers>
                 </Style>
-              </atoms:AdaptiveDataGrid.Style>
+              </atoms:Table.Style>
 
-              <atoms:AdaptiveDataGrid.Layout>
-                <!--  Bulk select checkbox  -->
-                <DataGridTemplateColumn Width="Auto">
-                  <DataGridTemplateColumn.HeaderTemplate>
-                    <DataTemplate>
-                      <CheckBox
-                        Margin="16,0,0,0"
-                        Padding="0"
-                        layout:DataGridMultiSelectBehavior.SelectAllFor="{Binding ElementName=workExperienceRecoveryDataGrid}"
-                        IsChecked="{Binding DataContext.IsAllSelected, RelativeSource={RelativeSource AncestorType=DataGrid}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        IsThreeState="True" />
-                    </DataTemplate>
-                  </DataGridTemplateColumn.HeaderTemplate>
+              <!--  Bulk select checkbox  -->
+              <StaticResource ResourceKey="SelectionColumn" />
 
-                  <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                      <CheckBox
-                        Margin="16,0,0,0"
-                        Padding="2"
-                        Command="{Binding Data.ToggleSelectionCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
-                        IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
-                    </DataTemplate>
-                  </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
+              <atoms:AdaptiveTableColumn Breakpoints="0;800">
+                <atoms:AdaptiveTableColumn.Compact>
+                  <!--  Company Name + Position Title  -->
+                  <atoms:TableTemplateColumn Width="*" Header="Company / Position">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <StackPanel VerticalAlignment="Center">
+                          <TextBlock
+                            FontWeight="SemiBold"
+                            Text="{Binding CompanyName}"
+                            TextTrimming="CharacterEllipsis"
+                            ToolTip="{Binding CompanyName}" />
 
-                <atoms:AdaptiveColumn Breakpoints="0;880">
-                  <atoms:AdaptiveColumn.Compact>
-                    <!--  Company + Position  -->
-                    <DataGridTemplateColumn Width="*" Header="Company / Position">
-                      <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                          <StackPanel VerticalAlignment="Center">
-                            <TextBlock FontWeight="SemiBold" Text="{Binding CompanyName}" />
+                          <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{Binding PositionTitle}"
+                            TextTrimming="CharacterEllipsis"
+                            ToolTip="{Binding PositionTitle}" />
+                        </StackPanel>
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
+                </atoms:AdaptiveTableColumn.Compact>
 
-                            <TextBlock
-                              FontSize="12"
-                              Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                              Text="{Binding PositionTitle}" />
-                          </StackPanel>
-                        </DataTemplate>
-                      </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                  </atoms:AdaptiveColumn.Compact>
+                <atoms:AdaptiveTableColumn.Medium>
+                  <!--  Company Name  -->
+                  <atoms:TableTemplateColumn Width="*" Header="Company">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBlock
+                          Text="{Binding CompanyName}"
+                          TextTrimming="CharacterEllipsis"
+                          ToolTip="{Binding CompanyName}" />
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
 
-                  <atoms:AdaptiveColumn.Medium>
-                    <!--  Company  -->
-                    <DataGridTextColumn
-                      Width="2*"
-                      Binding="{Binding CompanyName}"
-                      Header="Company" />
+                  <!--  Position Title  -->
+                  <atoms:TableTemplateColumn Width="*" Header="Position">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBlock
+                          Text="{Binding PositionTitle, TargetNullValue='—'}"
+                          TextTrimming="CharacterEllipsis"
+                          ToolTip="{Binding PositionTitle}" />
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
+                </atoms:AdaptiveTableColumn.Medium>
+              </atoms:AdaptiveTableColumn>
 
-                    <!--  Position  -->
-                    <DataGridTextColumn
-                      Width="2*"
-                      Binding="{Binding PositionTitle}"
-                      Header="Position" />
-                  </atoms:AdaptiveColumn.Medium>
-                </atoms:AdaptiveColumn>
+              <!--  DeletedAt  -->
+              <atoms:TableTemplateColumn
+                Width="*"
+                MinWidth="160"
+                Header="Date deleted">
+                <atoms:TableTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <atoms:RelativeDateTimeLabel Value="{Binding DeletedAt}" />
+                  </DataTemplate>
+                </atoms:TableTemplateColumn.CellTemplate>
+              </atoms:TableTemplateColumn>
 
-                <!--  Deleted On  -->
-                <DataGridTemplateColumn Width="*" Header="Deleted On">
-                  <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                      <atoms:RelativeDateTimeLabel Value="{Binding DeletedAt}" />
-                    </DataTemplate>
-                  </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
+              <!--  Actions  -->
+              <atoms:TableTemplateColumn
+                Width="Auto"
+                Padding="8,0,16,0"
+                HorizontalContentAlignment="Center"
+                Header="Actions">
+                <atoms:TableTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                      <ui:Button
+                        Margin="0,0,8,0"
+                        Command="{Binding Data.ViewDetailsCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
+                        CommandParameter="{Binding}"
+                        Style="{StaticResource IconOnlyButtonStyle}"
+                        ToolTip="View Details">
+                        <ui:SymbolIcon Symbol="Eye24" />
+                      </ui:Button>
 
-                <!--  Actions  -->
-                <DataGridTemplateColumn
-                  Width="Auto"
-                  CellStyle="{StaticResource CenteredDataGridCellStyle}"
-                  Header="Actions"
-                  HeaderStyle="{StaticResource CenteredDataGridColumnHeaderStyle}">
-                  <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                      <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                        <ui:Button
-                          Margin="0,0,8,0"
-                          Command="{Binding Data.ViewDetailsCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
-                          CommandParameter="{Binding}"
-                          Style="{StaticResource IconOnlyButtonStyle}"
-                          ToolTip="View Details">
-                          <ui:SymbolIcon Symbol="Eye24" />
-                        </ui:Button>
+                      <ui:Button
+                        Margin="0,0,8,0"
+                        Command="{Binding Data.RestoreCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
+                        CommandParameter="{Binding}"
+                        Style="{StaticResource IconOnlyButtonStyle}"
+                        ToolTip="Restore">
+                        <ui:SymbolIcon Symbol="ArrowUndo24" />
+                      </ui:Button>
 
-                        <ui:Button
-                          Margin="0,0,8,0"
-                          Command="{Binding Data.RestoreCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
-                          CommandParameter="{Binding}"
-                          Style="{StaticResource IconOnlyButtonStyle}"
-                          ToolTip="Restore">
-                          <ui:SymbolIcon Symbol="ArrowUndo24" />
-                        </ui:Button>
-
-                        <ui:Button
-                          Command="{Binding Data.PurgeCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
-                          CommandParameter="{Binding}"
-                          Style="{StaticResource IconOnlyButtonStyle}"
-                          ToolTip="Delete Permanently">
-                          <ui:SymbolIcon Foreground="{DynamicResource SystemFillColorCriticalBrush}" Symbol="Delete24" />
-                        </ui:Button>
-                      </StackPanel>
-                    </DataTemplate>
-                  </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-              </atoms:AdaptiveDataGrid.Layout>
-            </atoms:AdaptiveDataGrid>
+                      <ui:Button
+                        Command="{Binding Data.PurgeCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
+                        CommandParameter="{Binding}"
+                        Style="{StaticResource IconOnlyButtonStyle}"
+                        ToolTip="Delete Permanently">
+                        <ui:SymbolIcon Foreground="{DynamicResource SystemFillColorCriticalBrush}" Symbol="Delete24" />
+                      </ui:Button>
+                    </StackPanel>
+                  </DataTemplate>
+                </atoms:TableTemplateColumn.CellTemplate>
+              </atoms:TableTemplateColumn>
+            </atoms:Table>
 
             <molecules:SelectionActionBar
               MaxWidth="{StaticResource PageMaxWidthForm}"
@@ -485,7 +473,6 @@
                   <!--  Duration  -->
                   <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
                     <molecules:DateRangeDisplay
-                      MinHeight="24"
                       VerticalAlignment="Center"
                       DateFormat="MMM yyyy"
                       EndDate="{Binding PreviewedItem.EndDate}"

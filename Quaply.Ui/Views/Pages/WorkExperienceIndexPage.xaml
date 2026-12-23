@@ -25,7 +25,7 @@
   <UserControl.Resources>
     <!--
       PROXY-BINDING: Bridge to this page's ViewModel for elements OUTSIDE
-      the visual tree (ContextMenu, Popup, DataGridColumn.Header/Visibility).
+      the visual tree (ContextMenu, Popup, TableColumn.Header).
       Usage: {Binding Data.XxxCommand, Source={StaticResource WorkExperienceIndexPageProxy}}
       CommandParameter still uses a plain {Binding}.
     -->
@@ -185,312 +185,305 @@
 
         <shells:CollectionShell.TableContent>
           <Grid>
-            <atoms:AdaptiveDataGrid
-              x:Name="workExperienceDataGrid"
-              layout:DataGridMultiSelectBehavior.AfterSyncCommand="{Binding ToggleSelectionCommand}"
-              layout:DataGridMultiSelectBehavior.IsEnabled="True"
-              AutoGenerateColumns="False"
-              CanUserAddRows="False"
-              CanUserDeleteRows="False"
-              CanUserSortColumns="False"
-              HeadersVisibility="Column"
-              IsReadOnly="True"
+            <atoms:Table
+              layout:ListViewMultiSelectBehavior.AfterSyncCommand="{Binding ToggleSelectionCommand}"
+              layout:ListViewMultiSelectBehavior.IsEnabled="True"
+              ItemContainerStyle="{StaticResource SelectableTableItemStyle}"
               ItemsSource="{Binding Items}"
               ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
-              RowHeight="52"
-              RowStyle="{StaticResource SelectableDataGridRowStyle}"
-              ScrollViewer.CanContentScroll="False"
-              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-              SelectedItem="{Binding SelectedItem}"
-              SelectionMode="Extended">
-              <atoms:AdaptiveDataGrid.Style>
-                <Style BasedOn="{StaticResource {x:Type DataGrid}}" TargetType="atoms:AdaptiveDataGrid">
+              SelectedItem="{Binding SelectedItem}">
+              <atoms:Table.Resources>
+                <DataTemplate x:Key="DurationCellTemplate">
+                  <molecules:DateRangeDisplay
+                    DateFormat="MMM yyyy"
+                    EndDate="{Binding EndDate}"
+                    OpenEndText="Present"
+                    Separator="&#x2013;"
+                    StartDate="{Binding StartDate}" />
+                </DataTemplate>
+              </atoms:Table.Resources>
+
+              <atoms:Table.Style>
+                <Style TargetType="atoms:Table">
                   <Style.Triggers>
                     <DataTrigger Binding="{Binding HasSelection}" Value="True">
-                      <Setter Property="ContentPadding" Value="0,0,0,80" />
+                      <!--  Room for the floating SelectionActionBar  -->
+                      <Setter Property="Padding" Value="0,0,0,80" />
                     </DataTrigger>
                   </Style.Triggers>
                 </Style>
-              </atoms:AdaptiveDataGrid.Style>
+              </atoms:Table.Style>
 
-              <atoms:AdaptiveDataGrid.Resources>
-                <DataGridTemplateColumn
-                  x:Key="DurationColumn"
-                  Width="*"
-                  Header="Duration">
-                  <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                      <molecules:DateRangeDisplay
-                        DateFormat="MMM yyyy"
-                        EndDate="{Binding EndDate}"
-                        OpenEndText="Present"
-                        Separator="&#x2013;"
-                        StartDate="{Binding StartDate}" />
-                    </DataTemplate>
-                  </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-              </atoms:AdaptiveDataGrid.Resources>
+              <!--  Bulk select checkbox  -->
+              <StaticResource ResourceKey="SelectionColumn" />
 
-              <atoms:AdaptiveDataGrid.Layout>
-                <!--  Bulk select checkbox  -->
-                <DataGridTemplateColumn Width="Auto">
-                  <DataGridTemplateColumn.HeaderTemplate>
-                    <DataTemplate>
-                      <CheckBox
-                        Margin="16,0,0,0"
-                        Padding="0"
-                        layout:DataGridMultiSelectBehavior.SelectAllFor="{Binding ElementName=workExperienceDataGrid}"
-                        IsChecked="{Binding DataContext.IsAllSelected, RelativeSource={RelativeSource AncestorType=DataGrid}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        IsThreeState="True" />
-                    </DataTemplate>
-                  </DataGridTemplateColumn.HeaderTemplate>
+              <atoms:AdaptiveTableColumn Breakpoints="0;800;960">
+                <atoms:AdaptiveTableColumn.Compact>
+                  <atoms:TableTemplateColumn Width="*" Header="Company / Role">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <StackPanel VerticalAlignment="Center">
+                          <!--  Line 1: CompanyName  -->
+                          <TextBlock
+                            FontWeight="SemiBold"
+                            Text="{Binding CompanyName}"
+                            TextTrimming="CharacterEllipsis"
+                            ToolTip="{Binding CompanyName}" />
 
-                  <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                      <CheckBox
-                        Margin="16,0,0,0"
-                        Padding="2"
-                        Command="{Binding Data.ToggleSelectionCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                        IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
-                    </DataTemplate>
-                  </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-
-                <atoms:AdaptiveColumn Breakpoints="0;960">
-                  <atoms:AdaptiveColumn.Compact>
-                    <!--  Company + Position  -->
-                    <DataGridTemplateColumn Width="*" Header="Company / Position">
-                      <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                          <StackPanel VerticalAlignment="Center">
-                            <TextBlock FontWeight="SemiBold" Text="{Binding CompanyName}" />
-
+                          <!--  Line 2: PositionTitle (trims) + Duration (never trims)  -->
+                          <Grid ColumnDefinitions="*,Auto">
                             <TextBlock
                               FontSize="12"
                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                              Text="{Binding PositionTitle}" />
-                          </StackPanel>
-                        </DataTemplate>
-                      </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                  </atoms:AdaptiveColumn.Compact>
+                              Text="{Binding PositionTitle, TargetNullValue='No position title'}"
+                              TextTrimming="CharacterEllipsis"
+                              ToolTip="{Binding PositionTitle}" />
 
-                  <atoms:AdaptiveColumn.Medium>
-                    <!--  Company  -->
-                    <DataGridTextColumn
-                      Width="*"
-                      Binding="{Binding CompanyName}"
-                      Header="Company" />
+                            <molecules:DateRangeDisplay
+                              Grid.Column="1"
+                              Margin="8,0,0,0"
+                              DateFormat="MMM yyyy"
+                              EndDate="{Binding EndDate}"
+                              FontSize="12"
+                              Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                              OpenEndText="Present"
+                              Separator="&#x2013;"
+                              StartDate="{Binding StartDate}"
+                              Visibility="{Binding Duration, Converter={converters:NullToVisibilityConverter}}" />
+                          </Grid>
+                        </StackPanel>
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
+                </atoms:AdaptiveTableColumn.Compact>
 
-                    <!--  Position  -->
-                    <DataGridTextColumn
-                      Width="*"
-                      Binding="{Binding PositionTitle}"
-                      Header="Position" />
-                  </atoms:AdaptiveColumn.Medium>
-                </atoms:AdaptiveColumn>
-
-                <atoms:AdaptiveColumn Breakpoints="0;800;1120">
-                  <atoms:AdaptiveColumn.Compact>
-                    <!--  Details  -->
-                    <DataGridTemplateColumn Width="*" Header="Details">
-                      <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                          <StackPanel VerticalAlignment="Center">
-                            <StackPanel Orientation="Horizontal">
-                              <molecules:DateRangeDisplay
-                                MinHeight="20"
-                                DateFormat="MMM yyyy"
-                                EndDate="{Binding EndDate}"
-                                FontSize="12"
-                                OpenEndText="Present"
-                                Separator="&#x2013;"
-                                StartDate="{Binding StartDate}" />
-
-                              <TextBlock
-                                Margin="4,0,0,0"
-                                VerticalAlignment="Center"
-                                FontSize="12"
-                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                Text="•" />
-
-                              <TextBlock
-                                Margin="4,0,0,0"
-                                VerticalAlignment="Center"
-                                FontSize="12"
-                                Text="{Binding Projects.Count, StringFormat='{}{0} project(s)'}" />
-                            </StackPanel>
-
-                            <atoms:RelativeDateTimeLabel
-                              Prefix="Updated"
-                              Style="{StaticResource CaptionRelativeDateTimeLabelStyle}"
-                              Value="{Binding UpdatedAt}" />
-                          </StackPanel>
-                        </DataTemplate>
-                      </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                  </atoms:AdaptiveColumn.Compact>
-
-                  <atoms:AdaptiveColumn.Medium>
-                    <!--  Duration  -->
-                    <StaticResource ResourceKey="DurationColumn" />
-
-                    <!--  Projects + Last Modified  -->
-                    <DataGridTemplateColumn Width="Auto" Header="Projects / Modified">
-                      <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                          <StackPanel VerticalAlignment="Center">
-                            <TextBlock FontSize="12" Text="{Binding Projects.Count, StringFormat='{}{0} projects'}" />
-
-                            <atoms:RelativeDateTimeLabel
-                              Prefix="Updated"
-                              Style="{StaticResource CaptionRelativeDateTimeLabelStyle}"
-                              Value="{Binding UpdatedAt}" />
-                          </StackPanel>
-                        </DataTemplate>
-                      </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                  </atoms:AdaptiveColumn.Medium>
-
-                  <atoms:AdaptiveColumn.Expanded>
-                    <!--  Duration  -->
-                    <StaticResource ResourceKey="DurationColumn" />
-
-                    <!--  Projects count  -->
-                    <DataGridTemplateColumn Width="Auto" Header="Projects">
-                      <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
+                <atoms:AdaptiveTableColumn.Medium>
+                  <!--  Company + Position  -->
+                  <atoms:TableTemplateColumn Width="*" Header="Company / Position">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <StackPanel VerticalAlignment="Center">
                           <TextBlock
-                            Margin="0,0,16,0"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Text="{Binding Projects.Count}" />
-                        </DataTemplate>
-                      </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
+                            FontWeight="SemiBold"
+                            Text="{Binding CompanyName}"
+                            TextTrimming="CharacterEllipsis"
+                            ToolTip="{Binding CompanyName}" />
 
-                    <!--  Last Modified  -->
-                    <DataGridTemplateColumn Width="Auto" Header="Last Modified">
-                      <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                          <atoms:RelativeDateTimeLabel Value="{Binding UpdatedAt}" />
-                        </DataTemplate>
-                      </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                  </atoms:AdaptiveColumn.Expanded>
-                </atoms:AdaptiveColumn>
+                          <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{Binding PositionTitle}"
+                            TextTrimming="CharacterEllipsis"
+                            ToolTip="{Binding PositionTitle}" />
+                        </StackPanel>
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
 
-                <!--  Actions  -->
-                <atoms:AdaptiveColumn Breakpoints="0;1120">
-                  <atoms:AdaptiveColumn.Compact>
-                    <DataGridTemplateColumn
-                      Width="Auto"
-                      CellStyle="{StaticResource CenteredDataGridCellStyle}"
-                      Header="Actions"
-                      HeaderStyle="{StaticResource CenteredDataGridColumnHeaderStyle}">
-                      <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                          <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                            <ui:Button
-                              Margin="0,0,8,0"
-                              Command="{Binding Data.ViewDetailsCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                              CommandParameter="{Binding}"
-                              Style="{StaticResource IconOnlyButtonStyle}"
-                              ToolTip="View Details">
-                              <ui:SymbolIcon Symbol="Eye24" />
-                            </ui:Button>
+                  <!--  Duration  -->
+                  <atoms:TableTemplateColumn
+                    Width="*"
+                    MinWidth="160"
+                    CellTemplate="{StaticResource DurationCellTemplate}"
+                    Header="Duration" />
+                </atoms:AdaptiveTableColumn.Medium>
 
-                            <ui:Button
-                              Margin="0,0,8,0"
-                              Command="{Binding Data.EditCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                              CommandParameter="{Binding}"
-                              Style="{StaticResource IconOnlyButtonStyle}"
-                              ToolTip="Edit">
-                              <ui:SymbolIcon Symbol="Edit24" />
-                            </ui:Button>
+                <atoms:AdaptiveTableColumn.Expanded>
+                  <!--  Company  -->
+                  <atoms:TableTemplateColumn Width="*" Header="Company">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBlock
+                          Text="{Binding CompanyName}"
+                          TextTrimming="CharacterEllipsis"
+                          ToolTip="{Binding CompanyName}" />
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
 
-                            <ui:Button
-                              layout:ContextMenuBehavior.OpenOnClick="True"
-                              Icon="{ui:SymbolIcon MoreVertical24}"
-                              Style="{StaticResource IconOnlyButtonStyle}"
-                              ToolTip="More">
-                              <ui:Button.ContextMenu>
-                                <ContextMenu Placement="Bottom">
-                                  <MenuItem
-                                    Command="{Binding Data.DuplicateCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                                    CommandParameter="{Binding}"
-                                    Header="Duplicate"
-                                    Icon="{ui:SymbolIcon SaveCopy24}" />
+                  <!--  Position  -->
+                  <atoms:TableTemplateColumn Width="*" Header="Position">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBlock
+                          Text="{Binding PositionTitle}"
+                          TextTrimming="CharacterEllipsis"
+                          ToolTip="{Binding PositionTitle}" />
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
 
-                                  <Separator />
+                  <!--  Duration  -->
+                  <atoms:TableTemplateColumn
+                    Width="Auto"
+                    MinWidth="160"
+                    CellTemplate="{StaticResource DurationCellTemplate}"
+                    Header="Duration" />
+                </atoms:AdaptiveTableColumn.Expanded>
+              </atoms:AdaptiveTableColumn>
 
-                                  <MenuItem
-                                    Command="{Binding Data.DeleteCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                                    CommandParameter="{Binding}"
-                                    Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                                    Header="Delete"
-                                    Icon="{ui:SymbolIcon Delete24}" />
-                                </ContextMenu>
-                              </ui:Button.ContextMenu>
-                            </ui:Button>
-                          </StackPanel>
-                        </DataTemplate>
-                      </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                  </atoms:AdaptiveColumn.Compact>
+              <atoms:AdaptiveTableColumn Breakpoints="0;1120">
+                <atoms:AdaptiveTableColumn.Compact>
+                  <!--  Projects.Count + UpdatedAt  -->
+                  <atoms:TableTemplateColumn
+                    Width="Auto"
+                    MinWidth="176"
+                    Header="Usage / Updated">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <StackPanel VerticalAlignment="Center">
+                          <TextBlock
+                            FontSize="12"
+                            Text="{Binding Projects.Count, StringFormat='{}{0} projects'}"
+                            ToolTip="{Binding ProjectUsageText}" />
 
-                  <atoms:AdaptiveColumn.Medium>
-                    <DataGridTemplateColumn
-                      Width="Auto"
-                      CellStyle="{StaticResource CenteredDataGridCellStyle}"
-                      Header="Actions"
-                      HeaderStyle="{StaticResource CenteredDataGridColumnHeaderStyle}">
-                      <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                          <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                            <ui:Button
-                              Margin="0,0,8,0"
-                              Command="{Binding Data.ViewDetailsCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                              CommandParameter="{Binding}"
-                              Style="{StaticResource IconOnlyButtonStyle}"
-                              ToolTip="View Details">
-                              <ui:SymbolIcon Symbol="Eye24" />
-                            </ui:Button>
+                          <atoms:RelativeDateTimeLabel
+                            Prefix="Updated"
+                            Style="{StaticResource CaptionRelativeDateTimeLabelStyle}"
+                            Value="{Binding UpdatedAt}" />
+                        </StackPanel>
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
+                </atoms:AdaptiveTableColumn.Compact>
 
-                            <ui:Button
-                              Margin="0,0,8,0"
-                              Command="{Binding Data.EditCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                              CommandParameter="{Binding}"
-                              Style="{StaticResource IconOnlyButtonStyle}"
-                              ToolTip="Edit">
-                              <ui:SymbolIcon Symbol="Edit24" />
-                            </ui:Button>
+                <atoms:AdaptiveTableColumn.Medium>
+                  <!--  Projects.Count  -->
+                  <atoms:TableTemplateColumn
+                    Width="Auto"
+                    HorizontalContentAlignment="Center"
+                    Header="Projects">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBlock Text="{Binding Projects.Count}" ToolTip="{Binding ProjectUsageText}" />
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
 
-                            <ui:Button
-                              Command="{Binding Data.DuplicateCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                              CommandParameter="{Binding}"
-                              Style="{StaticResource IconOnlyButtonStyle}"
-                              ToolTip="Duplicate">
-                              <ui:SymbolIcon Symbol="SaveCopy24" />
-                            </ui:Button>
+                  <!--  UpdatedAt  -->
+                  <atoms:TableTemplateColumn
+                    Width="Auto"
+                    MinWidth="160"
+                    Header="Last updated">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <atoms:RelativeDateTimeLabel Value="{Binding UpdatedAt}" />
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
+                </atoms:AdaptiveTableColumn.Medium>
+              </atoms:AdaptiveTableColumn>
 
-                            <atoms:Divider Margin="12,8" Orientation="Vertical" />
+              <!--  Actions  -->
+              <atoms:AdaptiveTableColumn Breakpoints="0;1280">
+                <atoms:AdaptiveTableColumn.Compact>
+                  <atoms:TableTemplateColumn
+                    Width="Auto"
+                    Padding="8,0,16,0"
+                    HorizontalContentAlignment="Center"
+                    Header="Actions">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                          <ui:Button
+                            Margin="0,0,8,0"
+                            Command="{Binding Data.ViewDetailsCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                            CommandParameter="{Binding}"
+                            Style="{StaticResource IconOnlyButtonStyle}"
+                            ToolTip="View Details">
+                            <ui:SymbolIcon Symbol="Eye24" />
+                          </ui:Button>
 
-                            <ui:Button
-                              Command="{Binding Data.DeleteCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                              CommandParameter="{Binding}"
-                              Style="{StaticResource IconOnlyButtonStyle}"
-                              ToolTip="Delete">
-                              <ui:SymbolIcon Foreground="{DynamicResource SystemFillColorCriticalBrush}" Symbol="Delete24" />
-                            </ui:Button>
-                          </StackPanel>
-                        </DataTemplate>
-                      </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                  </atoms:AdaptiveColumn.Medium>
-                </atoms:AdaptiveColumn>
-              </atoms:AdaptiveDataGrid.Layout>
-            </atoms:AdaptiveDataGrid>
+                          <ui:Button
+                            Margin="0,0,8,0"
+                            Command="{Binding Data.EditCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                            CommandParameter="{Binding}"
+                            Style="{StaticResource IconOnlyButtonStyle}"
+                            ToolTip="Edit">
+                            <ui:SymbolIcon Symbol="Edit24" />
+                          </ui:Button>
+
+                          <ui:Button
+                            layout:ContextMenuBehavior.OpenOnClick="True"
+                            Icon="{ui:SymbolIcon MoreVertical24}"
+                            Style="{StaticResource IconOnlyButtonStyle}"
+                            ToolTip="More">
+                            <ui:Button.ContextMenu>
+                              <ContextMenu Placement="Bottom">
+                                <MenuItem
+                                  Command="{Binding Data.DuplicateCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                                  CommandParameter="{Binding}"
+                                  Header="Duplicate"
+                                  Icon="{ui:SymbolIcon SaveCopy24}" />
+
+                                <Separator />
+
+                                <MenuItem
+                                  Command="{Binding Data.DeleteCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                                  CommandParameter="{Binding}"
+                                  Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                  Header="Delete"
+                                  Icon="{ui:SymbolIcon Delete24}" />
+                              </ContextMenu>
+                            </ui:Button.ContextMenu>
+                          </ui:Button>
+                        </StackPanel>
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
+                </atoms:AdaptiveTableColumn.Compact>
+
+                <atoms:AdaptiveTableColumn.Medium>
+                  <atoms:TableTemplateColumn
+                    Width="Auto"
+                    Padding="8,0,16,0"
+                    HorizontalContentAlignment="Center"
+                    Header="Actions">
+                    <atoms:TableTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                          <ui:Button
+                            Margin="0,0,8,0"
+                            Command="{Binding Data.ViewDetailsCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                            CommandParameter="{Binding}"
+                            Style="{StaticResource IconOnlyButtonStyle}"
+                            ToolTip="View Details">
+                            <ui:SymbolIcon Symbol="Eye24" />
+                          </ui:Button>
+
+                          <ui:Button
+                            Margin="0,0,8,0"
+                            Command="{Binding Data.EditCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                            CommandParameter="{Binding}"
+                            Style="{StaticResource IconOnlyButtonStyle}"
+                            ToolTip="Edit">
+                            <ui:SymbolIcon Symbol="Edit24" />
+                          </ui:Button>
+
+                          <ui:Button
+                            Command="{Binding Data.DuplicateCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                            CommandParameter="{Binding}"
+                            Style="{StaticResource IconOnlyButtonStyle}"
+                            ToolTip="Duplicate">
+                            <ui:SymbolIcon Symbol="SaveCopy24" />
+                          </ui:Button>
+
+                          <atoms:Divider Margin="12,8" Orientation="Vertical" />
+
+                          <ui:Button
+                            Command="{Binding Data.DeleteCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                            CommandParameter="{Binding}"
+                            Style="{StaticResource IconOnlyButtonStyle}"
+                            ToolTip="Delete">
+                            <ui:SymbolIcon Foreground="{DynamicResource SystemFillColorCriticalBrush}" Symbol="Delete24" />
+                          </ui:Button>
+                        </StackPanel>
+                      </DataTemplate>
+                    </atoms:TableTemplateColumn.CellTemplate>
+                  </atoms:TableTemplateColumn>
+                </atoms:AdaptiveTableColumn.Medium>
+              </atoms:AdaptiveTableColumn>
+            </atoms:Table>
 
             <molecules:SelectionActionBar
               MaxWidth="{StaticResource PageMaxWidthForm}"
@@ -614,7 +607,6 @@
                   <!--  Duration  -->
                   <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
                     <molecules:DateRangeDisplay
-                      MinHeight="24"
                       VerticalAlignment="Center"
                       DateFormat="MMM yyyy"
                       EndDate="{Binding PreviewedItem.EndDate}"
