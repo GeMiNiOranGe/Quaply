@@ -431,19 +431,17 @@
                             Margin="0,0,8,0"
                             Command="{Binding Data.ViewDetailsCommand, Source={StaticResource ProfileIndexPageProxy}}"
                             CommandParameter="{Binding}"
+                            Icon="{ui:SymbolIcon Eye24}"
                             Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="View Details">
-                            <ui:SymbolIcon Symbol="Eye24" />
-                          </ui:Button>
+                            ToolTip="View Details" />
 
                           <ui:Button
                             Margin="0,0,8,0"
                             Command="{Binding Data.EditCommand, Source={StaticResource ProfileIndexPageProxy}}"
                             CommandParameter="{Binding}"
+                            Icon="{ui:SymbolIcon Edit24}"
                             Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="Edit">
-                            <ui:SymbolIcon Symbol="Edit24" />
-                          </ui:Button>
+                            ToolTip="Edit" />
 
                           <ui:Button
                             layout:ContextMenuBehavior.OpenOnClick="True"
@@ -470,37 +468,34 @@
                             Margin="0,0,8,0"
                             Command="{Binding Data.ViewDetailsCommand, Source={StaticResource ProfileIndexPageProxy}}"
                             CommandParameter="{Binding}"
+                            Icon="{ui:SymbolIcon Eye24}"
                             Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="View Details">
-                            <ui:SymbolIcon Symbol="Eye24" />
-                          </ui:Button>
+                            ToolTip="View Details" />
 
                           <ui:Button
                             Margin="0,0,8,0"
                             Command="{Binding Data.EditCommand, Source={StaticResource ProfileIndexPageProxy}}"
                             CommandParameter="{Binding}"
+                            Icon="{ui:SymbolIcon Edit24}"
                             Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="Edit">
-                            <ui:SymbolIcon Symbol="Edit24" />
-                          </ui:Button>
+                            ToolTip="Edit" />
 
                           <ui:Button
                             Command="{Binding Data.DuplicateCommand, Source={StaticResource ProfileIndexPageProxy}}"
                             CommandParameter="{Binding}"
+                            Icon="{ui:SymbolIcon SaveCopy24}"
                             Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="Duplicate">
-                            <ui:SymbolIcon Symbol="SaveCopy24" />
-                          </ui:Button>
+                            ToolTip="Duplicate" />
 
                           <atoms:Divider Margin="12,8" Orientation="Vertical" />
 
                           <ui:Button
                             Command="{Binding Data.DeleteCommand, Source={StaticResource ProfileIndexPageProxy}}"
                             CommandParameter="{Binding}"
+                            Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                            Icon="{ui:SymbolIcon Delete24}"
                             Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="Delete">
-                            <ui:SymbolIcon Foreground="{DynamicResource SystemFillColorCriticalBrush}" Symbol="Delete24" />
-                          </ui:Button>
+                            ToolTip="Delete" />
                         </StackPanel>
                       </DataTemplate>
                     </atoms:TableTemplateColumn.CellTemplate>
@@ -607,7 +602,6 @@
             <Grid>
               <!--  Empty state: panel is pinned but nothing selected yet  -->
               <molecules:EmptyState
-                Grid.Row="1"
                 Margin="16"
                 Description="Select a row to preview its details"
                 Visibility="{Binding PreviewedItem, Converter={converters:InverseNullToVisibilityConverter}}">
@@ -617,10 +611,7 @@
               </molecules:EmptyState>
 
               <!--  Content  -->
-              <ScrollViewer
-                Grid.Row="1"
-                VerticalScrollBarVisibility="Auto"
-                Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
+              <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
                 <StackPanel Margin="24,16" Grid.IsSharedSizeScope="True">
                   <molecules:TitleBlock
                     Title="{Binding PreviewedItem.FullName}"
