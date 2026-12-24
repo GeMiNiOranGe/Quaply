@@ -6,10 +6,8 @@ namespace Quaply.Ui.Views.Atoms;
 /// <summary>
 /// One <i>logical</i> column of an <see cref="Table"/>: it resolves
 /// to zero, one or several physical <see cref="TableColumn"/>s depending on the
-/// width. The <see cref="Table"/> counterpart of
-/// <see cref="AdaptiveColumn"/>: a <see cref="Breakpoints"/> plus
-/// Compact / Medium / Expanded slots, same downward fallback
-/// (Expanded -> Medium -> Compact).
+/// width. A <see cref="Breakpoints"/> plus Compact / Medium / Expanded slots,
+/// same downward fallback (Expanded -> Medium -> Compact).
 /// </summary>
 public sealed class AdaptiveTableColumn : TableColumnBase
 {

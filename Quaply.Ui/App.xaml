@@ -17,7 +17,6 @@
         <ResourceDictionary Source="Resources/DataTemplates/CommonTemplates.xaml" />
         <ResourceDictionary Source="Styles/ButtonStyles.xaml" />
         <ResourceDictionary Source="Styles/ComboBoxStyles.xaml" />
-        <ResourceDictionary Source="Styles/DataGridStyles.xaml" />
         <ResourceDictionary Source="Styles/Effects.xaml" />
         <ResourceDictionary Source="Styles/PageAnimations.xaml" />
         <ResourceDictionary Source="Styles/RelativeDateTimeLabelStyles.xaml" />
