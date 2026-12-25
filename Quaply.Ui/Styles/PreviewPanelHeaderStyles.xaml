@@ -1,0 +1,18 @@
+﻿<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:organisms="clr-namespace:Quaply.Ui.Views.Organisms">
+  <!--
+    The pin button's tooltip depends on IsPinned, which now lives in
+    atoms:SplitView (IsPanePinned), so the text is chosen here instead of
+    in the ViewModel.
+  -->
+  <Style x:Key="PreviewPanelHeaderStyle" TargetType="{x:Type organisms:PreviewPanelHeader}">
+    <Setter Property="PinToolTip" Value="Keep panel open" />
+    <Style.Triggers>
+      <Trigger Property="IsPinned" Value="True">
+        <Setter Property="PinToolTip" Value="Unpin panel" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

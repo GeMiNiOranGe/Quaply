@@ -1,0 +1,73 @@
+﻿<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:atoms="clr-namespace:Quaply.Ui.Views.Atoms">
+  <Style TargetType="{x:Type atoms:SplitView}">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type atoms:SplitView}">
+          <!--
+            Three columns. SplitView re-assigns widths and columns in code:
+            [0] [1 = resize handle] [2], pane on the side of PanePlacement.
+          -->
+          <Grid x:Name="PART_LayoutRoot">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="0" />
+            </Grid.ColumnDefinitions>
+
+            <ContentPresenter x:Name="PART_ContentHost" Grid.Column="0" />
+
+            <!--  Dims the content behind a visible overlay; SplitView shows it.  -->
+            <Border
+              x:Name="PART_Scrim"
+              Grid.Column="0"
+              Grid.ColumnSpan="3"
+              Background="{DynamicResource SmokeFillColorDefaultBrush}"
+              CornerRadius="{DynamicResource ControlCornerRadius}"
+              Visibility="Collapsed" />
+
+            <Thumb
+              x:Name="PART_ResizeThumb"
+              Grid.Column="1"
+              Width="4"
+              Cursor="SizeWE"
+              Focusable="False"
+              Visibility="Collapsed">
+              <Thumb.Template>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                  <Border Background="Transparent">
+                    <Border
+                      x:Name="line"
+                      Width="4"
+                      Margin="0,4"
+                      HorizontalAlignment="Center"
+                      Background="Transparent"
+                      CornerRadius="2" />
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                      <Setter TargetName="line" Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                    </Trigger>
+                    <Trigger Property="IsDragging" Value="True">
+                      <Setter TargetName="line" Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Thumb.Template>
+            </Thumb>
+
+            <ContentPresenter
+              x:Name="PART_PaneHost"
+              Grid.Column="2"
+              Content="{TemplateBinding PaneContent}"
+              Visibility="Collapsed" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

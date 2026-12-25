@@ -71,27 +71,23 @@
       </organisms:PageHeaderSection.Actions>
     </organisms:PageHeaderSection>
 
-    <!--  Row 1: Card - list + optional detail panel  -->
-    <Grid
+    <!--  Row 1: list + optional preview pane (inline or overlay)  -->
+    <atoms:SplitView
+      x:Name="splitView"
       Grid.Row="1"
-      layout:WidthBreakpointBehavior.Breakpoint="{StaticResource PreviewOverlayBreakpoint}"
-      layout:WidthBreakpointBehavior.IsBelowBreakpoint="{Binding IsPreviewOverlayMode, Mode=OneWayToSource}">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*" MinWidth="320" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition>
-          <ColumnDefinition.Width>
-            <MultiBinding Converter="{converters:PanelColumnWidthConverter}" Mode="TwoWay">
-              <Binding Path="IsPreviewInlineVisible" />
-              <Binding Mode="TwoWay" Path="PreviewPanelWidth" />
-            </MultiBinding>
-          </ColumnDefinition.Width>
-        </ColumnDefinition>
-      </Grid.ColumnDefinitions>
-
+      IsLightDismissEnabled="True"
+      IsPaneEmpty="{Binding IsPreviewEmpty}"
+      IsPaneOpen="{Binding IsPreviewPanelOpen}"
+      IsPaneOverlay="{Binding IsPreviewOverlayMode, Mode=OneWayToSource}"
+      IsPanePinned="{Binding IsPreviewPanelPinned}"
+      MaxPaneLength="480"
+      MinContentLength="560"
+      MinPaneLength="360"
+      OverlayBreakpoint="{StaticResource PreviewOverlayBreakpoint}"
+      OverlayPaneLength="{StaticResource PreviewOverlayWidth}"
+      PanePlacement="Right">
       <shells:CollectionShell
         x:Name="collectionShell"
-        Grid.Column="0"
         FooterPadding="24,8"
         HasItems="{Binding HasVisibleItems}"
         ViewMode="Table">
@@ -540,48 +536,7 @@
         </shells:CollectionShell.FooterContent>
       </shells:CollectionShell>
 
-      <GridSplitter
-        Grid.Column="1"
-        Width="8"
-        HorizontalAlignment="Stretch"
-        VerticalAlignment="Stretch"
-        Background="Transparent"
-        Cursor="SizeWE"
-        ResizeBehavior="PreviousAndNext"
-        ShowsPreview="False"
-        Visibility="{Binding IsPreviewInlineVisible, Converter={converters:BooleanToVisibilityConverter}}" />
-
-      <!--  Scrim: Only appears in overlay mode; click to close.  -->
-      <Border
-        Grid.Column="0"
-        Grid.ColumnSpan="3"
-        Background="{DynamicResource SmokeFillColorDefaultBrush}"
-        CornerRadius="4"
-        Visibility="{Binding IsPreviewOverlayVisible, Converter={converters:BooleanToVisibilityConverter}}">
-        <Border.InputBindings>
-          <MouseBinding Command="{Binding ClosePreviewPanelCommand}" MouseAction="LeftClick" />
-        </Border.InputBindings>
-      </Border>
-
-      <!--  Host: Decide whether the panel is inline (column 2) or floating (overlay).  -->
-      <Grid Visibility="{Binding IsPreviewPanelVisible, Converter={converters:BooleanToVisibilityConverter}}">
-        <Grid.Style>
-          <Style TargetType="Grid">
-            <!--  Default: inline, column 2  -->
-            <Setter Property="Grid.Column" Value="2" />
-            <Setter Property="Grid.ColumnSpan" Value="1" />
-
-            <Style.Triggers>
-              <DataTrigger Binding="{Binding IsPreviewOverlayMode}" Value="True">
-                <Setter Property="Grid.Column" Value="0" />
-                <Setter Property="Grid.ColumnSpan" Value="3" />
-                <Setter Property="HorizontalAlignment" Value="Right" />
-                <Setter Property="Width" Value="{StaticResource PreviewOverlayWidth}" />
-              </DataTrigger>
-            </Style.Triggers>
-          </Style>
-        </Grid.Style>
-
+      <atoms:SplitView.PaneContent>
         <shells:PanelShell
           FooterPadding="24,8"
           FooterVisibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}"
@@ -594,8 +549,8 @@
               CloseToolTip="Close"
               IsPinned="{Binding IsPreviewPanelPinned}"
               PinCommand="{Binding TogglePreviewPanelPinCommand}"
-              PinToolTip="{Binding PinTooltip}"
-              PinVisibility="{Binding IsPreviewOverlayMode, Converter={converters:InverseBooleanToVisibilityConverter}}" />
+              PinVisibility="{Binding IsPreviewOverlayMode, Converter={converters:InverseBooleanToVisibilityConverter}}"
+              Style="{StaticResource PreviewPanelHeaderStyle}" />
           </shells:PanelShell.HeaderContent>
 
           <shells:PanelShell.BodyContent>
@@ -713,8 +668,8 @@
               TertiaryToolTip="Move to trash" />
           </shells:PanelShell.FooterContent>
         </shells:PanelShell>
-      </Grid>
-    </Grid>
+      </atoms:SplitView.PaneContent>
+    </atoms:SplitView>
 
     <!--  Row 2: Stats widget - collapsed by default, doesn't push the card's top position  -->
     <ui:CardExpander

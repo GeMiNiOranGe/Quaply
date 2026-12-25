@@ -8,8 +8,8 @@ namespace Quaply.Ui.ViewModels.Base;
 
 /// <summary>
 /// Shared engine of every list page (Index and Recovery): paging, search
-/// (debounced), date filter, extra filters, sort, multi-select, preview panel
-/// and the load / reload pipeline.
+/// (debounced), date filter, extra filters, sort, multi-select, the previewed
+/// item and the load / reload pipeline.
 ///
 /// <para>
 /// This class knows NOTHING about delete, restore or purge. Those actions
@@ -281,49 +281,33 @@ public abstract partial class ItemListViewModel<
     public bool HasSelection => SelectedCount > 0;
 
     // -------------------------------------------------------------------------
-    // Preview panel
+    // Preview
     // -------------------------------------------------------------------------
 
-    [ObservableProperty]
-    public partial double PreviewPanelWidth { get; set; }
+    // atoms:SplitView owns HOW the pane is shown (inline / overlay, width,
+    // visibility, "empty and unpinned closes itself"). The page owns the
+    // state its own header buttons act on.
+    //
+    // Bind with:
+    //   IsPaneOpen      = IsPreviewPanelOpen   (two-way)
+    //   IsPanePinned    = IsPreviewPanelPinned (two-way)
+    //   IsPaneOverlay   = IsPreviewOverlayMode (OneWayToSource)
+    //   IsPaneEmpty     = IsPreviewEmpty
 
-    [NotifyPropertyChangedFor(nameof(IsPreviewPanelOpen))]
-    [NotifyPropertyChangedFor(nameof(PinTooltip))]
     [ObservableProperty]
     public partial bool IsPreviewPanelPinned { get; set; }
 
-    [NotifyPropertyChangedFor(nameof(IsPreviewInlineVisible))]
-    [NotifyPropertyChangedFor(nameof(IsPreviewOverlayVisible))]
-    [NotifyPropertyChangedFor(nameof(IsPreviewPanelVisible))]
     [ObservableProperty]
     public partial bool IsPreviewPanelOpen { get; set; }
 
-    // Pushed from `WidthBreakpointBehavior` (OneWayToSource).
-    [NotifyPropertyChangedFor(nameof(IsPreviewInlineVisible))]
-    [NotifyPropertyChangedFor(nameof(IsPreviewOverlayVisible))]
-    [NotifyPropertyChangedFor(nameof(IsPreviewPanelVisible))]
     [ObservableProperty]
     public partial bool IsPreviewOverlayMode { get; set; }
 
-    [NotifyPropertyChangedFor(nameof(IsPreviewOverlayVisible))]
-    [NotifyPropertyChangedFor(nameof(IsPreviewPanelVisible))]
+    [NotifyPropertyChangedFor(nameof(IsPreviewEmpty))]
     [ObservableProperty]
     public partial TItem? PreviewedItem { get; set; }
 
-    public string PinTooltip =>
-        IsPreviewPanelPinned ? "Unpin panel" : "Keep panel open";
-
-    // The panel occupies a separate column next to the card list.
-    public bool IsPreviewInlineVisible =>
-        IsPreviewPanelOpen && !IsPreviewOverlayMode;
-
-    // A panel floats above the list. It appears only when there is an item
-    // to view; an empty-state overlay would merely obscure the list.
-    public bool IsPreviewOverlayVisible =>
-        IsPreviewPanelOpen && IsPreviewOverlayMode && PreviewedItem is not null;
-
-    public bool IsPreviewPanelVisible =>
-        IsPreviewInlineVisible || IsPreviewOverlayVisible;
+    public bool IsPreviewEmpty => PreviewedItem is null;
 
     // -------------------------------------------------------------------------
     // Lifecycle
@@ -385,24 +369,6 @@ public abstract partial class ItemListViewModel<
         }
 
         RaiseSelectionChanged();
-    }
-
-    partial void OnIsPreviewPanelPinnedChanged(bool value)
-    {
-        // "Unpinned + nothing to show = closed."
-        if (!value && PreviewedItem is null)
-        {
-            IsPreviewPanelOpen = false;
-        }
-    }
-
-    partial void OnIsPreviewOverlayModeChanged(bool value)
-    {
-        // Returning to inline mode: a pinned panel must reappear.
-        if (!value && IsPreviewPanelPinned)
-        {
-            IsPreviewPanelOpen = true;
-        }
     }
 
     // -------------------------------------------------------------------------
@@ -473,7 +439,7 @@ public abstract partial class ItemListViewModel<
         await LoadAsync();
     }
 
-    // --- Preview panel -------------------------------------------------------
+    // --- Preview -------------------------------------------------------------
 
     [RelayCommand]
     private void TogglePreviewPanelPin()
@@ -486,8 +452,8 @@ public abstract partial class ItemListViewModel<
     {
         IsPreviewPanelOpen = false;
 
-        // Pinning only matters in inline mode. Temporarily closing the
-        // overlay must not clear the user's pin choice.
+        // Pinning only matters inline. Temporarily closing the overlay must
+        // not clear the user's pin choice.
         if (!IsPreviewOverlayMode)
         {
             IsPreviewPanelPinned = false;
@@ -624,14 +590,9 @@ public abstract partial class ItemListViewModel<
             return;
         }
 
+        // The pane reacts to IsPreviewEmpty by itself: a pinned pane stays
+        // open and shows its empty state, an unpinned one closes.
         PreviewedItem = null;
-
-        // Pinned: keep the panel open and show its empty state instead of
-        // making it vanish abruptly. Not pinned: close as usual.
-        if (!IsPreviewPanelPinned)
-        {
-            IsPreviewPanelOpen = false;
-        }
     }
 
     /// <summary>

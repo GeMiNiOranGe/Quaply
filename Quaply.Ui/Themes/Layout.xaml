@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
   xmlns:sys="clr-namespace:System;assembly=mscorlib">
@@ -28,6 +28,6 @@
   <sys:Double x:Key="PageMaxWidthTable">1440</sys:Double>
   <sys:Double x:Key="PageMaxWidthWide">1600</sys:Double>
 
-  <sys:Double x:Key="PreviewOverlayBreakpoint">1120</sys:Double>
+  <sys:Double x:Key="PreviewOverlayBreakpoint">960</sys:Double>
   <sys:Double x:Key="PreviewOverlayWidth">400</sys:Double>
 </ResourceDictionary>
