@@ -16,11 +16,11 @@ namespace Quaply.Ui.Views.Organisms;
 /// each button is enabled according to that command's <c>CanExecute</c>.
 /// </para>
 /// <para>
-/// <see cref="IsPinned"/> only changes which icon the pin button shows; the
-/// control never toggles it by itself. <see cref="PinVisibility"/> is
-/// independent of <see cref="IsPinned"/>. The title is empty and both
-/// tooltips are <see langword="null"/> by default, so nothing is displayed
-/// until the consumer sets them.
+/// <see cref="IsPinned"/> only changes which icon and tooltip the pin
+/// button shows; the control never toggles it by itself.
+/// <see cref="PinVisibility"/> is independent of <see cref="IsPinned"/>.
+/// The title is empty and all tooltips are <see langword="null"/> by
+/// default, so nothing is displayed until the consumer sets them.
 /// </para>
 /// <para>
 /// The visual structure lives in the default <see cref="ControlTemplate"/>
@@ -35,7 +35,8 @@ namespace Quaply.Ui.Views.Organisms;
 ///   CloseToolTip="Close"
 ///   IsPinned="{Binding IsPinned}"
 ///   PinCommand="{Binding TogglePinCommand}"
-///   PinToolTip="{Binding PinTooltip}"
+///   PinnedToolTip="Unpin"
+///   UnpinnedToolTip="Pin"
 /// /&gt;
 /// </code>
 /// </remarks>
@@ -83,11 +84,22 @@ public class PreviewPanelHeader : Control
         );
 
     /// <summary>
-    /// Identifies the <see cref="PinToolTip"/> dependency property.
+    /// Identifies the <see cref="PinnedToolTip"/> dependency property.
     /// </summary>
-    public static readonly DependencyProperty PinToolTipProperty =
+    public static readonly DependencyProperty PinnedToolTipProperty =
         DependencyProperty.Register(
-            nameof(PinToolTip),
+            nameof(PinnedToolTip),
+            typeof(object),
+            typeof(PreviewPanelHeader),
+            new PropertyMetadata(null)
+        );
+
+    /// <summary>
+    /// Identifies the <see cref="UnpinnedToolTip"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty UnpinnedToolTipProperty =
+        DependencyProperty.Register(
+            nameof(UnpinnedToolTip),
             typeof(object),
             typeof(PreviewPanelHeader),
             new PropertyMetadata(null)
@@ -157,13 +169,25 @@ public class PreviewPanelHeader : Control
     }
 
     /// <summary>
-    /// Gets or sets the tooltip content of the pin button. The default is
+    /// Gets or sets the tooltip content of the pin button while
+    /// <see cref="IsPinned"/> is <see langword="true"/>. The default is
     /// <see langword="null"/>.
     /// </summary>
-    public object? PinToolTip
+    public object? PinnedToolTip
     {
-        get => GetValue(PinToolTipProperty);
-        set => SetValue(PinToolTipProperty, value);
+        get => GetValue(PinnedToolTipProperty);
+        set => SetValue(PinnedToolTipProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the tooltip content of the pin button while
+    /// <see cref="IsPinned"/> is <see langword="false"/>. The default is
+    /// <see langword="null"/>.
+    /// </summary>
+    public object? UnpinnedToolTip
+    {
+        get => GetValue(UnpinnedToolTipProperty);
+        set => SetValue(UnpinnedToolTipProperty, value);
     }
 
     /// <summary>

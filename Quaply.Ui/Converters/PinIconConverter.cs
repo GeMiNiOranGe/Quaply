@@ -6,8 +6,9 @@ using Wpf.Ui.Controls;
 namespace Quaply.Ui.Converters;
 
 /// <summary>
-/// Chevron flips direction based on the pin state:
-/// unpinned points right (to expand), pinned points left (to unpin).
+/// Converts a pinned state to a pin icon: <see cref="SymbolRegular.PinOff24"/>
+/// when pinned (the action is to unpin), otherwise
+/// <see cref="SymbolRegular.Pin24"/>.
 /// </summary>
 public class PinIconConverter : MarkupExtension, IValueConverter
 {

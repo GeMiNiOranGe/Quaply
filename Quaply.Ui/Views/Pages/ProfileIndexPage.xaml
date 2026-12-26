@@ -546,7 +546,6 @@
             <organisms:PreviewPanelHeader
               Title="Details"
               CloseCommand="{Binding ClosePreviewPanelCommand}"
-              CloseToolTip="Close"
               IsPinned="{Binding IsPreviewPanelPinned}"
               PinCommand="{Binding TogglePreviewPanelPinCommand}"
               PinVisibility="{Binding IsPreviewOverlayMode, Converter={converters:InverseBooleanToVisibilityConverter}}"
