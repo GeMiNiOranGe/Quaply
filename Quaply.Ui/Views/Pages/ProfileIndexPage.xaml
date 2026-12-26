@@ -100,7 +100,7 @@
             SearchText="{Binding SearchText}">
             <molecules:SearchToolbar.LeadingContent>
               <StackPanel Orientation="Horizontal">
-                <organisms:AdaptivePicker
+                <molecules:AdaptivePicker
                   Breakpoints="0;720;880"
                   ButtonToolTip="Filter by updated date"
                   CompactMinWidth="120"
@@ -124,7 +124,7 @@
 
             <molecules:SearchToolbar.CenterContent>
               <StackPanel Orientation="Horizontal">
-                <organisms:AdaptivePicker
+                <molecules:AdaptivePicker
                   Margin="0,0,8,0"
                   Breakpoints="0;720;880"
                   ButtonToolTip="Sort by field"

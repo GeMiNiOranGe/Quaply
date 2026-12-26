@@ -5,7 +5,6 @@
   xmlns:converters="clr-namespace:Quaply.Ui.Converters"
   xmlns:layout="clr-namespace:Quaply.Ui.AttachedProperties"
   xmlns:molecules="clr-namespace:Quaply.Ui.Views.Molecules"
-  xmlns:organisms="clr-namespace:Quaply.Ui.Views.Organisms"
   xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
   <!--
     Menu auto-generated from ItemsSource. DataContext = AdaptivePicker
@@ -19,7 +18,7 @@
     Placement="Bottom">
     <ContextMenu.ItemContainerStyle>
       <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="MenuItem">
-        <Setter Property="Command" Value="{x:Static organisms:AdaptivePicker.SelectItemCommand}" />
+        <Setter Property="Command" Value="{x:Static molecules:AdaptivePicker.SelectItemCommand}" />
         <Setter Property="CommandParameter" Value="{Binding}" />
         <Setter Property="CommandTarget" Value="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
         <Setter Property="IsCheckable" Value="True" />
@@ -35,7 +34,7 @@
     </ContextMenu.ItemContainerStyle>
   </ContextMenu>
 
-  <Style TargetType="{x:Type organisms:AdaptivePicker}">
+  <Style TargetType="{x:Type molecules:AdaptivePicker}">
     <!--
       Default behavior when the Page does not have an ExpandedTemplate set
       (a local value will override this)
@@ -56,7 +55,7 @@
 
     <Setter Property="Template">
       <Setter.Value>
-        <ControlTemplate TargetType="{x:Type organisms:AdaptivePicker}">
+        <ControlTemplate TargetType="{x:Type molecules:AdaptivePicker}">
           <ControlTemplate.Resources>
             <DataTemplate x:Key="MediumTemplate">
               <ui:DropDownButton

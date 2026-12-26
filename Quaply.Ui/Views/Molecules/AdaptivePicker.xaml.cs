@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using Wpf.Ui.Controls;
 
-namespace Quaply.Ui.Views.Organisms;
+namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
 /// A presentational organism that displays a single-choice list in a layout
