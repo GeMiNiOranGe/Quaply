@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
   x:Class="Quaply.Ui.Views.Pages.WorkExperienceIndexPage"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -559,18 +559,14 @@
     </atoms:SplitView>
 
     <!--  Row 2: Stats widget - collapsed by default, doesn't push the card's top position  -->
-    <ui:CardExpander
+    <molecules:UpwardExpander
       Grid.Row="2"
       Margin="0,8,0,0"
-      Padding="16,12"
       ContentPadding="0"
       CornerRadius="4,4,0,0"
+      Header="Work experience statistics"
       Icon="{ui:SymbolIcon DataBarVertical24}"
       IsExpanded="False">
-      <ui:CardExpander.Header>
-        <TextBlock VerticalAlignment="Center" Text="Archive statistics" />
-      </ui:CardExpander.Header>
-
       <ItemsControl
         x:Name="statsItemsControl"
         Margin="0"
@@ -578,7 +574,7 @@
         Tag="{Binding ActualWidth, ElementName=statsItemsControl, Converter={converters:LessThanConverter}, ConverterParameter=840}">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate>
-            <UniformGrid Columns="{Binding ActualWidth, ElementName=statsItemsControl, Converter={converters:LinearInterpolationConverter}, ConverterParameter='SourceMin=640;SourceMax=1440;TargetMin=1;TargetMax=3;Round=true'}" />
+            <UniformGrid Margin="-1" Columns="{Binding ActualWidth, ElementName=statsItemsControl, Converter={converters:LinearInterpolationConverter}, ConverterParameter='SourceMin=640;SourceMax=1440;TargetMin=1;TargetMax=3;Round=true'}" />
           </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
 
@@ -588,7 +584,8 @@
               x:Name="cardBorder"
               Margin="1"
               Padding="16"
-              Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+              Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+              CornerRadius="2">
               <Grid>
                 <!--
                   Default layout: vertical (icon at the top,
@@ -675,6 +672,6 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
-    </ui:CardExpander>
+    </molecules:UpwardExpander>
   </Grid>
 </UserControl>
