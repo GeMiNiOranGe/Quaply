@@ -189,27 +189,6 @@
               ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
               SelectedItem="{Binding SelectedItem}">
               <atoms:Table.Resources>
-                <!--
-                  ONE shared menu for every row's "More" button, instead of one ContextMenu
-                  (and its items) per row. The row is read from the button that opened it.
-                -->
-                <ContextMenu x:Key="ProfileRowMenu" Placement="Bottom">
-                  <MenuItem
-                    Command="{Binding Data.DuplicateCommand, Source={StaticResource ProfileIndexPageProxy}}"
-                    CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
-                    Header="Duplicate"
-                    Icon="{ui:SymbolIcon SaveCopy24}" />
-
-                  <Separator />
-
-                  <MenuItem
-                    Command="{Binding Data.DeleteCommand, Source={StaticResource ProfileIndexPageProxy}}"
-                    CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
-                    Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                    Header="Delete"
-                    Icon="{ui:SymbolIcon Delete24}" />
-                </ContextMenu>
-
                 <atoms:TableTemplateColumn
                   x:Key="ProfileFullNameColumn"
                   Width="*"
@@ -239,6 +218,34 @@
                     </DataTemplate>
                   </atoms:TableTemplateColumn.CellTemplate>
                 </atoms:TableTemplateColumn>
+
+                <molecules:OverflowActionBarItemCollection x:Key="ProfileIndexRowActions">
+                  <molecules:OverflowActionBarItem
+                    Command="{Binding Data.ViewDetailsCommand, Source={StaticResource ProfileIndexPageProxy}}"
+                    Icon="{ui:SymbolIcon Eye16}"
+                    Label="View Details" />
+
+                  <molecules:OverflowActionBarItem
+                    Command="{Binding Data.EditCommand, Source={StaticResource ProfileIndexPageProxy}}"
+                    Icon="{ui:SymbolIcon Edit16}"
+                    Label="Edit"
+                    MinSizeClass="Medium" />
+
+                  <molecules:OverflowActionBarItem
+                    Command="{Binding Data.DuplicateCommand, Source={StaticResource ProfileIndexPageProxy}}"
+                    Icon="{ui:SymbolIcon SaveCopy24}"
+                    Label="Duplicate"
+                    MinSizeClass="Expanded" />
+
+                  <molecules:OverflowActionBarSeparator />
+
+                  <molecules:OverflowActionBarItem
+                    Command="{Binding Data.DeleteCommand, Source={StaticResource ProfileIndexPageProxy}}"
+                    Icon="{ui:SymbolIcon Delete16}"
+                    IsDestructive="True"
+                    Label="Move to Trash"
+                    MinSizeClass="Expanded" />
+                </molecules:OverflowActionBarItemCollection>
               </atoms:Table.Resources>
 
               <atoms:Table.Style>
@@ -413,91 +420,22 @@
               </atoms:AdaptiveTableColumn>
 
               <!--  Actions  -->
-              <atoms:AdaptiveTableColumn Breakpoints="0;1280">
-                <atoms:AdaptiveTableColumn.Compact>
-                  <atoms:TableTemplateColumn
-                    Width="Auto"
-                    Padding="8,0,16,0"
-                    HorizontalContentAlignment="Center"
-                    Header="Actions">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
-                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                          <ui:Button
-                            Margin="0,0,8,0"
-                            Command="{Binding Data.ViewDetailsCommand, Source={StaticResource ProfileIndexPageProxy}}"
-                            CommandParameter="{Binding}"
-                            Icon="{ui:SymbolIcon Eye24}"
-                            Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="View Details" />
-
-                          <ui:Button
-                            Margin="0,0,8,0"
-                            Command="{Binding Data.EditCommand, Source={StaticResource ProfileIndexPageProxy}}"
-                            CommandParameter="{Binding}"
-                            Icon="{ui:SymbolIcon Edit24}"
-                            Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="Edit" />
-
-                          <ui:Button
-                            layout:ContextMenuBehavior.OpenOnClick="True"
-                            ContextMenu="{StaticResource ProfileRowMenu}"
-                            Icon="{ui:SymbolIcon MoreVertical24}"
-                            Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="More" />
-                        </StackPanel>
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
-                </atoms:AdaptiveTableColumn.Compact>
-
-                <atoms:AdaptiveTableColumn.Medium>
-                  <atoms:TableTemplateColumn
-                    Width="Auto"
-                    Padding="8,0,16,0"
-                    HorizontalContentAlignment="Center"
-                    Header="Actions">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
-                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                          <ui:Button
-                            Margin="0,0,8,0"
-                            Command="{Binding Data.ViewDetailsCommand, Source={StaticResource ProfileIndexPageProxy}}"
-                            CommandParameter="{Binding}"
-                            Icon="{ui:SymbolIcon Eye24}"
-                            Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="View Details" />
-
-                          <ui:Button
-                            Margin="0,0,8,0"
-                            Command="{Binding Data.EditCommand, Source={StaticResource ProfileIndexPageProxy}}"
-                            CommandParameter="{Binding}"
-                            Icon="{ui:SymbolIcon Edit24}"
-                            Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="Edit" />
-
-                          <ui:Button
-                            Command="{Binding Data.DuplicateCommand, Source={StaticResource ProfileIndexPageProxy}}"
-                            CommandParameter="{Binding}"
-                            Icon="{ui:SymbolIcon SaveCopy24}"
-                            Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="Duplicate" />
-
-                          <atoms:Divider Margin="12,8" Orientation="Vertical" />
-
-                          <ui:Button
-                            Command="{Binding Data.DeleteCommand, Source={StaticResource ProfileIndexPageProxy}}"
-                            CommandParameter="{Binding}"
-                            Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                            Icon="{ui:SymbolIcon Delete24}"
-                            Style="{StaticResource IconOnlyButtonStyle}"
-                            ToolTip="Delete" />
-                        </StackPanel>
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
-                </atoms:AdaptiveTableColumn.Medium>
-              </atoms:AdaptiveTableColumn>
+              <atoms:TableTemplateColumn
+                Width="Auto"
+                Padding="8,0,16,0"
+                HorizontalContentAlignment="Center"
+                Header="Actions">
+                <atoms:TableTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <molecules:OverflowActionBar
+                      Breakpoints="0;640;1280"
+                      CommandParameter="{Binding}"
+                      Items="{StaticResource ProfileIndexRowActions}"
+                      OverflowButtonLabel="More"
+                      ReferenceWidth="{Binding ReferenceWidth, RelativeSource={RelativeSource AncestorType={x:Type atoms:Table}}}" />
+                  </DataTemplate>
+                </atoms:TableTemplateColumn.CellTemplate>
+              </atoms:TableTemplateColumn>
             </atoms:Table>
 
             <molecules:SelectionActionBar

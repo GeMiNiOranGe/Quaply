@@ -219,6 +219,28 @@
               ItemsSource="{Binding Items}"
               ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
               SelectedItem="{Binding SelectedItem}">
+              <atoms:Table.Resources>
+                <molecules:OverflowActionBarItemCollection x:Key="WorkExperienceRecoveryRowActions">
+                  <molecules:OverflowActionBarItem
+                    Command="{Binding Data.ViewDetailsCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
+                    Icon="{ui:SymbolIcon Eye16}"
+                    Label="View Details" />
+
+                  <molecules:OverflowActionBarItem
+                    Command="{Binding Data.RestoreCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
+                    Icon="{ui:SymbolIcon ArrowUndo16}"
+                    Label="Restore"
+                    MinSizeClass="Medium" />
+
+                  <molecules:OverflowActionBarItem
+                    Command="{Binding Data.PurgeCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
+                    Icon="{ui:SymbolIcon Delete16}"
+                    IsDestructive="True"
+                    Label="Delete Permanently"
+                    MinSizeClass="Medium" />
+                </molecules:OverflowActionBarItemCollection>
+              </atoms:Table.Resources>
+
               <atoms:Table.Style>
                 <Style TargetType="atoms:Table">
                   <Style.Triggers>
@@ -305,31 +327,12 @@
                 Header="Actions">
                 <atoms:TableTemplateColumn.CellTemplate>
                   <DataTemplate>
-                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                      <ui:Button
-                        Margin="0,0,8,0"
-                        Command="{Binding Data.ViewDetailsCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
-                        CommandParameter="{Binding}"
-                        Icon="{ui:SymbolIcon Eye24}"
-                        Style="{StaticResource IconOnlyButtonStyle}"
-                        ToolTip="View Details" />
-
-                      <ui:Button
-                        Margin="0,0,8,0"
-                        Command="{Binding Data.RestoreCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
-                        CommandParameter="{Binding}"
-                        Icon="{ui:SymbolIcon ArrowUndo24}"
-                        Style="{StaticResource IconOnlyButtonStyle}"
-                        ToolTip="Restore" />
-
-                      <ui:Button
-                        Command="{Binding Data.PurgeCommand, Source={StaticResource WorkExperienceRecoveryPageProxy}}"
-                        CommandParameter="{Binding}"
-                        Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                        Icon="{ui:SymbolIcon Delete24}"
-                        Style="{StaticResource IconOnlyButtonStyle}"
-                        ToolTip="Delete Permanently" />
-                    </StackPanel>
+                    <molecules:OverflowActionBar
+                      Breakpoints="0;640;1280"
+                      CommandParameter="{Binding}"
+                      Items="{StaticResource WorkExperienceRecoveryRowActions}"
+                      OverflowButtonLabel="More"
+                      ReferenceWidth="{Binding ReferenceWidth, RelativeSource={RelativeSource AncestorType={x:Type atoms:Table}}}" />
                   </DataTemplate>
                 </atoms:TableTemplateColumn.CellTemplate>
               </atoms:TableTemplateColumn>
