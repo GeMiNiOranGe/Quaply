@@ -1,0 +1,27 @@
+﻿<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:atoms="clr-namespace:Quaply.Ui.Views.Atoms"
+  xmlns:molecules="clr-namespace:Quaply.Ui.Views.Molecules">
+  <Style TargetType="{x:Type molecules:MetricGrid}">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Focusable" Value="False" />
+
+    <Setter Property="ItemsPanel">
+      <Setter.Value>
+        <ItemsPanelTemplate>
+          <atoms:StretchLastItemGrid Margin="-1" Columns="{Binding ColumnCount, RelativeSource={RelativeSource AncestorType={x:Type molecules:MetricGrid}}}" />
+        </ItemsPanelTemplate>
+      </Setter.Value>
+    </Setter>
+
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type molecules:MetricGrid}">
+          <ItemsPresenter />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>
