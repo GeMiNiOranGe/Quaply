@@ -5,7 +5,6 @@ using Quaply.Service.Interfaces;
 using Quaply.Ui.Interfaces;
 using Quaply.Ui.Models;
 using Quaply.Ui.ViewModels.Base;
-using Wpf.Ui.Controls;
 
 namespace Quaply.Ui.ViewModels;
 
@@ -107,22 +106,8 @@ public class ProfileIndexViewModel(
             + $"\n\nYou can restore {pronoun} from the trash at any time.";
     }
 
-    protected override Task LoadStatsAsync()
+    protected override Task LoadMetricsAsync()
     {
-        Stats.Clear();
-
-        for (int i = 0; i < 4; i++)
-        {
-            Stats.Add(
-                new StatItem(
-                    Icon: SymbolRegular.Person24,
-                    Label: "Total Profiles",
-                    Value: "5",
-                    SubLabel: "Contact identities available for your resumes"
-                )
-            );
-        }
-
         return Task.CompletedTask;
     }
 }

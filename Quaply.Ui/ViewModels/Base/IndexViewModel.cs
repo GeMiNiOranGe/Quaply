@@ -1,8 +1,6 @@
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.Input;
 using Quaply.Data.Querying.Base;
 using Quaply.Ui.Interfaces;
-using Quaply.Ui.Models;
 
 namespace Quaply.Ui.ViewModels.Base;
 
@@ -10,10 +8,10 @@ namespace Quaply.Ui.ViewModels.Base;
 /// Base class for every "index" page: the shared list engine
 /// (<see cref="ItemListViewModel{TEntity,TItem,TSortField,TQuery}"/>) plus
 /// add / edit / duplicate, delete-to-trash, recovery navigation, extra
-/// filters and stats.
+/// filters and metrics.
 ///
 /// Derived classes supply only what is entity-specific: the service calls,
-/// the item wrapper, navigation targets, wording and (optionally) stats and
+/// the item wrapper, navigation targets, wording and (optionally) metrics and
 /// extra filters.
 /// </summary>
 /// <typeparam name="TEntity">
@@ -79,10 +77,10 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
     protected virtual void ResetExtraFilters() { }
 
     /// <summary>
-    /// Stats are independent of search/filter/paging, so they are loaded on
+    /// Metrics are independent of search/filter/paging, so they are loaded on
     /// navigation, refresh and after deletes - not on every page change.
     /// </summary>
-    protected virtual Task LoadStatsAsync()
+    protected virtual Task LoadMetricsAsync()
     {
         return Task.CompletedTask;
     }
@@ -134,13 +132,13 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
     public override async Task OnNavigatedToAsync()
     {
         await base.OnNavigatedToAsync();
-        await LoadStatsAsync();
+        await LoadMetricsAsync();
     }
 
     protected override async Task RefreshAsync()
     {
         await base.RefreshAsync();
-        await LoadStatsAsync();
+        await LoadMetricsAsync();
     }
 
     protected override async Task ReloadAfterRemovalAsync(
@@ -148,15 +146,8 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
     )
     {
         await base.ReloadAfterRemovalAsync(removed);
-        await LoadStatsAsync();
+        await LoadMetricsAsync();
     }
-
-    // -------------------------------------------------------------------------
-    // Stats
-    // -------------------------------------------------------------------------
-
-    // Filled by the derived class in LoadStatsAsync.
-    public ObservableCollection<StatItem> Stats { get; } = [];
 
     // -------------------------------------------------------------------------
     // Commands

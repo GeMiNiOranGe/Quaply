@@ -5,7 +5,6 @@ using Quaply.Service.Interfaces;
 using Quaply.Ui.Interfaces;
 using Quaply.Ui.Models;
 using Quaply.Ui.ViewModels.Base;
-using Wpf.Ui.Controls;
 
 namespace Quaply.Ui.ViewModels;
 
@@ -104,37 +103,8 @@ public class WorkExperienceIndexViewModel(
             + "but those links will not be restored.";
     }
 
-    protected override Task LoadStatsAsync()
+    protected override Task LoadMetricsAsync()
     {
-        Stats.Clear();
-
-        Stats.Add(
-            new StatItem(
-                Icon: SymbolRegular.Delete24,
-                Label: "Total Deleted Records",
-                Value: "03 Items",
-                SubLabel: "Can be restored at any time"
-            )
-        );
-
-        Stats.Add(
-            new StatItem(
-                Icon: SymbolRegular.HistoryDismiss24,
-                Label: "Storage Experience Time",
-                Value: "4.3 Years",
-                SubLabel: "Total experience time in the archive"
-            )
-        );
-
-        Stats.Add(
-            new StatItem(
-                Icon: SymbolRegular.CheckmarkCircle24,
-                Label: "Instant Restoration",
-                Value: "Automatic",
-                SubLabel: "Linked data and skills will be reactivated immediately upon restoration"
-            )
-        );
-
         return Task.CompletedTask;
     }
 }
