@@ -583,6 +583,11 @@
           Icon="{ui:SymbolIcon Building16}"
           Label="Experiences by company"
           Value="{Binding PositionCountText}" />
+
+        <molecules:MetricCard
+          Icon="{ui:SymbolIcon Delete16}"
+          Label="In trash"
+          Value="{Binding TrashBannerText}" />
       </molecules:MetricGrid>
     </molecules:UpwardExpander>
   </Grid>

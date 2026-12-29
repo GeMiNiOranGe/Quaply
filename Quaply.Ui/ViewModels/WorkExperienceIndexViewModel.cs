@@ -26,9 +26,6 @@ public partial class WorkExperienceIndexViewModel(
         defaultSortField: WorkExperienceSortField.UpdatedAt
     )
 {
-    // Prevents overlapping refreshes: a DbContext is not thread-safe.
-    private readonly SemaphoreSlim _metricsLock = new(1, 1);
-
     // --- Widget: total working time ---
 
     [ObservableProperty]
@@ -44,9 +41,6 @@ public partial class WorkExperienceIndexViewModel(
     [ObservableProperty]
     public partial string CompanyCountText { get; private set; } = string.Empty;
 
-    [ObservableProperty]
-    public partial bool IsMetricsLoading { get; private set; }
-
     protected override string EntityName => "work experience";
 
     protected override string EntityNamePlural => "work experiences";
@@ -61,6 +55,11 @@ public partial class WorkExperienceIndexViewModel(
     protected override Task<int> FetchTotalCountAsync()
     {
         return service.GetWorkExperienceCountAsync();
+    }
+
+    protected override Task<int> FetchTrashCountAsync()
+    {
+        return service.GetDeletedWorkExperienceCountAsync();
     }
 
     protected override WorkExperienceItem CreateItem(WorkExperience entity)
@@ -129,24 +128,11 @@ public partial class WorkExperienceIndexViewModel(
 
     protected override async Task LoadMetricsAsync()
     {
-        await _metricsLock.WaitAsync();
-        try
-        {
-            IsMetricsLoading = true;
+        WorkExperienceMetrics metrics =
+            await service.GetWorkExperienceMetricsAsync();
 
-            WorkExperienceMetrics summary =
-                await service.GetWorkExperienceMetricsAsync();
-
-            TotalDurationText = DateSpanFormatter.FormatMonths(
-                summary.TotalMonths
-            );
-            PositionCountText = $"{summary.PositionCount} positions";
-            CompanyCountText = $"at {summary.CompanyCount} companies";
-        }
-        finally
-        {
-            IsMetricsLoading = false;
-            _metricsLock.Release();
-        }
+        TotalDurationText = DateSpanFormatter.FormatMonths(metrics.TotalMonths);
+        PositionCountText = $"{metrics.PositionCount} positions";
+        CompanyCountText = $"at {metrics.CompanyCount} companies";
     }
 }

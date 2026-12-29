@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Quaply.Data.Querying.Base;
 using Quaply.Ui.Interfaces;
@@ -39,6 +40,19 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
     where TItem : class, IIndexItem
     where TSortField : struct, Enum
 {
+    // Prevents overlapping refreshes: a DbContext is not thread-safe.
+    private readonly SemaphoreSlim _metricsLock = new(1, 1);
+
+    [ObservableProperty]
+    public partial bool IsMetricsLoading { get; private set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TrashBannerText))]
+    public partial int TrashCount { get; private set; }
+
+    public string TrashBannerText =>
+        $"{TrashCount} {(TrashCount == 1 ? EntityName : EntityNamePlural)}";
+
     // -------------------------------------------------------------------------
     // Extension points (Index-specific)
     // -------------------------------------------------------------------------
@@ -51,6 +65,11 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
     protected abstract string EntityName { get; }
 
     protected abstract string BuildDeleteWarning(IReadOnlyList<TItem> items);
+
+    /// <summary>
+    /// Number of soft-deleted items of this entity (shown as a trash widget).
+    /// </summary>
+    protected abstract Task<int> FetchTrashCountAsync();
 
     protected abstract Task DeleteItemAsync(int id);
 
@@ -77,8 +96,8 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
     protected virtual void ResetExtraFilters() { }
 
     /// <summary>
-    /// Metrics are independent of search/filter/paging, so they are loaded on
-    /// navigation, refresh and after deletes - not on every page change.
+    /// Entity-specific metrics. Called by the base inside its metrics lock,
+    /// so implementations must not take that lock themselves.
     /// </summary>
     protected virtual Task LoadMetricsAsync()
     {
@@ -129,16 +148,34 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
         base.ResetFilters();
     }
 
+    private async Task RefreshMetricsAsync()
+    {
+        await _metricsLock.WaitAsync();
+        try
+        {
+            IsMetricsLoading = true;
+
+            // Sequential on purpose: a DbContext is not thread-safe.
+            TrashCount = await FetchTrashCountAsync();
+            await LoadMetricsAsync();
+        }
+        finally
+        {
+            IsMetricsLoading = false;
+            _metricsLock.Release();
+        }
+    }
+
     public override async Task OnNavigatedToAsync()
     {
         await base.OnNavigatedToAsync();
-        await LoadMetricsAsync();
+        await RefreshMetricsAsync();
     }
 
     protected override async Task RefreshAsync()
     {
         await base.RefreshAsync();
-        await LoadMetricsAsync();
+        await RefreshMetricsAsync();
     }
 
     protected override async Task ReloadAfterRemovalAsync(
@@ -146,7 +183,7 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
     )
     {
         await base.ReloadAfterRemovalAsync(removed);
-        await LoadMetricsAsync();
+        await RefreshMetricsAsync();
     }
 
     // -------------------------------------------------------------------------

@@ -35,6 +35,11 @@ public class ProfileIndexViewModel(
         return service.GetProfileCountAsync();
     }
 
+    protected override Task<int> FetchTrashCountAsync()
+    {
+        return service.GetDeletedProfileCountAsync();
+    }
+
     protected override ProfileItem CreateItem(Profile entity)
     {
         return new(entity);

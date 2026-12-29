@@ -624,25 +624,9 @@
         HeightBreakpoints="0;800"
         ReferenceHeight="{Binding ActualHeight, ElementName=pageRoot}">
         <molecules:MetricCard
-          Caption="All saved entries"
-          Icon="{ui:SymbolIcon Briefcase24}"
-          Label="Total"
-          Value="16 Items" />
-
-        <molecules:MetricCard
-          Caption="Currently in use"
-          Icon="{ui:SymbolIcon CheckmarkCircle24}"
-          Label="Active"
-          Tone="Success"
-          Value="5 Items" />
-
-        <molecules:MetricCard
-          Caption="Warning items"
-          Icon="{ui:SymbolIcon Warning24}"
-          IconForeground="{DynamicResource SystemFillColorCautionBrush}"
-          Label="Warn"
-          ValueForeground="{DynamicResource SystemFillColorCautionBrush}"
-          Value="5 Items" />
+          Icon="{ui:SymbolIcon Delete16}"
+          Label="In trash"
+          Value="{Binding TrashBannerText}" />
       </molecules:MetricGrid>
     </molecules:UpwardExpander>
   </Grid>
