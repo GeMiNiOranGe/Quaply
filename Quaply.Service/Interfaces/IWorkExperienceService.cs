@@ -20,6 +20,8 @@ public interface IWorkExperienceService
 
     Task<int> GetDeletedWorkExperienceCountAsync();
 
+    Task<WorkExperienceMetrics> GetWorkExperienceMetricsAsync();
+
     Task CreateWorkExperienceAsync(WorkExperience workExperience);
 
     Task UpdateWorkExperienceAsync(WorkExperience workExperience);

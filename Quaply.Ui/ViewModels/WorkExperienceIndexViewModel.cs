@@ -1,14 +1,17 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using Quaply.Data.Models;
 using Quaply.Data.Querying.Base;
 using Quaply.Data.Querying.WorkExperiences;
+using Quaply.Service;
 using Quaply.Service.Interfaces;
 using Quaply.Ui.Interfaces;
 using Quaply.Ui.Models;
+using Quaply.Ui.Utilities;
 using Quaply.Ui.ViewModels.Base;
 
 namespace Quaply.Ui.ViewModels;
 
-public class WorkExperienceIndexViewModel(
+public partial class WorkExperienceIndexViewModel(
     INavigator navigator,
     IWorkExperienceService service,
     IDialogPresenter dialogPresenter
@@ -23,6 +26,27 @@ public class WorkExperienceIndexViewModel(
         defaultSortField: WorkExperienceSortField.UpdatedAt
     )
 {
+    // Prevents overlapping refreshes: a DbContext is not thread-safe.
+    private readonly SemaphoreSlim _metricsLock = new(1, 1);
+
+    // --- Widget: total working time ---
+
+    [ObservableProperty]
+    public partial string TotalDurationText { get; private set; } =
+        string.Empty;
+
+    // --- Widget: positions / companies ---
+
+    [ObservableProperty]
+    public partial string PositionCountText { get; private set; } =
+        string.Empty;
+
+    [ObservableProperty]
+    public partial string CompanyCountText { get; private set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool IsMetricsLoading { get; private set; }
+
     protected override string EntityName => "work experience";
 
     protected override string EntityNamePlural => "work experiences";
@@ -103,8 +127,26 @@ public class WorkExperienceIndexViewModel(
             + "but those links will not be restored.";
     }
 
-    protected override Task LoadMetricsAsync()
+    protected override async Task LoadMetricsAsync()
     {
-        return Task.CompletedTask;
+        await _metricsLock.WaitAsync();
+        try
+        {
+            IsMetricsLoading = true;
+
+            WorkExperienceMetrics summary =
+                await service.GetWorkExperienceMetricsAsync();
+
+            TotalDurationText = DateSpanFormatter.FormatMonths(
+                summary.TotalMonths
+            );
+            PositionCountText = $"{summary.PositionCount} positions";
+            CompanyCountText = $"at {summary.CompanyCount} companies";
+        }
+        finally
+        {
+            IsMetricsLoading = false;
+            _metricsLock.Release();
+        }
     }
 }

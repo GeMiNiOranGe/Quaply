@@ -1,15 +1,26 @@
+using Quaply.Data;
 using Quaply.Data.Interfaces;
 using Quaply.Data.Models;
 using Quaply.Data.Querying.Base;
 using Quaply.Data.Querying.WorkExperiences;
 using Quaply.Service.Interfaces;
+using Quaply.Service.Utilities;
 
 namespace Quaply.Service;
 
-public class WorkExperienceService(IUnitOfWork unitOfWork)
-    : IWorkExperienceService
+public sealed record WorkExperienceMetrics(
+    int PositionCount,
+    int CompanyCount,
+    int TotalMonths
+);
+
+public class WorkExperienceService(
+    IUnitOfWork unitOfWork,
+    TimeProvider timeProvider
+) : IWorkExperienceService
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly TimeProvider _timeProvider = timeProvider;
 
     public Task<WorkExperience?> GetWorkExperienceByIdAsync(int id)
     {
@@ -42,6 +53,19 @@ public class WorkExperienceService(IUnitOfWork unitOfWork)
     public Task<int> GetDeletedWorkExperienceCountAsync()
     {
         return _unitOfWork.WorkExperiences.CountDeletedAsync();
+    }
+
+    public async Task<WorkExperienceMetrics> GetWorkExperienceMetricsAsync()
+    {
+        List<WorkExperiencePeriod> periods = await _unitOfWork
+            .WorkExperiences.GetWorkExperiencePeriodsAsync()
+            .ToListAsync();
+
+        DateOnly today = DateOnly.FromDateTime(
+            _timeProvider.GetLocalNow().DateTime
+        );
+
+        return BuildMetrics(periods, today);
     }
 
     public async Task CreateWorkExperienceAsync(WorkExperience workExperience)
@@ -223,5 +247,76 @@ public class WorkExperienceService(IUnitOfWork unitOfWork)
 
         _unitOfWork.WorkExperiences.RestoreRange(toRestore);
         await _unitOfWork.SaveChangesAsync();
+    }
+
+    // internal static so it can be unit-tested without a database.
+    internal static WorkExperienceMetrics BuildMetrics(
+        IReadOnlyList<WorkExperiencePeriod> periods,
+        DateOnly today
+    )
+    {
+        int companyCount = periods
+            .Select(period => period.CompanyName.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Count();
+
+        return new WorkExperienceMetrics(
+            PositionCount: periods.Count,
+            CompanyCount: companyCount,
+            TotalMonths: CountMergedMonths(periods, today)
+        );
+    }
+
+    private static int CountMergedMonths(
+        IReadOnlyList<WorkExperiencePeriod> periods,
+        DateOnly today
+    )
+    {
+        // Each job becomes a range of month indexes. Open-ended jobs run until
+        // today; planned end dates are capped at today. Ranges whose start month
+        // is after their end month are skipped because the CHECK constraints do
+        // not prevent them.
+        List<(int Start, int End)> ranges =
+        [
+            .. periods
+                .Select(period =>
+                    (
+                        Start: MonthSpan.ToMonthIndex(period.StartDate),
+                        End: MonthSpan.ToMonthIndex(
+                            period.EndDate is { } end && end < today
+                                ? end
+                                : today
+                        )
+                    )
+                )
+                .Where(range => range.Start <= range.End)
+                .OrderBy(range => range.Start),
+        ];
+
+        if (ranges.Count == 0)
+        {
+            return 0;
+        }
+
+        int totalMonths = 0;
+        int currentStart = ranges[0].Start;
+        int currentEnd = ranges[0].End;
+
+        foreach ((int start, int end) in ranges.Skip(1))
+        {
+            // Overlapping or adjacent months are merged, so a month covered by
+            // several jobs is counted once.
+            if (start <= currentEnd + 1)
+            {
+                currentEnd = Math.Max(currentEnd, end);
+                continue;
+            }
+
+            totalMonths += currentEnd - currentStart + 1;
+            currentStart = start;
+            currentEnd = end;
+        }
+
+        return totalMonths + currentEnd - currentStart + 1;
     }
 }

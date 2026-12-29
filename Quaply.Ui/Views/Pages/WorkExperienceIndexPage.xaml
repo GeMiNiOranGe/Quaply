@@ -574,25 +574,15 @@
         HeightBreakpoints="0;800"
         ReferenceHeight="{Binding ActualHeight, ElementName=pageRoot}">
         <molecules:MetricCard
-          Caption="All saved entries"
-          Icon="{ui:SymbolIcon Briefcase24}"
-          Label="Total"
-          Value="16 Items" />
+          Icon="{ui:SymbolIcon Clock16}"
+          Label="Total work experience duration"
+          Value="{Binding TotalDurationText}" />
 
         <molecules:MetricCard
-          Caption="Currently in use"
-          Icon="{ui:SymbolIcon CheckmarkCircle24}"
-          Label="Active"
-          Tone="Success"
-          Value="5 Items" />
-
-        <molecules:MetricCard
-          Caption="Warning items"
-          Icon="{ui:SymbolIcon Warning24}"
-          IconForeground="{DynamicResource SystemFillColorCautionBrush}"
-          Label="Warn"
-          ValueForeground="{DynamicResource SystemFillColorCautionBrush}"
-          Value="5 Items" />
+          Caption="{Binding CompanyCountText}"
+          Icon="{ui:SymbolIcon Building16}"
+          Label="Experiences by company"
+          Value="{Binding PositionCountText}" />
       </molecules:MetricGrid>
     </molecules:UpwardExpander>
   </Grid>

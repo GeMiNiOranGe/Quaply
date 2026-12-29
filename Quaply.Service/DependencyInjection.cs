@@ -9,6 +9,8 @@ public static class DependencyInjection
     {
         public IServiceCollection AddService()
         {
+            services.AddSingleton(TimeProvider.System);
+
             services.AddScoped<IProfileService, ProfileService>();
             services.AddScoped<IWorkExperienceService, WorkExperienceService>();
 

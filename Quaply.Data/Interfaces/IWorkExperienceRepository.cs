@@ -8,4 +8,7 @@ public interface IWorkExperienceRepository
         WorkExperience,
         WorkExperienceSortField,
         DeletedWorkExperienceSortField
-    >;
+    >
+{
+    IAsyncEnumerable<WorkExperiencePeriod> GetWorkExperiencePeriodsAsync();
+}

@@ -8,6 +8,15 @@ using Quaply.Data.Querying.WorkExperiences;
 
 namespace Quaply.Data;
 
+/// <summary>
+/// A lightweight projection of a work experience used for statistics.
+/// </summary>
+public sealed record WorkExperiencePeriod(
+    string CompanyName,
+    DateOnly StartDate,
+    DateOnly? EndDate
+);
+
 internal sealed class WorkExperienceRepository(QuaplyDbContext context)
     : Repository<
         WorkExperience,
@@ -16,6 +25,20 @@ internal sealed class WorkExperienceRepository(QuaplyDbContext context)
     >(context),
         IWorkExperienceRepository
 {
+    public IAsyncEnumerable<WorkExperiencePeriod> GetWorkExperiencePeriodsAsync()
+    {
+        // No IgnoreQueryFilters: soft-deleted rows are excluded by the
+        // global query filter, so Trash items never affect statistics.
+        return Context
+            .WorkExperiences.AsNoTracking()
+            .Select(entity => new WorkExperiencePeriod(
+                entity.CompanyName,
+                entity.StartDate,
+                entity.EndDate
+            ))
+            .AsAsyncEnumerable();
+    }
+
     protected override IQueryable<WorkExperience> IncludeForPaging(
         IQueryable<WorkExperience> source
     )
