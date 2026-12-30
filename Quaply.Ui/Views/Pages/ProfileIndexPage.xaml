@@ -617,7 +617,7 @@
       CornerRadius="4,4,0,0"
       Header="Profile metrics"
       Icon="{ui:SymbolIcon DataBarVertical24}"
-      IsExpanded="False">
+      IsExpanded="{Binding IsMetricsExpanded, Mode=TwoWay}">
       <molecules:MetricGrid
         ColumnsMaxWidth="{StaticResource PageMaxWidthTable}"
         ColumnsMinWidth="640"

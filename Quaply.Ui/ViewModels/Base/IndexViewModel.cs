@@ -40,8 +40,15 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
     where TItem : class, IIndexItem
     where TSortField : struct, Enum
 {
-    // Prevents overlapping refreshes: a DbContext is not thread-safe.
-    private readonly SemaphoreSlim _metricsLock = new(1, 1);
+    // Metrics (including the trash count) are loaded lazily: only while the
+    // metrics widget is expanded AND the data changed since the last load.
+    private bool _isMetricsStale = true;
+
+    /// <summary>
+    /// Two-way bound to the metrics widget's IsExpanded.
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsMetricsExpanded { get; set; }
 
     [ObservableProperty]
     public partial bool IsMetricsLoading { get; private set; }
@@ -68,6 +75,7 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
 
     /// <summary>
     /// Number of soft-deleted items of this entity (shown as a trash widget).
+    /// Only called while the metrics widget is expanded.
     /// </summary>
     protected abstract Task<int> FetchTrashCountAsync();
 
@@ -96,10 +104,12 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
     protected virtual void ResetExtraFilters() { }
 
     /// <summary>
-    /// Entity-specific metrics. Called by the base inside its metrics lock,
-    /// so implementations must not take that lock themselves.
+    /// Entity-specific metrics (the trash count is handled by the base).
+    /// Called while the base holds <c>DataAccessLock</c>, so implementations
+    /// must not take that lock themselves. Only called while the metrics
+    /// widget is expanded.
     /// </summary>
-    protected virtual Task LoadMetricsAsync()
+    protected virtual Task LoadEntityMetricsAsync()
     {
         return Task.CompletedTask;
     }
@@ -148,34 +158,16 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
         base.ResetFilters();
     }
 
-    private async Task RefreshMetricsAsync()
-    {
-        await _metricsLock.WaitAsync();
-        try
-        {
-            IsMetricsLoading = true;
-
-            // Sequential on purpose: a DbContext is not thread-safe.
-            TrashCount = await FetchTrashCountAsync();
-            await LoadMetricsAsync();
-        }
-        finally
-        {
-            IsMetricsLoading = false;
-            _metricsLock.Release();
-        }
-    }
-
     public override async Task OnNavigatedToAsync()
     {
         await base.OnNavigatedToAsync();
-        await RefreshMetricsAsync();
+        await InvalidateMetricsAsync();
     }
 
     protected override async Task RefreshAsync()
     {
         await base.RefreshAsync();
-        await RefreshMetricsAsync();
+        await InvalidateMetricsAsync();
     }
 
     protected override async Task ReloadAfterRemovalAsync(
@@ -183,7 +175,88 @@ public abstract partial class IndexViewModel<TEntity, TItem, TSortField>(
     )
     {
         await base.ReloadAfterRemovalAsync(removed);
-        await RefreshMetricsAsync();
+        await InvalidateMetricsAsync();
+    }
+
+    // -------------------------------------------------------------------------
+    // Metrics (lazy loading)
+    // -------------------------------------------------------------------------
+
+    partial void OnIsMetricsExpandedChanged(bool value)
+    {
+        if (value)
+        {
+            _ = EnsureMetricsLoadedOnExpandAsync();
+        }
+    }
+
+    /// <summary>
+    /// Loads the metrics (trash count + entity metrics) only when the widget
+    /// is expanded and the data is stale; otherwise does nothing.
+    /// </summary>
+    private async Task EnsureMetricsLoadedAsync()
+    {
+        // Shared with the table load: a DbContext is not thread-safe.
+        await DataAccessLock.WaitAsync();
+        try
+        {
+            // Checked after acquiring the lock: the widget may have been
+            // collapsed, or an earlier queued call may have loaded already.
+            if (!IsMetricsExpanded || !_isMetricsStale)
+            {
+                return;
+            }
+
+            // Cleared BEFORE the await: if the data changes while loading,
+            // the flag is raised again and is not overwritten.
+            _isMetricsStale = false;
+            IsMetricsLoading = true;
+
+            try
+            {
+                TrashCount = await FetchTrashCountAsync();
+                await LoadEntityMetricsAsync();
+            }
+            catch
+            {
+                _isMetricsStale = true;
+                throw;
+            }
+            finally
+            {
+                IsMetricsLoading = false;
+            }
+        }
+        finally
+        {
+            DataAccessLock.Release();
+        }
+    }
+
+    /// <summary>
+    /// Fire-and-forget entry point for expanding the widget: never lets an
+    /// exception escape unobserved.
+    /// </summary>
+    private async Task EnsureMetricsLoadedOnExpandAsync()
+    {
+        try
+        {
+            await EnsureMetricsLoadedAsync();
+        }
+        catch (Exception)
+        {
+            // TODO: log. Metrics stay stale, so the next expand retries.
+        }
+    }
+
+    /// <summary>
+    /// Call whenever items may have been added, edited, deleted or restored.
+    /// Marks the metrics stale and reloads them only if the widget is open.
+    /// </summary>
+    private Task InvalidateMetricsAsync()
+    {
+        _isMetricsStale = true;
+        return EnsureMetricsLoadedAsync();
     }
 
     // -------------------------------------------------------------------------

@@ -101,6 +101,14 @@ public abstract partial class ItemListViewModel<
 
     protected IDialogPresenter DialogPresenter { get; }
 
+    /// <summary>
+    /// Serializes every data-source access of this ViewModel (page load,
+    /// counts, trash count, metrics): a DbContext is not thread-safe.
+    /// Not reentrant: code that runs while the lock is held (Fetch*Async,
+    /// LoadMetricsAsync) must never take it again.
+    /// </summary>
+    protected SemaphoreSlim DataAccessLock { get; } = new(1, 1);
+
     private bool IsReloadSuppressed => _suppressReloadDepth > 0;
 
     /// <summary>
@@ -523,14 +531,25 @@ public abstract partial class ItemListViewModel<
 
         try
         {
-            TQuery query = BuildQuery();
+            PagedResult<TEntity> result;
+            int totalCount;
 
-            PagedResult<TEntity> result = await FetchPageAsync(query);
+            await DataAccessLock.WaitAsync();
+            try
+            {
+                TQuery query = BuildQuery();
 
-            // Without filters, the filtered count equals the total count.
-            int totalCount = IsFiltering
-                ? await FetchTotalCountAsync()
-                : result.TotalCount;
+                result = await FetchPageAsync(query);
+
+                // Without filters, the filtered count equals the total count.
+                totalCount = IsFiltering
+                    ? await FetchTotalCountAsync()
+                    : result.TotalCount;
+            }
+            finally
+            {
+                DataAccessLock.Release();
+            }
 
             // A newer request may have started while the query was running
             // (even without debouncing).

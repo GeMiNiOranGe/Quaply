@@ -110,9 +110,4 @@ public class ProfileIndexViewModel(
         return message
             + $"\n\nYou can restore {pronoun} from the trash at any time.";
     }
-
-    protected override Task LoadMetricsAsync()
-    {
-        return Task.CompletedTask;
-    }
 }

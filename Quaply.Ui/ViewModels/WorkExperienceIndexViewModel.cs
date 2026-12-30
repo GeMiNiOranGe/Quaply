@@ -126,7 +126,7 @@ public partial class WorkExperienceIndexViewModel(
             + "but those links will not be restored.";
     }
 
-    protected override async Task LoadMetricsAsync()
+    protected override async Task LoadEntityMetricsAsync()
     {
         WorkExperienceMetrics metrics =
             await service.GetWorkExperienceMetricsAsync();
