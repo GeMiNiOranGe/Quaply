@@ -32,5 +32,6 @@
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Organisms/PreviewPanelHeader.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Shells/CollectionShell.xaml" />
     <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Shells/PanelShell.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/Quaply.Ui;component/Views/Shells/SplitScaffoldShell.xaml" />
   </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

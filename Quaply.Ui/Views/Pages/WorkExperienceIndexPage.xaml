@@ -33,562 +33,547 @@
     <markup:BindingProxy x:Key="WorkExperienceIndexPageProxy" Data="{Binding}" />
   </UserControl.Resources>
 
-  <Grid MaxWidth="{StaticResource PageMaxWidthTable}" Margin="24,16,24,0">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="Auto" />
-    </Grid.RowDefinitions>
+  <shells:SplitScaffoldShell
+    MaxWidth="{StaticResource PageMaxWidthTable}"
+    IsPaneEmpty="{Binding IsPreviewEmpty}"
+    IsPaneOpen="{Binding IsPreviewPanelOpen}"
+    IsPaneOverlay="{Binding IsPreviewOverlayMode, Mode=OneWayToSource}"
+    IsPanePinned="{Binding IsPreviewPanelPinned}"
+    OverlayBreakpoint="{StaticResource PreviewOverlayBreakpoint}"
+    OverlayPaneLength="{StaticResource PreviewOverlayWidth}">
+    <shells:SplitScaffoldShell.HeaderContent>
+      <organisms:PageHeaderSection
+        Title="Work Experiences"
+        BreadcrumbItemCommand="{Binding NavigateToBreadcrumbCommand}"
+        BreadcrumbItemTemplate="{StaticResource BreadcrumbItemTemplate}"
+        BreadcrumbItemsSource="{Binding Breadcrumbs}"
+        GoBackCommand="{Binding GoBackCommand}"
+        GoBackToolTip="Back"
+        GoForwardCommand="{Binding GoForwardCommand}"
+        GoForwardToolTip="Forward"
+        Subtitle="View and manage your work experiences and professional history.">
+        <organisms:PageHeaderSection.Actions>
+          <StackPanel Orientation="Horizontal">
+            <ui:Button
+              Margin="0,0,8,0"
+              Command="{Binding NavigateToRecoveryCommand}"
+              Content="Trash"
+              Icon="{ui:SymbolIcon Delete24}"
+              Style="{StaticResource SecondaryTextButtonStyle}"
+              ToolTip="View deleted work experiences" />
 
-    <!--  Navigation and Page Header  -->
-    <organisms:PageHeaderSection
-      Title="Work Experiences"
-      Grid.Row="0"
-      Margin="0,0,0,24"
-      BreadcrumbItemCommand="{Binding NavigateToBreadcrumbCommand}"
-      BreadcrumbItemTemplate="{StaticResource BreadcrumbItemTemplate}"
-      BreadcrumbItemsSource="{Binding Breadcrumbs}"
-      GoBackCommand="{Binding GoBackCommand}"
-      GoBackToolTip="Back"
-      GoForwardCommand="{Binding GoForwardCommand}"
-      GoForwardToolTip="Forward"
-      Subtitle="View and manage your work experiences and professional history.">
-      <organisms:PageHeaderSection.Actions>
-        <StackPanel Orientation="Horizontal">
-          <ui:Button
-            Margin="0,0,8,0"
-            Command="{Binding NavigateToRecoveryCommand}"
-            Content="Trash"
-            Icon="{ui:SymbolIcon Delete24}"
-            Style="{StaticResource SecondaryTextButtonStyle}"
-            ToolTip="View deleted work experiences" />
+            <ui:Button
+              Command="{Binding AddCommand}"
+              Content="Add Work Experience"
+              Icon="{ui:SymbolIcon Add24}"
+              Style="{StaticResource PrimaryTextButtonStyle}" />
+          </StackPanel>
+        </organisms:PageHeaderSection.Actions>
+      </organisms:PageHeaderSection>
+    </shells:SplitScaffoldShell.HeaderContent>
 
-          <ui:Button
-            Command="{Binding AddCommand}"
-            Content="Add Work Experience"
-            Icon="{ui:SymbolIcon Add24}"
-            Style="{StaticResource PrimaryTextButtonStyle}" />
-        </StackPanel>
-      </organisms:PageHeaderSection.Actions>
-    </organisms:PageHeaderSection>
-
-    <!--  Row 1: list + optional preview pane (inline or overlay)  -->
-    <atoms:SplitView
-      x:Name="splitView"
-      Grid.Row="1"
-      IsLightDismissEnabled="True"
-      IsPaneEmpty="{Binding IsPreviewEmpty}"
-      IsPaneOpen="{Binding IsPreviewPanelOpen}"
-      IsPaneOverlay="{Binding IsPreviewOverlayMode, Mode=OneWayToSource}"
-      IsPanePinned="{Binding IsPreviewPanelPinned}"
-      MaxPaneLength="480"
-      MinContentLength="560"
-      MinPaneLength="360"
-      OverlayBreakpoint="{StaticResource PreviewOverlayBreakpoint}"
-      OverlayPaneLength="{StaticResource PreviewOverlayWidth}"
-      PanePlacement="Right">
-      <shells:CollectionShell
-        x:Name="collectionShell"
-        FooterPadding="24,8"
-        HasItems="{Binding HasVisibleItems}"
-        ViewMode="Table">
-        <shells:CollectionShell.HeaderContent>
-          <molecules:SearchToolbar
-            x:Name="searchToolbar"
-            IsSearching="{Binding IsSearching}"
-            ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
-            SearchPlaceholderText="Search by company or position..."
-            SearchText="{Binding SearchText}">
-            <molecules:SearchToolbar.LeadingContent>
-              <StackPanel Orientation="Horizontal">
-                <molecules:AdaptivePicker
-                  Breakpoints="0;720;880"
-                  ButtonToolTip="Filter by updated date"
-                  CompactMinWidth="120"
-                  ExpandedTemplate="{StaticResource AdaptivePickerLabeledSegmentedButtonTemplate}"
-                  Icon="{ui:SymbolIcon Filter16}"
-                  ItemTemplate="{StaticResource EnumDisplayNameTemplate}"
-                  ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
-                  Label="Updated"
-                  MediumMinWidth="136"
-                  ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
-                  SelectedValue="{Binding SelectedDateRange}" />
-
-                <ui:Button
-                  Margin="8,0,0,0"
-                  Command="{Binding ResetFiltersCommand}"
-                  Icon="{ui:SymbolIcon FilterDismiss16}"
-                  Style="{StaticResource IconOnlyButtonStyle}"
-                  ToolTip="Clear filters" />
-              </StackPanel>
-            </molecules:SearchToolbar.LeadingContent>
-
-            <molecules:SearchToolbar.CenterContent>
-              <StackPanel Orientation="Horizontal">
-                <molecules:AdaptivePicker
-                  Margin="0,0,8,0"
-                  Breakpoints="0;720;880"
-                  ButtonToolTip="Sort by field"
-                  ComboBoxMinWidth="144"
-                  CompactMinWidth="144"
-                  Icon="{ui:SymbolIcon ArrowSort16}"
-                  ItemTemplate="{StaticResource EnumDisplayNameTemplate}"
-                  ItemsSource="{markup:EnumBindingSource {x:Type queryingWorkExperiences:WorkExperienceSortField}}"
-                  Label="Sort by"
-                  MediumMinWidth="160"
-                  ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
-                  SelectedValue="{Binding SortField}" />
-
-                <ui:Button
-                  Command="{Binding ToggleSortDirectionCommand}"
-                  Icon="{Binding IsSortDescending, Converter={converters:SortDirectionIconConverter}}"
-                  Style="{StaticResource IconOnlyButtonStyle}"
-                  ToolTip="{Binding SortDirectionTooltip}" />
-              </StackPanel>
-            </molecules:SearchToolbar.CenterContent>
-
-            <molecules:SearchToolbar.TrailingContent>
-              <ui:Button
-                Command="{Binding RefreshCommand}"
-                Icon="{ui:SymbolIcon ArrowClockwise16}"
-                Style="{StaticResource IconOnlyButtonStyle}"
-                ToolTip="Refresh" />
-            </molecules:SearchToolbar.TrailingContent>
-          </molecules:SearchToolbar>
-        </shells:CollectionShell.HeaderContent>
-
-        <shells:CollectionShell.EmptyContent>
-          <molecules:EmptyState Title="{Binding EmptyStateTitle}" Description="{Binding EmptyStateMessage}">
-            <molecules:EmptyState.Icon>
-              <ui:SymbolIcon FontSize="48" Symbol="Briefcase48" />
-            </molecules:EmptyState.Icon>
-
-            <StackPanel>
-              <ui:Button
-                Command="{Binding AddCommand}"
-                Content="Add Work Experience"
-                Icon="{ui:SymbolIcon Add24}"
-                Style="{StaticResource PrimaryTextButtonStyle}"
-                Visibility="{Binding HasAnyItems, Converter={converters:InverseBooleanToVisibilityConverter}}" />
+    <shells:CollectionShell
+      x:Name="collectionShell"
+      FooterPadding="24,8"
+      HasItems="{Binding HasVisibleItems}"
+      ViewMode="Table">
+      <shells:CollectionShell.HeaderContent>
+        <molecules:SearchToolbar
+          x:Name="searchToolbar"
+          IsSearching="{Binding IsSearching}"
+          ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
+          SearchPlaceholderText="Search by company or position..."
+          SearchText="{Binding SearchText}">
+          <molecules:SearchToolbar.LeadingContent>
+            <StackPanel Orientation="Horizontal">
+              <molecules:AdaptivePicker
+                Breakpoints="0;720;880"
+                ButtonToolTip="Filter by updated date"
+                CompactMinWidth="120"
+                ExpandedTemplate="{StaticResource AdaptivePickerLabeledSegmentedButtonTemplate}"
+                Icon="{ui:SymbolIcon Filter16}"
+                ItemTemplate="{StaticResource EnumDisplayNameTemplate}"
+                ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
+                Label="Updated"
+                MediumMinWidth="136"
+                ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
+                SelectedValue="{Binding SelectedDateRange}" />
 
               <ui:Button
+                Margin="8,0,0,0"
                 Command="{Binding ResetFiltersCommand}"
-                Content="Clear filters"
-                Style="{StaticResource SecondaryTextButtonStyle}"
-                Visibility="{Binding HasAnyItems, Converter={converters:BooleanToVisibilityConverter}}" />
+                Icon="{ui:SymbolIcon FilterDismiss16}"
+                Style="{StaticResource IconOnlyButtonStyle}"
+                ToolTip="Clear filters" />
             </StackPanel>
-          </molecules:EmptyState>
-        </shells:CollectionShell.EmptyContent>
+          </molecules:SearchToolbar.LeadingContent>
 
-        <shells:CollectionShell.TableContent>
-          <Grid>
-            <atoms:Table
-              layout:ListViewMultiSelectBehavior.AfterSyncCommand="{Binding ToggleSelectionCommand}"
-              layout:ListViewMultiSelectBehavior.IsEnabled="True"
-              ItemContainerStyle="{StaticResource SelectableTableItemStyle}"
-              ItemsSource="{Binding Items}"
-              ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
-              SelectedItem="{Binding SelectedItem}">
-              <atoms:Table.Resources>
-                <DataTemplate x:Key="DurationCellTemplate">
-                  <molecules:DateRangeDisplay
-                    DateFormat="MMM yyyy"
-                    EndDate="{Binding EndDate}"
-                    OpenEndText="Present"
-                    Separator="&#x2013;"
-                    StartDate="{Binding StartDate}" />
-                </DataTemplate>
+          <molecules:SearchToolbar.CenterContent>
+            <StackPanel Orientation="Horizontal">
+              <molecules:AdaptivePicker
+                Margin="0,0,8,0"
+                Breakpoints="0;720;880"
+                ButtonToolTip="Sort by field"
+                ComboBoxMinWidth="144"
+                CompactMinWidth="144"
+                Icon="{ui:SymbolIcon ArrowSort16}"
+                ItemTemplate="{StaticResource EnumDisplayNameTemplate}"
+                ItemsSource="{markup:EnumBindingSource {x:Type queryingWorkExperiences:WorkExperienceSortField}}"
+                Label="Sort by"
+                MediumMinWidth="160"
+                ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
+                SelectedValue="{Binding SortField}" />
 
-                <molecules:OverflowActionBarItemCollection x:Key="WorkExperienceIndexRowActions">
-                  <molecules:OverflowActionBarItem
-                    Command="{Binding Data.ViewDetailsCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                    Icon="{ui:SymbolIcon Eye16}"
-                    Label="View Details" />
+              <ui:Button
+                Command="{Binding ToggleSortDirectionCommand}"
+                Icon="{Binding IsSortDescending, Converter={converters:SortDirectionIconConverter}}"
+                Style="{StaticResource IconOnlyButtonStyle}"
+                ToolTip="{Binding SortDirectionTooltip}" />
+            </StackPanel>
+          </molecules:SearchToolbar.CenterContent>
 
-                  <molecules:OverflowActionBarItem
-                    Command="{Binding Data.EditCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                    Icon="{ui:SymbolIcon Edit16}"
-                    Label="Edit"
-                    MinSizeClass="Medium" />
+          <molecules:SearchToolbar.TrailingContent>
+            <ui:Button
+              Command="{Binding RefreshCommand}"
+              Icon="{ui:SymbolIcon ArrowClockwise16}"
+              Style="{StaticResource IconOnlyButtonStyle}"
+              ToolTip="Refresh" />
+          </molecules:SearchToolbar.TrailingContent>
+        </molecules:SearchToolbar>
+      </shells:CollectionShell.HeaderContent>
 
-                  <molecules:OverflowActionBarItem
-                    Command="{Binding Data.DuplicateCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                    Icon="{ui:SymbolIcon SaveCopy24}"
-                    Label="Duplicate"
-                    MinSizeClass="Expanded" />
+      <shells:CollectionShell.EmptyContent>
+        <molecules:EmptyState Title="{Binding EmptyStateTitle}" Description="{Binding EmptyStateMessage}">
+          <molecules:EmptyState.Icon>
+            <ui:SymbolIcon FontSize="48" Symbol="Briefcase48" />
+          </molecules:EmptyState.Icon>
 
-                  <molecules:OverflowActionBarSeparator />
+          <StackPanel>
+            <ui:Button
+              Command="{Binding AddCommand}"
+              Content="Add Work Experience"
+              Icon="{ui:SymbolIcon Add24}"
+              Style="{StaticResource PrimaryTextButtonStyle}"
+              Visibility="{Binding HasAnyItems, Converter={converters:InverseBooleanToVisibilityConverter}}" />
 
-                  <molecules:OverflowActionBarItem
-                    Command="{Binding Data.DeleteCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
-                    Icon="{ui:SymbolIcon Delete16}"
-                    IsDestructive="True"
-                    Label="Move to Trash"
-                    MinSizeClass="Expanded" />
-                </molecules:OverflowActionBarItemCollection>
-              </atoms:Table.Resources>
+            <ui:Button
+              Command="{Binding ResetFiltersCommand}"
+              Content="Clear filters"
+              Style="{StaticResource SecondaryTextButtonStyle}"
+              Visibility="{Binding HasAnyItems, Converter={converters:BooleanToVisibilityConverter}}" />
+          </StackPanel>
+        </molecules:EmptyState>
+      </shells:CollectionShell.EmptyContent>
 
-              <atoms:Table.Style>
-                <Style TargetType="atoms:Table">
-                  <Style.Triggers>
-                    <DataTrigger Binding="{Binding HasSelection}" Value="True">
-                      <!--  Room for the floating SelectionActionBar  -->
-                      <Setter Property="Padding" Value="0,0,0,80" />
-                    </DataTrigger>
-                  </Style.Triggers>
-                </Style>
-              </atoms:Table.Style>
+      <shells:CollectionShell.TableContent>
+        <Grid>
+          <atoms:Table
+            layout:ListViewMultiSelectBehavior.AfterSyncCommand="{Binding ToggleSelectionCommand}"
+            layout:ListViewMultiSelectBehavior.IsEnabled="True"
+            ItemContainerStyle="{StaticResource SelectableTableItemStyle}"
+            ItemsSource="{Binding Items}"
+            ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
+            SelectedItem="{Binding SelectedItem}">
+            <atoms:Table.Resources>
+              <DataTemplate x:Key="DurationCellTemplate">
+                <molecules:DateRangeDisplay
+                  DateFormat="MMM yyyy"
+                  EndDate="{Binding EndDate}"
+                  OpenEndText="Present"
+                  Separator="&#x2013;"
+                  StartDate="{Binding StartDate}" />
+              </DataTemplate>
 
-              <!--  Bulk select checkbox  -->
-              <StaticResource ResourceKey="SelectionColumn" />
+              <molecules:OverflowActionBarItemCollection x:Key="WorkExperienceIndexRowActions">
+                <molecules:OverflowActionBarItem
+                  Command="{Binding Data.ViewDetailsCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                  Icon="{ui:SymbolIcon Eye16}"
+                  Label="View Details" />
 
-              <atoms:AdaptiveTableColumn Breakpoints="0;800;960">
-                <atoms:AdaptiveTableColumn.Compact>
-                  <atoms:TableTemplateColumn Width="*" Header="Company / Role">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
-                        <StackPanel VerticalAlignment="Center">
-                          <!--  Line 1: CompanyName  -->
-                          <TextBlock
-                            FontWeight="SemiBold"
-                            Text="{Binding CompanyName}"
-                            TextTrimming="CharacterEllipsis"
-                            ToolTip="{Binding CompanyName}" />
+                <molecules:OverflowActionBarItem
+                  Command="{Binding Data.EditCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                  Icon="{ui:SymbolIcon Edit16}"
+                  Label="Edit"
+                  MinSizeClass="Medium" />
 
-                          <!--  Line 2: PositionTitle (trims) + Duration (never trims)  -->
-                          <Grid ColumnDefinitions="*,Auto">
-                            <TextBlock
-                              FontSize="12"
-                              Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                              Text="{Binding PositionTitle, TargetNullValue='No position title'}"
-                              TextTrimming="CharacterEllipsis"
-                              ToolTip="{Binding PositionTitle}" />
+                <molecules:OverflowActionBarItem
+                  Command="{Binding Data.DuplicateCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                  Icon="{ui:SymbolIcon SaveCopy24}"
+                  Label="Duplicate"
+                  MinSizeClass="Expanded" />
 
-                            <molecules:DateRangeDisplay
-                              Grid.Column="1"
-                              Margin="8,0,0,0"
-                              DateFormat="MMM yyyy"
-                              EndDate="{Binding EndDate}"
-                              FontSize="12"
-                              Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                              OpenEndText="Present"
-                              Separator="&#x2013;"
-                              StartDate="{Binding StartDate}"
-                              Visibility="{Binding Duration, Converter={converters:NullToVisibilityConverter}}" />
-                          </Grid>
-                        </StackPanel>
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
-                </atoms:AdaptiveTableColumn.Compact>
+                <molecules:OverflowActionBarSeparator />
 
-                <atoms:AdaptiveTableColumn.Medium>
-                  <!--  Company + Position  -->
-                  <atoms:TableTemplateColumn Width="*" Header="Company / Position">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
-                        <StackPanel VerticalAlignment="Center">
-                          <TextBlock
-                            FontWeight="SemiBold"
-                            Text="{Binding CompanyName}"
-                            TextTrimming="CharacterEllipsis"
-                            ToolTip="{Binding CompanyName}" />
+                <molecules:OverflowActionBarItem
+                  Command="{Binding Data.DeleteCommand, Source={StaticResource WorkExperienceIndexPageProxy}}"
+                  Icon="{ui:SymbolIcon Delete16}"
+                  IsDestructive="True"
+                  Label="Move to Trash"
+                  MinSizeClass="Expanded" />
+              </molecules:OverflowActionBarItemCollection>
+            </atoms:Table.Resources>
 
-                          <TextBlock
-                            FontSize="12"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="{Binding PositionTitle}"
-                            TextTrimming="CharacterEllipsis"
-                            ToolTip="{Binding PositionTitle}" />
-                        </StackPanel>
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
+            <atoms:Table.Style>
+              <Style TargetType="atoms:Table">
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding HasSelection}" Value="True">
+                    <!--  Room for the floating SelectionActionBar  -->
+                    <Setter Property="Padding" Value="0,0,0,80" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </atoms:Table.Style>
 
-                  <!--  Duration  -->
-                  <atoms:TableTemplateColumn
-                    Width="*"
-                    MinWidth="160"
-                    CellTemplate="{StaticResource DurationCellTemplate}"
-                    Header="Duration" />
-                </atoms:AdaptiveTableColumn.Medium>
+            <!--  Bulk select checkbox  -->
+            <StaticResource ResourceKey="SelectionColumn" />
 
-                <atoms:AdaptiveTableColumn.Expanded>
-                  <!--  Company  -->
-                  <atoms:TableTemplateColumn Width="*" Header="Company">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
+            <atoms:AdaptiveTableColumn Breakpoints="0;800;960">
+              <atoms:AdaptiveTableColumn.Compact>
+                <atoms:TableTemplateColumn Width="*" Header="Company / Role">
+                  <atoms:TableTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <StackPanel VerticalAlignment="Center">
+                        <!--  Line 1: CompanyName  -->
                         <TextBlock
+                          FontWeight="SemiBold"
                           Text="{Binding CompanyName}"
                           TextTrimming="CharacterEllipsis"
                           ToolTip="{Binding CompanyName}" />
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
 
-                  <!--  Position  -->
-                  <atoms:TableTemplateColumn Width="*" Header="Position">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
+                        <!--  Line 2: PositionTitle (trims) + Duration (never trims)  -->
+                        <Grid ColumnDefinitions="*,Auto">
+                          <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{Binding PositionTitle, TargetNullValue='No position title'}"
+                            TextTrimming="CharacterEllipsis"
+                            ToolTip="{Binding PositionTitle}" />
+
+                          <molecules:DateRangeDisplay
+                            Grid.Column="1"
+                            Margin="8,0,0,0"
+                            DateFormat="MMM yyyy"
+                            EndDate="{Binding EndDate}"
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            OpenEndText="Present"
+                            Separator="&#x2013;"
+                            StartDate="{Binding StartDate}"
+                            Visibility="{Binding Duration, Converter={converters:NullToVisibilityConverter}}" />
+                        </Grid>
+                      </StackPanel>
+                    </DataTemplate>
+                  </atoms:TableTemplateColumn.CellTemplate>
+                </atoms:TableTemplateColumn>
+              </atoms:AdaptiveTableColumn.Compact>
+
+              <atoms:AdaptiveTableColumn.Medium>
+                <!--  Company + Position  -->
+                <atoms:TableTemplateColumn Width="*" Header="Company / Position">
+                  <atoms:TableTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <StackPanel VerticalAlignment="Center">
                         <TextBlock
+                          FontWeight="SemiBold"
+                          Text="{Binding CompanyName}"
+                          TextTrimming="CharacterEllipsis"
+                          ToolTip="{Binding CompanyName}" />
+
+                        <TextBlock
+                          FontSize="12"
+                          Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                           Text="{Binding PositionTitle}"
                           TextTrimming="CharacterEllipsis"
                           ToolTip="{Binding PositionTitle}" />
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
+                      </StackPanel>
+                    </DataTemplate>
+                  </atoms:TableTemplateColumn.CellTemplate>
+                </atoms:TableTemplateColumn>
 
-                  <!--  Duration  -->
-                  <atoms:TableTemplateColumn
-                    Width="Auto"
-                    MinWidth="160"
-                    CellTemplate="{StaticResource DurationCellTemplate}"
-                    Header="Duration" />
-                </atoms:AdaptiveTableColumn.Expanded>
-              </atoms:AdaptiveTableColumn>
+                <!--  Duration  -->
+                <atoms:TableTemplateColumn
+                  Width="*"
+                  MinWidth="160"
+                  CellTemplate="{StaticResource DurationCellTemplate}"
+                  Header="Duration" />
+              </atoms:AdaptiveTableColumn.Medium>
 
-              <atoms:AdaptiveTableColumn Breakpoints="0;1120">
-                <atoms:AdaptiveTableColumn.Compact>
-                  <!--  Projects.Count + UpdatedAt  -->
-                  <atoms:TableTemplateColumn
-                    Width="Auto"
-                    MinWidth="176"
-                    Header="Usage / Updated">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
-                        <StackPanel VerticalAlignment="Center">
-                          <TextBlock
-                            FontSize="12"
-                            Text="{Binding Projects.Count, StringFormat='{}{0} projects'}"
-                            ToolTip="{Binding ProjectUsageText}" />
+              <atoms:AdaptiveTableColumn.Expanded>
+                <!--  Company  -->
+                <atoms:TableTemplateColumn Width="*" Header="Company">
+                  <atoms:TableTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <TextBlock
+                        Text="{Binding CompanyName}"
+                        TextTrimming="CharacterEllipsis"
+                        ToolTip="{Binding CompanyName}" />
+                    </DataTemplate>
+                  </atoms:TableTemplateColumn.CellTemplate>
+                </atoms:TableTemplateColumn>
 
-                          <atoms:RelativeDateTimeLabel
-                            Prefix="Updated"
-                            Style="{StaticResource CaptionRelativeDateTimeLabelStyle}"
-                            Value="{Binding UpdatedAt}" />
-                        </StackPanel>
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
-                </atoms:AdaptiveTableColumn.Compact>
+                <!--  Position  -->
+                <atoms:TableTemplateColumn Width="*" Header="Position">
+                  <atoms:TableTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <TextBlock
+                        Text="{Binding PositionTitle}"
+                        TextTrimming="CharacterEllipsis"
+                        ToolTip="{Binding PositionTitle}" />
+                    </DataTemplate>
+                  </atoms:TableTemplateColumn.CellTemplate>
+                </atoms:TableTemplateColumn>
 
-                <atoms:AdaptiveTableColumn.Medium>
-                  <!--  Projects.Count  -->
-                  <atoms:TableTemplateColumn
-                    Width="Auto"
-                    HorizontalContentAlignment="Center"
-                    Header="Projects">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
-                        <TextBlock Text="{Binding Projects.Count}" ToolTip="{Binding ProjectUsageText}" />
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
+                <!--  Duration  -->
+                <atoms:TableTemplateColumn
+                  Width="Auto"
+                  MinWidth="160"
+                  CellTemplate="{StaticResource DurationCellTemplate}"
+                  Header="Duration" />
+              </atoms:AdaptiveTableColumn.Expanded>
+            </atoms:AdaptiveTableColumn>
 
-                  <!--  UpdatedAt  -->
-                  <atoms:TableTemplateColumn
-                    Width="Auto"
-                    MinWidth="160"
-                    Header="Last updated">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
-                        <atoms:RelativeDateTimeLabel Value="{Binding UpdatedAt}" />
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
-                </atoms:AdaptiveTableColumn.Medium>
-              </atoms:AdaptiveTableColumn>
+            <atoms:AdaptiveTableColumn Breakpoints="0;1120">
+              <atoms:AdaptiveTableColumn.Compact>
+                <!--  Projects.Count + UpdatedAt  -->
+                <atoms:TableTemplateColumn
+                  Width="Auto"
+                  MinWidth="176"
+                  Header="Usage / Updated">
+                  <atoms:TableTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <StackPanel VerticalAlignment="Center">
+                        <TextBlock
+                          FontSize="12"
+                          Text="{Binding Projects.Count, StringFormat='{}{0} projects'}"
+                          ToolTip="{Binding ProjectUsageText}" />
 
-              <!--  Actions  -->
-              <atoms:TableTemplateColumn
-                Width="Auto"
-                Padding="8,0,16,0"
-                HorizontalContentAlignment="Center"
-                Header="Actions">
-                <atoms:TableTemplateColumn.CellTemplate>
-                  <DataTemplate>
-                    <molecules:OverflowActionBar
-                      Breakpoints="0;640;1280"
-                      CommandParameter="{Binding}"
-                      Items="{StaticResource WorkExperienceIndexRowActions}"
-                      OverflowButtonLabel="More"
-                      ReferenceWidth="{Binding ReferenceWidth, RelativeSource={RelativeSource AncestorType={x:Type atoms:Table}}}" />
-                  </DataTemplate>
-                </atoms:TableTemplateColumn.CellTemplate>
-              </atoms:TableTemplateColumn>
-            </atoms:Table>
+                        <atoms:RelativeDateTimeLabel
+                          Prefix="Updated"
+                          Style="{StaticResource CaptionRelativeDateTimeLabelStyle}"
+                          Value="{Binding UpdatedAt}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </atoms:TableTemplateColumn.CellTemplate>
+                </atoms:TableTemplateColumn>
+              </atoms:AdaptiveTableColumn.Compact>
 
-            <molecules:SelectionActionBar
-              MaxWidth="{StaticResource PageMaxWidthForm}"
-              Margin="16,0,16,16"
-              HorizontalAlignment="Stretch"
-              VerticalAlignment="Bottom"
-              ClearCommand="{Binding ClearSelectionCommand}"
-              ClearToolTip="Clear selection"
-              IsOpen="{Binding HasSelection}"
-              SelectedCount="{Binding SelectedCount}"
-              SummaryFormat="{}{0} selected">
-              <ui:Button
-                Command="{Binding DeleteSelectedCommand}"
-                Content="Move to Trash"
-                Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                Icon="{ui:SymbolIcon Delete16}"
-                Style="{StaticResource TertiaryTextButtonStyle}" />
-            </molecules:SelectionActionBar>
-          </Grid>
-        </shells:CollectionShell.TableContent>
+              <atoms:AdaptiveTableColumn.Medium>
+                <!--  Projects.Count  -->
+                <atoms:TableTemplateColumn
+                  Width="Auto"
+                  HorizontalContentAlignment="Center"
+                  Header="Projects">
+                  <atoms:TableTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Projects.Count}" ToolTip="{Binding ProjectUsageText}" />
+                    </DataTemplate>
+                  </atoms:TableTemplateColumn.CellTemplate>
+                </atoms:TableTemplateColumn>
 
-        <shells:CollectionShell.FooterContent>
-          <organisms:PaginationFooter
-            IsSecondaryTextVisible="{Binding IsFiltering}"
-            NextPageCommand="{Binding GoToNextPageCommand}"
-            NextPageToolTip="Next page"
-            PageIndicatorText="{Binding PageIndicator}"
-            PageSize="{Binding PageSize}"
-            PageSizeLabel="Show"
-            PageSizeOptions="{Binding PageSizeOptions}"
-            PreviousPageCommand="{Binding GoToPreviousPageCommand}"
-            PreviousPageToolTip="Previous page"
-            SecondaryText="{Binding TotalCount, StringFormat='({0} total)'}"
-            Text="{Binding ResultSummary}" />
-        </shells:CollectionShell.FooterContent>
-      </shells:CollectionShell>
+                <!--  UpdatedAt  -->
+                <atoms:TableTemplateColumn
+                  Width="Auto"
+                  MinWidth="160"
+                  Header="Last updated">
+                  <atoms:TableTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <atoms:RelativeDateTimeLabel Value="{Binding UpdatedAt}" />
+                    </DataTemplate>
+                  </atoms:TableTemplateColumn.CellTemplate>
+                </atoms:TableTemplateColumn>
+              </atoms:AdaptiveTableColumn.Medium>
+            </atoms:AdaptiveTableColumn>
 
-      <atoms:SplitView.PaneContent>
-        <shells:PanelShell
-          FooterPadding="24,8"
-          FooterVisibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}"
-          HeaderPadding="24,8"
-          IsElevated="{Binding IsPreviewOverlayMode}">
-          <shells:PanelShell.HeaderContent>
-            <organisms:PreviewPanelHeader
-              Title="Details"
-              CloseCommand="{Binding ClosePreviewPanelCommand}"
-              IsPinned="{Binding IsPreviewPanelPinned}"
-              PinCommand="{Binding TogglePreviewPanelPinCommand}"
-              PinVisibility="{Binding IsPreviewOverlayMode, Converter={converters:InverseBooleanToVisibilityConverter}}"
-              Style="{StaticResource PreviewPanelHeaderStyle}" />
-          </shells:PanelShell.HeaderContent>
+            <!--  Actions  -->
+            <atoms:TableTemplateColumn
+              Width="Auto"
+              Padding="8,0,16,0"
+              HorizontalContentAlignment="Center"
+              Header="Actions">
+              <atoms:TableTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <molecules:OverflowActionBar
+                    Breakpoints="0;640;1280"
+                    CommandParameter="{Binding}"
+                    Items="{StaticResource WorkExperienceIndexRowActions}"
+                    OverflowButtonLabel="More"
+                    ReferenceWidth="{Binding ReferenceWidth, RelativeSource={RelativeSource AncestorType={x:Type atoms:Table}}}" />
+                </DataTemplate>
+              </atoms:TableTemplateColumn.CellTemplate>
+            </atoms:TableTemplateColumn>
+          </atoms:Table>
 
-          <shells:PanelShell.BodyContent>
-            <Grid>
-              <!--  Empty state: panel is pinned but nothing selected yet  -->
-              <molecules:EmptyState
-                Margin="16"
-                Description="Select a row to preview its details"
-                Visibility="{Binding PreviewedItem, Converter={converters:InverseNullToVisibilityConverter}}">
-                <molecules:EmptyState.Icon>
-                  <ui:SymbolIcon FontSize="32" Symbol="DocumentSearch24" />
-                </molecules:EmptyState.Icon>
-              </molecules:EmptyState>
+          <molecules:SelectionActionBar
+            MaxWidth="{StaticResource PageMaxWidthForm}"
+            Margin="16,0,16,16"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Bottom"
+            ClearCommand="{Binding ClearSelectionCommand}"
+            ClearToolTip="Clear selection"
+            IsOpen="{Binding HasSelection}"
+            SelectedCount="{Binding SelectedCount}"
+            SummaryFormat="{}{0} selected">
+            <ui:Button
+              Command="{Binding DeleteSelectedCommand}"
+              Content="Move to Trash"
+              Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+              Icon="{ui:SymbolIcon Delete16}"
+              Style="{StaticResource TertiaryTextButtonStyle}" />
+          </molecules:SelectionActionBar>
+        </Grid>
+      </shells:CollectionShell.TableContent>
 
-              <!--  Content  -->
-              <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
-                <StackPanel Margin="24,16">
-                  <molecules:TitleBlock
-                    Title="{Binding PreviewedItem.CompanyName}"
-                    Subtitle="{Binding PreviewedItem.PositionTitle}"
-                    TitleFontSize="18"
-                    TitleFontWeight="SemiBold" />
+      <shells:CollectionShell.FooterContent>
+        <organisms:PaginationFooter
+          IsSecondaryTextVisible="{Binding IsFiltering}"
+          NextPageCommand="{Binding GoToNextPageCommand}"
+          NextPageToolTip="Next page"
+          PageIndicatorText="{Binding PageIndicator}"
+          PageSize="{Binding PageSize}"
+          PageSizeLabel="Show"
+          PageSizeOptions="{Binding PageSizeOptions}"
+          PreviousPageCommand="{Binding GoToPreviousPageCommand}"
+          PreviousPageToolTip="Previous page"
+          SecondaryText="{Binding TotalCount, StringFormat='({0} total)'}"
+          Text="{Binding ResultSummary}" />
+      </shells:CollectionShell.FooterContent>
+    </shells:CollectionShell>
 
-                  <!--  Duration  -->
-                  <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
-                    <molecules:DateRangeDisplay
-                      VerticalAlignment="Center"
-                      DateFormat="MMM yyyy"
-                      EndDate="{Binding PreviewedItem.EndDate}"
-                      FontSize="12"
-                      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                      Icon="{ui:SymbolIcon CalendarLtr12}"
-                      OpenEndText="Present"
-                      Separator="&#x2013;"
-                      StartDate="{Binding PreviewedItem.StartDate}" />
+    <!--  Optional preview pane (inline or overlay)  -->
+    <shells:SplitScaffoldShell.PaneContent>
+      <shells:PanelShell
+        FooterPadding="24,8"
+        FooterVisibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}"
+        HeaderPadding="24,8"
+        IsElevated="{Binding IsPreviewOverlayMode}">
+        <shells:PanelShell.HeaderContent>
+          <organisms:PreviewPanelHeader
+            Title="Details"
+            CloseCommand="{Binding ClosePreviewPanelCommand}"
+            IsPinned="{Binding IsPreviewPanelPinned}"
+            PinCommand="{Binding TogglePreviewPanelPinCommand}"
+            PinVisibility="{Binding IsPreviewOverlayMode, Converter={converters:InverseBooleanToVisibilityConverter}}"
+            Style="{StaticResource PreviewPanelHeaderStyle}" />
+        </shells:PanelShell.HeaderContent>
 
-                    <TextBlock
-                      Margin="4,0"
-                      VerticalAlignment="Center"
-                      FontSize="12"
-                      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                      Text="•" />
+        <shells:PanelShell.BodyContent>
+          <Grid>
+            <!--  Empty state: panel is pinned but nothing selected yet  -->
+            <molecules:EmptyState
+              Margin="16"
+              Description="Select a row to preview its details"
+              Visibility="{Binding PreviewedItem, Converter={converters:InverseNullToVisibilityConverter}}">
+              <molecules:EmptyState.Icon>
+                <ui:SymbolIcon FontSize="32" Symbol="DocumentSearch24" />
+              </molecules:EmptyState.Icon>
+            </molecules:EmptyState>
 
-                    <atoms:DateSpanLabel
-                      VerticalAlignment="Center"
-                      EndDate="{Binding PreviewedItem.EndDate}"
-                      FontSize="12"
-                      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                      StartDate="{Binding PreviewedItem.StartDate}" />
-                  </StackPanel>
+            <!--  Content  -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
+              <StackPanel Margin="24,16">
+                <molecules:TitleBlock
+                  Title="{Binding PreviewedItem.CompanyName}"
+                  Subtitle="{Binding PreviewedItem.PositionTitle}"
+                  TitleFontSize="18"
+                  TitleFontWeight="SemiBold" />
 
-                  <atoms:Divider Margin="0,16" />
+                <!--  Duration  -->
+                <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                  <molecules:DateRangeDisplay
+                    VerticalAlignment="Center"
+                    DateFormat="MMM yyyy"
+                    EndDate="{Binding PreviewedItem.EndDate}"
+                    FontSize="12"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Icon="{ui:SymbolIcon CalendarLtr12}"
+                    OpenEndText="Present"
+                    Separator="&#x2013;"
+                    StartDate="{Binding PreviewedItem.StartDate}" />
 
-                  <!--  Description  -->
-                  <molecules:SectionBlock Title="Description" EmptyText="No description added.">
-                    <TextBlock
-                      LineHeight="20"
-                      Text="{Binding PreviewedItem.Description}"
-                      TextWrapping="Wrap"
-                      Visibility="{Binding PreviewedItem.Description, Converter={converters:NullToVisibilityConverter}}" />
-                  </molecules:SectionBlock>
+                  <TextBlock
+                    Margin="4,0"
+                    VerticalAlignment="Center"
+                    FontSize="12"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="•" />
 
-                  <atoms:Divider Margin="0,16" />
-
-                  <!--  Projects  -->
-                  <molecules:SectionBlock Title="Projects">
-                    <TextBlock Text="{Binding PreviewedItem.Projects.Count, StringFormat='{}{0} linked project(s)'}" />
-                  </molecules:SectionBlock>
+                  <atoms:DateSpanLabel
+                    VerticalAlignment="Center"
+                    EndDate="{Binding PreviewedItem.EndDate}"
+                    FontSize="12"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    StartDate="{Binding PreviewedItem.StartDate}" />
                 </StackPanel>
-              </ScrollViewer>
-            </Grid>
-          </shells:PanelShell.BodyContent>
 
-          <shells:PanelShell.FooterContent>
-            <molecules:ActionBar
-              CommandParameter="{Binding PreviewedItem}"
-              PrimaryCommand="{Binding EditCommand}"
-              PrimaryIcon="{ui:SymbolIcon Edit16}"
-              PrimaryText="Edit"
-              SecondaryCommand="{Binding DuplicateCommand}"
-              SecondaryIcon="{ui:SymbolIcon Copy16}"
-              SecondaryText="Duplicate"
-              TertiaryCommand="{Binding DeleteCommand}"
-              TertiaryForeground="{DynamicResource SystemFillColorCriticalBrush}"
-              TertiaryIcon="{ui:SymbolIcon Delete16}"
-              TertiaryToolTip="Move to trash" />
-          </shells:PanelShell.FooterContent>
-        </shells:PanelShell>
-      </atoms:SplitView.PaneContent>
-    </atoms:SplitView>
+                <atoms:Divider Margin="0,16" />
 
-    <!--  Row 2: Metrics widget - collapsed by default, doesn't push the card's top position  -->
-    <molecules:UpwardExpander
-      Grid.Row="2"
-      Margin="0,8,0,0"
-      ContentPadding="0"
-      CornerRadius="4,4,0,0"
-      Header="Work experience metrics"
-      Icon="{ui:SymbolIcon DataBarVertical24}"
-      IsExpanded="{Binding IsMetricsExpanded, Mode=TwoWay}">
-      <molecules:MetricGrid
-        ColumnsMaxWidth="{StaticResource PageMaxWidthTable}"
-        ColumnsMinWidth="640"
-        HeightBreakpoints="0;800"
-        ReferenceHeight="{Binding ActualHeight, ElementName=pageRoot}">
-        <molecules:MetricCard
-          Icon="{ui:SymbolIcon Clock16}"
-          Label="Total work experience duration"
-          Value="{Binding TotalDurationText}" />
+                <!--  Description  -->
+                <molecules:SectionBlock Title="Description" EmptyText="No description added.">
+                  <TextBlock
+                    LineHeight="20"
+                    Text="{Binding PreviewedItem.Description}"
+                    TextWrapping="Wrap"
+                    Visibility="{Binding PreviewedItem.Description, Converter={converters:NullToVisibilityConverter}}" />
+                </molecules:SectionBlock>
 
-        <molecules:MetricCard
-          Caption="{Binding CompanyCountText}"
-          Icon="{ui:SymbolIcon Building16}"
-          Label="Experiences by company"
-          Value="{Binding PositionCountText}" />
+                <atoms:Divider Margin="0,16" />
 
-        <molecules:MetricCard
-          Icon="{ui:SymbolIcon Delete16}"
-          Label="In trash"
-          Value="{Binding TrashBannerText}" />
-      </molecules:MetricGrid>
-    </molecules:UpwardExpander>
-  </Grid>
+                <!--  Projects  -->
+                <molecules:SectionBlock Title="Projects">
+                  <TextBlock Text="{Binding PreviewedItem.Projects.Count, StringFormat='{}{0} linked project(s)'}" />
+                </molecules:SectionBlock>
+              </StackPanel>
+            </ScrollViewer>
+          </Grid>
+        </shells:PanelShell.BodyContent>
+
+        <shells:PanelShell.FooterContent>
+          <molecules:ActionBar
+            CommandParameter="{Binding PreviewedItem}"
+            PrimaryCommand="{Binding EditCommand}"
+            PrimaryIcon="{ui:SymbolIcon Edit16}"
+            PrimaryText="Edit"
+            SecondaryCommand="{Binding DuplicateCommand}"
+            SecondaryIcon="{ui:SymbolIcon Copy16}"
+            SecondaryText="Duplicate"
+            TertiaryCommand="{Binding DeleteCommand}"
+            TertiaryForeground="{DynamicResource SystemFillColorCriticalBrush}"
+            TertiaryIcon="{ui:SymbolIcon Delete16}"
+            TertiaryToolTip="Move to trash" />
+        </shells:PanelShell.FooterContent>
+      </shells:PanelShell>
+    </shells:SplitScaffoldShell.PaneContent>
+
+    <!--  Metrics widget - collapsed by default, doesn't push the card's top position  -->
+    <shells:SplitScaffoldShell.FooterContent>
+      <molecules:UpwardExpander
+        ContentPadding="0"
+        CornerRadius="4,4,0,0"
+        Header="Work experience metrics"
+        Icon="{ui:SymbolIcon DataBarVertical24}"
+        IsExpanded="{Binding IsMetricsExpanded, Mode=TwoWay}">
+        <molecules:MetricGrid
+          ColumnsMaxWidth="{StaticResource PageMaxWidthTable}"
+          ColumnsMinWidth="640"
+          HeightBreakpoints="0;800"
+          ReferenceHeight="{Binding ActualHeight, ElementName=pageRoot}">
+          <molecules:MetricCard
+            Icon="{ui:SymbolIcon Clock16}"
+            Label="Total work experience duration"
+            Value="{Binding TotalDurationText}" />
+
+          <molecules:MetricCard
+            Caption="{Binding CompanyCountText}"
+            Icon="{ui:SymbolIcon Building16}"
+            Label="Experiences by company"
+            Value="{Binding PositionCountText}" />
+
+          <molecules:MetricCard
+            Icon="{ui:SymbolIcon Delete16}"
+            Label="In trash"
+            Value="{Binding TrashBannerText}" />
+        </molecules:MetricGrid>
+      </molecules:UpwardExpander>
+    </shells:SplitScaffoldShell.FooterContent>
+  </shells:SplitScaffoldShell>
 </UserControl>

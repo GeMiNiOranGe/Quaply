@@ -32,139 +32,102 @@
     <markup:BindingProxy x:Key="ProfileRecoveryPageProxy" Data="{Binding}" />
   </UserControl.Resources>
 
-  <Grid MaxWidth="{StaticResource PageMaxWidthTable}" Margin="24,16">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="*" />
-    </Grid.RowDefinitions>
+  <shells:SplitScaffoldShell
+    MaxWidth="{StaticResource PageMaxWidthTable}"
+    IsPaneEmpty="{Binding IsPreviewEmpty}"
+    IsPaneOpen="{Binding IsPreviewPanelOpen}"
+    IsPaneOverlay="{Binding IsPreviewOverlayMode, Mode=OneWayToSource}"
+    IsPanePinned="{Binding IsPreviewPanelPinned}"
+    OverlayBreakpoint="{StaticResource PreviewOverlayBreakpoint}"
+    OverlayPaneLength="{StaticResource PreviewOverlayWidth}">
+    <shells:SplitScaffoldShell.HeaderContent>
+      <organisms:PageHeaderSection
+        Title="Deleted Profiles"
+        BreadcrumbItemCommand="{Binding NavigateToBreadcrumbCommand}"
+        BreadcrumbItemTemplate="{StaticResource BreadcrumbItemTemplate}"
+        BreadcrumbItemsSource="{Binding Breadcrumbs}"
+        GoBackCommand="{Binding GoBackCommand}"
+        GoBackToolTip="Back"
+        GoForwardCommand="{Binding GoForwardCommand}"
+        GoForwardToolTip="Forward"
+        Subtitle="View deleted profiles and restore them to your Resume anytime." />
+    </shells:SplitScaffoldShell.HeaderContent>
 
-    <!--  Navigation and Page Header  -->
-    <organisms:PageHeaderSection
-      Title="Deleted Profiles"
-      Grid.Row="0"
-      Margin="0,0,0,24"
-      BreadcrumbItemCommand="{Binding NavigateToBreadcrumbCommand}"
-      BreadcrumbItemTemplate="{StaticResource BreadcrumbItemTemplate}"
-      BreadcrumbItemsSource="{Binding Breadcrumbs}"
-      GoBackCommand="{Binding GoBackCommand}"
-      GoBackToolTip="Back"
-      GoForwardCommand="{Binding GoForwardCommand}"
-      GoForwardToolTip="Forward"
-      Subtitle="View deleted profiles and restore them to your Resume anytime." />
+    <shells:CollectionShell
+      x:Name="collectionShell"
+      FooterPadding="24,8"
+      HasItems="{Binding HasVisibleItems}"
+      ViewMode="Table">
+      <shells:CollectionShell.HeaderContent>
+        <molecules:SearchToolbar
+          x:Name="searchToolbar"
+          IsSearching="{Binding IsSearching}"
+          ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
+          SearchPlaceholderText="Search by name or email..."
+          SearchText="{Binding SearchText}">
+          <molecules:SearchToolbar.LeadingContent>
+            <StackPanel Orientation="Horizontal">
+              <molecules:AdaptivePicker
+                Breakpoints="0;720;880"
+                ButtonToolTip="Filter by deleted date"
+                CompactMinWidth="120"
+                ExpandedTemplate="{StaticResource AdaptivePickerLabeledSegmentedButtonTemplate}"
+                Icon="{ui:SymbolIcon Filter16}"
+                ItemTemplate="{StaticResource EnumDisplayNameTemplate}"
+                ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
+                Label="Deleted"
+                MediumMinWidth="136"
+                ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
+                SelectedValue="{Binding SelectedDateRange}" />
 
-    <!--  Row 1: list + optional preview pane (inline or overlay)  -->
-    <atoms:SplitView
-      x:Name="splitView"
-      Grid.Row="1"
-      IsLightDismissEnabled="True"
-      IsPaneEmpty="{Binding IsPreviewEmpty}"
-      IsPaneOpen="{Binding IsPreviewPanelOpen}"
-      IsPaneOverlay="{Binding IsPreviewOverlayMode, Mode=OneWayToSource}"
-      IsPanePinned="{Binding IsPreviewPanelPinned}"
-      MaxPaneLength="480"
-      MinContentLength="560"
-      MinPaneLength="360"
-      OverlayBreakpoint="{StaticResource PreviewOverlayBreakpoint}"
-      OverlayPaneLength="{StaticResource PreviewOverlayWidth}"
-      PanePlacement="Right">
-      <shells:CollectionShell
-        x:Name="collectionShell"
-        FooterPadding="24,8"
-        HasItems="{Binding HasVisibleItems}"
-        ViewMode="Table">
-        <shells:CollectionShell.HeaderContent>
-          <molecules:SearchToolbar
-            x:Name="searchToolbar"
-            IsSearching="{Binding IsSearching}"
-            ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
-            SearchPlaceholderText="Search by name or email..."
-            SearchText="{Binding SearchText}">
-            <molecules:SearchToolbar.LeadingContent>
-              <StackPanel Orientation="Horizontal">
-                <molecules:AdaptivePicker
-                  Breakpoints="0;720;880"
-                  ButtonToolTip="Filter by deleted date"
-                  CompactMinWidth="120"
-                  ExpandedTemplate="{StaticResource AdaptivePickerLabeledSegmentedButtonTemplate}"
-                  Icon="{ui:SymbolIcon Filter16}"
-                  ItemTemplate="{StaticResource EnumDisplayNameTemplate}"
-                  ItemsSource="{markup:EnumBindingSource {x:Type queryingBase:RelativeDateRange}}"
-                  Label="Deleted"
-                  MediumMinWidth="136"
-                  ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
-                  SelectedValue="{Binding SelectedDateRange}" />
+              <ui:Button
+                Margin="8,0,0,0"
+                Command="{Binding ResetFiltersCommand}"
+                Icon="{ui:SymbolIcon FilterDismiss16}"
+                Style="{StaticResource IconOnlyButtonStyle}"
+                ToolTip="Clear filters" />
+            </StackPanel>
+          </molecules:SearchToolbar.LeadingContent>
 
-                <ui:Button
-                  Margin="8,0,0,0"
-                  Command="{Binding ResetFiltersCommand}"
-                  Icon="{ui:SymbolIcon FilterDismiss16}"
-                  Style="{StaticResource IconOnlyButtonStyle}"
-                  ToolTip="Clear filters" />
-              </StackPanel>
-            </molecules:SearchToolbar.LeadingContent>
+          <molecules:SearchToolbar.CenterContent>
+            <StackPanel Orientation="Horizontal">
+              <molecules:AdaptivePicker
+                Margin="0,0,8,0"
+                Breakpoints="0;720;880"
+                ButtonToolTip="Sort by field"
+                ComboBoxMinWidth="144"
+                CompactMinWidth="144"
+                Icon="{ui:SymbolIcon ArrowSort16}"
+                ItemTemplate="{StaticResource EnumDisplayNameTemplate}"
+                ItemsSource="{markup:EnumBindingSource {x:Type queryingProfiles:DeletedProfileSortField}}"
+                Label="Sort by"
+                MediumMinWidth="160"
+                ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
+                SelectedValue="{Binding SortField}" />
 
-            <molecules:SearchToolbar.CenterContent>
-              <StackPanel Orientation="Horizontal">
-                <molecules:AdaptivePicker
-                  Margin="0,0,8,0"
-                  Breakpoints="0;720;880"
-                  ButtonToolTip="Sort by field"
-                  ComboBoxMinWidth="144"
-                  CompactMinWidth="144"
-                  Icon="{ui:SymbolIcon ArrowSort16}"
-                  ItemTemplate="{StaticResource EnumDisplayNameTemplate}"
-                  ItemsSource="{markup:EnumBindingSource {x:Type queryingProfiles:DeletedProfileSortField}}"
-                  Label="Sort by"
-                  MediumMinWidth="160"
-                  ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}"
-                  SelectedValue="{Binding SortField}" />
+              <ui:Button
+                Command="{Binding ToggleSortDirectionCommand}"
+                Icon="{Binding IsSortDescending, Converter={converters:SortDirectionIconConverter}}"
+                Style="{StaticResource IconOnlyButtonStyle}"
+                ToolTip="{Binding SortDirectionTooltip}" />
+            </StackPanel>
+          </molecules:SearchToolbar.CenterContent>
 
-                <ui:Button
-                  Command="{Binding ToggleSortDirectionCommand}"
-                  Icon="{Binding IsSortDescending, Converter={converters:SortDirectionIconConverter}}"
-                  Style="{StaticResource IconOnlyButtonStyle}"
-                  ToolTip="{Binding SortDirectionTooltip}" />
-              </StackPanel>
-            </molecules:SearchToolbar.CenterContent>
+          <molecules:SearchToolbar.TrailingContent>
+            <atoms:AdaptiveContent
+              Breakpoints="0;720"
+              Content="{Binding}"
+              ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}">
+              <atoms:AdaptiveContent.Medium>
+                <DataTemplate>
+                  <StackPanel Orientation="Horizontal">
+                    <ui:Button
+                      Margin="0,0,8,0"
+                      Command="{Binding RefreshCommand}"
+                      Icon="{ui:SymbolIcon ArrowClockwise16}"
+                      Style="{StaticResource IconOnlyButtonStyle}"
+                      ToolTip="Refresh" />
 
-            <molecules:SearchToolbar.TrailingContent>
-              <atoms:AdaptiveContent
-                Breakpoints="0;720"
-                Content="{Binding}"
-                ReferenceWidth="{Binding AvailableContentWidth, ElementName=searchToolbar}">
-                <atoms:AdaptiveContent.Medium>
-                  <DataTemplate>
-                    <StackPanel Orientation="Horizontal">
-                      <ui:Button
-                        Margin="0,0,8,0"
-                        Command="{Binding RefreshCommand}"
-                        Icon="{ui:SymbolIcon ArrowClockwise16}"
-                        Style="{StaticResource IconOnlyButtonStyle}"
-                        ToolTip="Refresh" />
-
-                      <ui:Button
-                        layout:ContextMenuBehavior.OpenOnClick="True"
-                        Icon="{ui:SymbolIcon MoreVertical16}"
-                        Style="{StaticResource IconOnlyButtonStyle}"
-                        ToolTip="More">
-                        <ui:Button.ContextMenu>
-                          <ContextMenu Placement="Bottom">
-                            <!--  Destructive action: buried behind an extra click on purpose  -->
-                            <MenuItem
-                              Command="{Binding Data.EmptyCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
-                              Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                              Header="Empty Trash"
-                              Icon="{ui:SymbolIcon Delete16}"
-                              IsEnabled="{Binding Data.HasAnyItems, Source={StaticResource ProfileRecoveryPageProxy}}" />
-                          </ContextMenu>
-                        </ui:Button.ContextMenu>
-                      </ui:Button>
-                    </StackPanel>
-                  </DataTemplate>
-                </atoms:AdaptiveContent.Medium>
-
-                <atoms:AdaptiveContent.Compact>
-                  <DataTemplate>
                     <ui:Button
                       layout:ContextMenuBehavior.OpenOnClick="True"
                       Icon="{ui:SymbolIcon MoreVertical16}"
@@ -172,14 +135,7 @@
                       ToolTip="More">
                       <ui:Button.ContextMenu>
                         <ContextMenu Placement="Bottom">
-                          <MenuItem
-                            Command="{Binding Data.RefreshCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
-                            Header="Refresh"
-                            Icon="{ui:SymbolIcon ArrowClockwise16}" />
-
-                          <Separator />
-
-                          <!--  Destructive action: last, apart from the safe ones  -->
+                          <!--  Destructive action: buried behind an extra click on purpose  -->
                           <MenuItem
                             Command="{Binding Data.EmptyCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
                             Foreground="{DynamicResource SystemFillColorCriticalBrush}"
@@ -189,325 +145,355 @@
                         </ContextMenu>
                       </ui:Button.ContextMenu>
                     </ui:Button>
-                  </DataTemplate>
-                </atoms:AdaptiveContent.Compact>
-              </atoms:AdaptiveContent>
-            </molecules:SearchToolbar.TrailingContent>
-          </molecules:SearchToolbar>
-        </shells:CollectionShell.HeaderContent>
+                  </StackPanel>
+                </DataTemplate>
+              </atoms:AdaptiveContent.Medium>
 
-        <shells:CollectionShell.EmptyContent>
-          <molecules:EmptyState Title="{Binding EmptyStateTitle}" Description="{Binding EmptyStateMessage}">
-            <molecules:EmptyState.Icon>
-              <ui:SymbolIcon FontSize="48" Symbol="Delete48" />
-            </molecules:EmptyState.Icon>
+              <atoms:AdaptiveContent.Compact>
+                <DataTemplate>
+                  <ui:Button
+                    layout:ContextMenuBehavior.OpenOnClick="True"
+                    Icon="{ui:SymbolIcon MoreVertical16}"
+                    Style="{StaticResource IconOnlyButtonStyle}"
+                    ToolTip="More">
+                    <ui:Button.ContextMenu>
+                      <ContextMenu Placement="Bottom">
+                        <MenuItem
+                          Command="{Binding Data.RefreshCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
+                          Header="Refresh"
+                          Icon="{ui:SymbolIcon ArrowClockwise16}" />
 
-            <ui:Button
-              Command="{Binding ResetFiltersCommand}"
-              Content="Clear filters"
-              Style="{StaticResource SecondaryTextButtonStyle}"
-              Visibility="{Binding HasAnyItems, Converter={converters:BooleanToVisibilityConverter}}" />
-          </molecules:EmptyState>
-        </shells:CollectionShell.EmptyContent>
+                        <Separator />
 
-        <shells:CollectionShell.TableContent>
-          <Grid>
-            <atoms:Table
-              layout:ListViewMultiSelectBehavior.AfterSyncCommand="{Binding ToggleSelectionCommand}"
-              layout:ListViewMultiSelectBehavior.IsEnabled="True"
-              ItemContainerStyle="{StaticResource SelectableTableItemStyle}"
-              ItemsSource="{Binding Items}"
-              ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
-              SelectedItem="{Binding SelectedItem}">
-              <atoms:Table.Resources>
-                <molecules:OverflowActionBarItemCollection x:Key="ProfileRecoveryRowActions">
-                  <molecules:OverflowActionBarItem
-                    Command="{Binding Data.ViewDetailsCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
-                    Icon="{ui:SymbolIcon Eye16}"
-                    Label="View Details" />
+                        <!--  Destructive action: last, apart from the safe ones  -->
+                        <MenuItem
+                          Command="{Binding Data.EmptyCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
+                          Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                          Header="Empty Trash"
+                          Icon="{ui:SymbolIcon Delete16}"
+                          IsEnabled="{Binding Data.HasAnyItems, Source={StaticResource ProfileRecoveryPageProxy}}" />
+                      </ContextMenu>
+                    </ui:Button.ContextMenu>
+                  </ui:Button>
+                </DataTemplate>
+              </atoms:AdaptiveContent.Compact>
+            </atoms:AdaptiveContent>
+          </molecules:SearchToolbar.TrailingContent>
+        </molecules:SearchToolbar>
+      </shells:CollectionShell.HeaderContent>
 
-                  <molecules:OverflowActionBarItem
-                    Command="{Binding Data.RestoreCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
-                    Icon="{ui:SymbolIcon ArrowUndo16}"
-                    Label="Restore"
-                    MinSizeClass="Medium" />
+      <shells:CollectionShell.EmptyContent>
+        <molecules:EmptyState Title="{Binding EmptyStateTitle}" Description="{Binding EmptyStateMessage}">
+          <molecules:EmptyState.Icon>
+            <ui:SymbolIcon FontSize="48" Symbol="Delete48" />
+          </molecules:EmptyState.Icon>
 
-                  <molecules:OverflowActionBarItem
-                    Command="{Binding Data.PurgeCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
-                    Icon="{ui:SymbolIcon Delete16}"
-                    IsDestructive="True"
-                    Label="Delete Permanently"
-                    MinSizeClass="Medium" />
-                </molecules:OverflowActionBarItemCollection>
-              </atoms:Table.Resources>
+          <ui:Button
+            Command="{Binding ResetFiltersCommand}"
+            Content="Clear filters"
+            Style="{StaticResource SecondaryTextButtonStyle}"
+            Visibility="{Binding HasAnyItems, Converter={converters:BooleanToVisibilityConverter}}" />
+        </molecules:EmptyState>
+      </shells:CollectionShell.EmptyContent>
 
-              <atoms:Table.Style>
-                <Style TargetType="atoms:Table">
-                  <Style.Triggers>
-                    <DataTrigger Binding="{Binding HasSelection}" Value="True">
-                      <!--  Room for the floating SelectionActionBar  -->
-                      <Setter Property="Padding" Value="0,0,0,80" />
-                    </DataTrigger>
-                  </Style.Triggers>
-                </Style>
-              </atoms:Table.Style>
+      <shells:CollectionShell.TableContent>
+        <Grid>
+          <atoms:Table
+            layout:ListViewMultiSelectBehavior.AfterSyncCommand="{Binding ToggleSelectionCommand}"
+            layout:ListViewMultiSelectBehavior.IsEnabled="True"
+            ItemContainerStyle="{StaticResource SelectableTableItemStyle}"
+            ItemsSource="{Binding Items}"
+            ReferenceWidth="{Binding ActualWidth, ElementName=collectionShell}"
+            SelectedItem="{Binding SelectedItem}">
+            <atoms:Table.Resources>
+              <molecules:OverflowActionBarItemCollection x:Key="ProfileRecoveryRowActions">
+                <molecules:OverflowActionBarItem
+                  Command="{Binding Data.ViewDetailsCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
+                  Icon="{ui:SymbolIcon Eye16}"
+                  Label="View Details" />
 
-              <!--  Bulk select checkbox  -->
-              <StaticResource ResourceKey="SelectionColumn" />
+                <molecules:OverflowActionBarItem
+                  Command="{Binding Data.RestoreCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
+                  Icon="{ui:SymbolIcon ArrowUndo16}"
+                  Label="Restore"
+                  MinSizeClass="Medium" />
 
-              <atoms:AdaptiveTableColumn Breakpoints="0;800">
-                <atoms:AdaptiveTableColumn.Compact>
-                  <!--  Full Name + Email  -->
-                  <atoms:TableTemplateColumn Width="*" Header="Name / Email">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
-                        <StackPanel VerticalAlignment="Center">
-                          <TextBlock
-                            FontWeight="SemiBold"
-                            Text="{Binding FullName}"
-                            TextTrimming="CharacterEllipsis"
-                            ToolTip="{Binding FullName}" />
+                <molecules:OverflowActionBarItem
+                  Command="{Binding Data.PurgeCommand, Source={StaticResource ProfileRecoveryPageProxy}}"
+                  Icon="{ui:SymbolIcon Delete16}"
+                  IsDestructive="True"
+                  Label="Delete Permanently"
+                  MinSizeClass="Medium" />
+              </molecules:OverflowActionBarItemCollection>
+            </atoms:Table.Resources>
 
-                          <TextBlock
-                            FontSize="12"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="{Binding Email}"
-                            TextTrimming="CharacterEllipsis"
-                            ToolTip="{Binding Email}" />
-                        </StackPanel>
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
-                </atoms:AdaptiveTableColumn.Compact>
+            <atoms:Table.Style>
+              <Style TargetType="atoms:Table">
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding HasSelection}" Value="True">
+                    <!--  Room for the floating SelectionActionBar  -->
+                    <Setter Property="Padding" Value="0,0,0,80" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </atoms:Table.Style>
 
-                <atoms:AdaptiveTableColumn.Medium>
-                  <!--  Full Name  -->
-                  <atoms:TableTemplateColumn Width="*" Header="Full Name">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
+            <!--  Bulk select checkbox  -->
+            <StaticResource ResourceKey="SelectionColumn" />
+
+            <atoms:AdaptiveTableColumn Breakpoints="0;800">
+              <atoms:AdaptiveTableColumn.Compact>
+                <!--  Full Name + Email  -->
+                <atoms:TableTemplateColumn Width="*" Header="Name / Email">
+                  <atoms:TableTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <StackPanel VerticalAlignment="Center">
                         <TextBlock
+                          FontWeight="SemiBold"
                           Text="{Binding FullName}"
                           TextTrimming="CharacterEllipsis"
                           ToolTip="{Binding FullName}" />
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
 
-                  <!--  Email  -->
-                  <atoms:TableTemplateColumn Width="*" Header="Email">
-                    <atoms:TableTemplateColumn.CellTemplate>
-                      <DataTemplate>
                         <TextBlock
-                          Text="{Binding Email, TargetNullValue='—'}"
+                          FontSize="12"
+                          Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                          Text="{Binding Email}"
                           TextTrimming="CharacterEllipsis"
                           ToolTip="{Binding Email}" />
-                      </DataTemplate>
-                    </atoms:TableTemplateColumn.CellTemplate>
-                  </atoms:TableTemplateColumn>
-                </atoms:AdaptiveTableColumn.Medium>
-              </atoms:AdaptiveTableColumn>
+                      </StackPanel>
+                    </DataTemplate>
+                  </atoms:TableTemplateColumn.CellTemplate>
+                </atoms:TableTemplateColumn>
+              </atoms:AdaptiveTableColumn.Compact>
 
-              <!--  DeletedAt  -->
-              <atoms:TableTemplateColumn
-                Width="*"
-                MinWidth="160"
-                Header="Date deleted">
-                <atoms:TableTemplateColumn.CellTemplate>
-                  <DataTemplate>
-                    <atoms:RelativeDateTimeLabel Value="{Binding DeletedAt}" />
-                  </DataTemplate>
-                </atoms:TableTemplateColumn.CellTemplate>
-              </atoms:TableTemplateColumn>
+              <atoms:AdaptiveTableColumn.Medium>
+                <!--  Full Name  -->
+                <atoms:TableTemplateColumn Width="*" Header="Full Name">
+                  <atoms:TableTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <TextBlock
+                        Text="{Binding FullName}"
+                        TextTrimming="CharacterEllipsis"
+                        ToolTip="{Binding FullName}" />
+                    </DataTemplate>
+                  </atoms:TableTemplateColumn.CellTemplate>
+                </atoms:TableTemplateColumn>
 
-              <!--  Actions  -->
-              <atoms:TableTemplateColumn
-                Width="Auto"
-                Padding="8,0,16,0"
-                HorizontalContentAlignment="Center"
-                Header="Actions">
-                <atoms:TableTemplateColumn.CellTemplate>
-                  <DataTemplate>
-                    <molecules:OverflowActionBar
-                      Breakpoints="0;640;1280"
-                      CommandParameter="{Binding}"
-                      Items="{StaticResource ProfileRecoveryRowActions}"
-                      OverflowButtonLabel="More"
-                      ReferenceWidth="{Binding ReferenceWidth, RelativeSource={RelativeSource AncestorType={x:Type atoms:Table}}}" />
-                  </DataTemplate>
-                </atoms:TableTemplateColumn.CellTemplate>
-              </atoms:TableTemplateColumn>
-            </atoms:Table>
+                <!--  Email  -->
+                <atoms:TableTemplateColumn Width="*" Header="Email">
+                  <atoms:TableTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <TextBlock
+                        Text="{Binding Email, TargetNullValue='—'}"
+                        TextTrimming="CharacterEllipsis"
+                        ToolTip="{Binding Email}" />
+                    </DataTemplate>
+                  </atoms:TableTemplateColumn.CellTemplate>
+                </atoms:TableTemplateColumn>
+              </atoms:AdaptiveTableColumn.Medium>
+            </atoms:AdaptiveTableColumn>
 
-            <molecules:SelectionActionBar
-              MaxWidth="{StaticResource PageMaxWidthForm}"
-              Margin="16,0,16,16"
-              HorizontalAlignment="Stretch"
-              VerticalAlignment="Bottom"
-              ClearCommand="{Binding ClearSelectionCommand}"
-              ClearToolTip="Clear selection"
-              IsOpen="{Binding HasSelection}"
-              SelectedCount="{Binding SelectedCount}"
-              SummaryFormat="{}{0} selected">
-              <StackPanel Orientation="Horizontal">
-                <ui:Button
-                  Margin="0,0,8,0"
-                  Command="{Binding RestoreSelectedCommand}"
-                  Content="Restore"
-                  Icon="{ui:SymbolIcon ArrowUndo16}"
-                  Style="{StaticResource TertiaryTextButtonStyle}" />
+            <!--  DeletedAt  -->
+            <atoms:TableTemplateColumn
+              Width="*"
+              MinWidth="160"
+              Header="Date deleted">
+              <atoms:TableTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <atoms:RelativeDateTimeLabel Value="{Binding DeletedAt}" />
+                </DataTemplate>
+              </atoms:TableTemplateColumn.CellTemplate>
+            </atoms:TableTemplateColumn>
 
-                <ui:Button
-                  Command="{Binding PurgeSelectedCommand}"
-                  Content="Delete Permanently"
-                  Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                  Icon="{ui:SymbolIcon Delete16}"
-                  Style="{StaticResource TertiaryTextButtonStyle}" />
+            <!--  Actions  -->
+            <atoms:TableTemplateColumn
+              Width="Auto"
+              Padding="8,0,16,0"
+              HorizontalContentAlignment="Center"
+              Header="Actions">
+              <atoms:TableTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <molecules:OverflowActionBar
+                    Breakpoints="0;640;1280"
+                    CommandParameter="{Binding}"
+                    Items="{StaticResource ProfileRecoveryRowActions}"
+                    OverflowButtonLabel="More"
+                    ReferenceWidth="{Binding ReferenceWidth, RelativeSource={RelativeSource AncestorType={x:Type atoms:Table}}}" />
+                </DataTemplate>
+              </atoms:TableTemplateColumn.CellTemplate>
+            </atoms:TableTemplateColumn>
+          </atoms:Table>
+
+          <molecules:SelectionActionBar
+            MaxWidth="{StaticResource PageMaxWidthForm}"
+            Margin="16,0,16,16"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Bottom"
+            ClearCommand="{Binding ClearSelectionCommand}"
+            ClearToolTip="Clear selection"
+            IsOpen="{Binding HasSelection}"
+            SelectedCount="{Binding SelectedCount}"
+            SummaryFormat="{}{0} selected">
+            <StackPanel Orientation="Horizontal">
+              <ui:Button
+                Margin="0,0,8,0"
+                Command="{Binding RestoreSelectedCommand}"
+                Content="Restore"
+                Icon="{ui:SymbolIcon ArrowUndo16}"
+                Style="{StaticResource TertiaryTextButtonStyle}" />
+
+              <ui:Button
+                Command="{Binding PurgeSelectedCommand}"
+                Content="Delete Permanently"
+                Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                Icon="{ui:SymbolIcon Delete16}"
+                Style="{StaticResource TertiaryTextButtonStyle}" />
+            </StackPanel>
+          </molecules:SelectionActionBar>
+        </Grid>
+      </shells:CollectionShell.TableContent>
+
+      <shells:CollectionShell.FooterContent>
+        <organisms:PaginationFooter
+          IsSecondaryTextVisible="{Binding IsFiltering}"
+          NextPageCommand="{Binding GoToNextPageCommand}"
+          NextPageToolTip="Next page"
+          PageIndicatorText="{Binding PageIndicator}"
+          PageSize="{Binding PageSize}"
+          PageSizeLabel="Show"
+          PageSizeOptions="{Binding PageSizeOptions}"
+          PreviousPageCommand="{Binding GoToPreviousPageCommand}"
+          PreviousPageToolTip="Previous page"
+          SecondaryText="{Binding TotalCount, StringFormat='({0} in trash)'}"
+          Text="{Binding ResultSummary}" />
+      </shells:CollectionShell.FooterContent>
+    </shells:CollectionShell>
+
+    <!--  Optional preview pane (inline or overlay)  -->
+    <shells:SplitScaffoldShell.PaneContent>
+      <shells:PanelShell
+        FooterPadding="24,8"
+        FooterVisibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}"
+        HeaderPadding="24,8"
+        IsElevated="{Binding IsPreviewOverlayMode}">
+        <shells:PanelShell.HeaderContent>
+          <organisms:PreviewPanelHeader
+            Title="Details"
+            CloseCommand="{Binding ClosePreviewPanelCommand}"
+            IsPinned="{Binding IsPreviewPanelPinned}"
+            PinCommand="{Binding TogglePreviewPanelPinCommand}"
+            PinVisibility="{Binding IsPreviewOverlayMode, Converter={converters:InverseBooleanToVisibilityConverter}}"
+            Style="{StaticResource PreviewPanelHeaderStyle}" />
+        </shells:PanelShell.HeaderContent>
+
+        <shells:PanelShell.BodyContent>
+          <Grid>
+            <!--  Empty state: panel is pinned but nothing selected yet  -->
+            <molecules:EmptyState
+              Margin="16"
+              Description="Select a row to preview its details"
+              Visibility="{Binding PreviewedItem, Converter={converters:InverseNullToVisibilityConverter}}">
+              <molecules:EmptyState.Icon>
+                <ui:SymbolIcon FontSize="32" Symbol="DocumentSearch24" />
+              </molecules:EmptyState.Icon>
+            </molecules:EmptyState>
+
+            <!--  Content  -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
+              <StackPanel Margin="24,16" Grid.IsSharedSizeScope="True">
+                <molecules:TitleBlock
+                  Title="{Binding PreviewedItem.FullName}"
+                  Subtitle="{Binding PreviewedItem.Email}"
+                  SubtitlePlaceholder="No email added."
+                  TitleFontSize="18"
+                  TitleFontWeight="SemiBold" />
+
+                <atoms:Divider Margin="0,16" />
+
+                <!--  Usage: helps decide restore vs. delete permanently  -->
+                <molecules:SectionBlock Title="Usage">
+                  <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon
+                      Margin="0,0,6,0"
+                      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                      Symbol="Document24" />
+
+                    <TextBlock VerticalAlignment="Center" Text="{Binding PreviewedItem.ResumeUsageText}" />
+                  </StackPanel>
+                </molecules:SectionBlock>
+
+                <atoms:Divider Margin="0,16" />
+
+                <!--  Contact & links  -->
+                <molecules:SectionBlock Title="Contact &amp; links" EmptyText="No contact details added.">
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Phone"
+                    Visibility="{Binding PreviewedItem.PhoneNumber, Converter={converters:NullToVisibilityConverter}}"
+                    Value="{Binding PreviewedItem.PhoneNumber}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="LinkedIn"
+                    Visibility="{Binding PreviewedItem.LinkedInUsername, Converter={converters:NullToVisibilityConverter}}"
+                    Value="{Binding PreviewedItem.LinkedInUsername}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="GitHub"
+                    Visibility="{Binding PreviewedItem.GitHubUsername, Converter={converters:NullToVisibilityConverter}}"
+                    Value="{Binding PreviewedItem.GitHubUsername}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Portfolio"
+                    Visibility="{Binding PreviewedItem.PortfolioUrl, Converter={converters:NullToVisibilityConverter}}"
+                    Value="{Binding PreviewedItem.PortfolioUrl}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Date of birth"
+                    Visibility="{Binding PreviewedItem.DateOfBirth, Converter={converters:NullToVisibilityConverter}}"
+                    Value="{Binding PreviewedItem.DateOfBirth, StringFormat='{}{0:dd MMM yyyy}'}" />
+                </molecules:SectionBlock>
+
+                <atoms:Divider Margin="0,16" />
+
+                <!--  Timeline  -->
+                <molecules:SectionBlock Title="Timeline">
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Created"
+                    Value="{Binding PreviewedItem.CreatedAt, Converter={converters:RelativeDateTimeConverter}}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Last updated"
+                    Value="{Binding PreviewedItem.UpdatedAt, Converter={converters:RelativeDateTimeConverter}}" />
+
+                  <molecules:LabeledValue
+                    Margin="0,0,0,8"
+                    Label="Deleted"
+                    Value="{Binding PreviewedItem.DeletedAt, Converter={converters:RelativeDateTimeConverter}}" />
+                </molecules:SectionBlock>
               </StackPanel>
-            </molecules:SelectionActionBar>
+            </ScrollViewer>
           </Grid>
-        </shells:CollectionShell.TableContent>
+        </shells:PanelShell.BodyContent>
 
-        <shells:CollectionShell.FooterContent>
-          <organisms:PaginationFooter
-            IsSecondaryTextVisible="{Binding IsFiltering}"
-            NextPageCommand="{Binding GoToNextPageCommand}"
-            NextPageToolTip="Next page"
-            PageIndicatorText="{Binding PageIndicator}"
-            PageSize="{Binding PageSize}"
-            PageSizeLabel="Show"
-            PageSizeOptions="{Binding PageSizeOptions}"
-            PreviousPageCommand="{Binding GoToPreviousPageCommand}"
-            PreviousPageToolTip="Previous page"
-            SecondaryText="{Binding TotalCount, StringFormat='({0} in trash)'}"
-            Text="{Binding ResultSummary}" />
-        </shells:CollectionShell.FooterContent>
-      </shells:CollectionShell>
-
-      <atoms:SplitView.PaneContent>
-        <shells:PanelShell
-          FooterPadding="24,8"
-          FooterVisibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}"
-          HeaderPadding="24,8"
-          IsElevated="{Binding IsPreviewOverlayMode}">
-          <shells:PanelShell.HeaderContent>
-            <organisms:PreviewPanelHeader
-              Title="Details"
-              CloseCommand="{Binding ClosePreviewPanelCommand}"
-              IsPinned="{Binding IsPreviewPanelPinned}"
-              PinCommand="{Binding TogglePreviewPanelPinCommand}"
-              PinVisibility="{Binding IsPreviewOverlayMode, Converter={converters:InverseBooleanToVisibilityConverter}}"
-              Style="{StaticResource PreviewPanelHeaderStyle}" />
-          </shells:PanelShell.HeaderContent>
-
-          <shells:PanelShell.BodyContent>
-            <Grid>
-              <!--  Empty state: panel is pinned but nothing selected yet  -->
-              <molecules:EmptyState
-                Margin="16"
-                Description="Select a row to preview its details"
-                Visibility="{Binding PreviewedItem, Converter={converters:InverseNullToVisibilityConverter}}">
-                <molecules:EmptyState.Icon>
-                  <ui:SymbolIcon FontSize="32" Symbol="DocumentSearch24" />
-                </molecules:EmptyState.Icon>
-              </molecules:EmptyState>
-
-              <!--  Content  -->
-              <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding PreviewedItem, Converter={converters:NullToVisibilityConverter}}">
-                <StackPanel Margin="24,16" Grid.IsSharedSizeScope="True">
-                  <molecules:TitleBlock
-                    Title="{Binding PreviewedItem.FullName}"
-                    Subtitle="{Binding PreviewedItem.Email}"
-                    SubtitlePlaceholder="No email added."
-                    TitleFontSize="18"
-                    TitleFontWeight="SemiBold" />
-
-                  <atoms:Divider Margin="0,16" />
-
-                  <!--  Usage: helps decide restore vs. delete permanently  -->
-                  <molecules:SectionBlock Title="Usage">
-                    <StackPanel Orientation="Horizontal">
-                      <ui:SymbolIcon
-                        Margin="0,0,6,0"
-                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                        Symbol="Document24" />
-
-                      <TextBlock VerticalAlignment="Center" Text="{Binding PreviewedItem.ResumeUsageText}" />
-                    </StackPanel>
-                  </molecules:SectionBlock>
-
-                  <atoms:Divider Margin="0,16" />
-
-                  <!--  Contact & links  -->
-                  <molecules:SectionBlock Title="Contact &amp; links" EmptyText="No contact details added.">
-                    <molecules:LabeledValue
-                      Margin="0,0,0,8"
-                      Label="Phone"
-                      Visibility="{Binding PreviewedItem.PhoneNumber, Converter={converters:NullToVisibilityConverter}}"
-                      Value="{Binding PreviewedItem.PhoneNumber}" />
-
-                    <molecules:LabeledValue
-                      Margin="0,0,0,8"
-                      Label="LinkedIn"
-                      Visibility="{Binding PreviewedItem.LinkedInUsername, Converter={converters:NullToVisibilityConverter}}"
-                      Value="{Binding PreviewedItem.LinkedInUsername}" />
-
-                    <molecules:LabeledValue
-                      Margin="0,0,0,8"
-                      Label="GitHub"
-                      Visibility="{Binding PreviewedItem.GitHubUsername, Converter={converters:NullToVisibilityConverter}}"
-                      Value="{Binding PreviewedItem.GitHubUsername}" />
-
-                    <molecules:LabeledValue
-                      Margin="0,0,0,8"
-                      Label="Portfolio"
-                      Visibility="{Binding PreviewedItem.PortfolioUrl, Converter={converters:NullToVisibilityConverter}}"
-                      Value="{Binding PreviewedItem.PortfolioUrl}" />
-
-                    <molecules:LabeledValue
-                      Margin="0,0,0,8"
-                      Label="Date of birth"
-                      Visibility="{Binding PreviewedItem.DateOfBirth, Converter={converters:NullToVisibilityConverter}}"
-                      Value="{Binding PreviewedItem.DateOfBirth, StringFormat='{}{0:dd MMM yyyy}'}" />
-                  </molecules:SectionBlock>
-
-                  <atoms:Divider Margin="0,16" />
-
-                  <!--  Timeline  -->
-                  <molecules:SectionBlock Title="Timeline">
-                    <molecules:LabeledValue
-                      Margin="0,0,0,8"
-                      Label="Created"
-                      Value="{Binding PreviewedItem.CreatedAt, Converter={converters:RelativeDateTimeConverter}}" />
-
-                    <molecules:LabeledValue
-                      Margin="0,0,0,8"
-                      Label="Last updated"
-                      Value="{Binding PreviewedItem.UpdatedAt, Converter={converters:RelativeDateTimeConverter}}" />
-
-                    <molecules:LabeledValue
-                      Margin="0,0,0,8"
-                      Label="Deleted"
-                      Value="{Binding PreviewedItem.DeletedAt, Converter={converters:RelativeDateTimeConverter}}" />
-                  </molecules:SectionBlock>
-                </StackPanel>
-              </ScrollViewer>
-            </Grid>
-          </shells:PanelShell.BodyContent>
-
-          <shells:PanelShell.FooterContent>
-            <molecules:ActionBar
-              CommandParameter="{Binding PreviewedItem}"
-              PrimaryCommand="{Binding RestoreCommand}"
-              PrimaryIcon="{ui:SymbolIcon ArrowUndo16}"
-              PrimaryText="Restore"
-              SecondaryCommand="{Binding PurgeCommand}"
-              SecondaryForeground="{DynamicResource SystemFillColorCriticalBrush}"
-              SecondaryIcon="{ui:SymbolIcon Delete16}"
-              SecondaryText="Delete"
-              SecondaryToolTip="Delete permanently" />
-          </shells:PanelShell.FooterContent>
-        </shells:PanelShell>
-      </atoms:SplitView.PaneContent>
-    </atoms:SplitView>
-  </Grid>
+        <shells:PanelShell.FooterContent>
+          <molecules:ActionBar
+            CommandParameter="{Binding PreviewedItem}"
+            PrimaryCommand="{Binding RestoreCommand}"
+            PrimaryIcon="{ui:SymbolIcon ArrowUndo16}"
+            PrimaryText="Restore"
+            SecondaryCommand="{Binding PurgeCommand}"
+            SecondaryForeground="{DynamicResource SystemFillColorCriticalBrush}"
+            SecondaryIcon="{ui:SymbolIcon Delete16}"
+            SecondaryText="Delete"
+            SecondaryToolTip="Delete permanently" />
+        </shells:PanelShell.FooterContent>
+      </shells:PanelShell>
+    </shells:SplitScaffoldShell.PaneContent>
+  </shells:SplitScaffoldShell>
 </UserControl>
