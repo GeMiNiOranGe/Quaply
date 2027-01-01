@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
 using Quaply.Ui.Utilities;
 
 namespace Quaply.Ui.Views.Atoms;
@@ -27,7 +28,53 @@ namespace Quaply.Ui.Views.Atoms;
 /// /&gt;
 /// </code>
 /// </remarks>
-public class DateSpanLabel : Control
+[DependencyProperty<DateOnly?>(
+    "StartDate",
+    OnChanged = nameof(OnDisplayValueChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="StartDate"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the first date of the span. The default is
+        <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<DateOnly?>(
+    "EndDate",
+    OnChanged = nameof(OnDisplayValueChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="EndDate"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the last date of the span. The default is
+        <see langword="null"/>, which measures the span up to today.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "SpanText",
+    DefaultValue = "",
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="SpanText"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets the formatted elapsed time between <see cref="StartDate"/> and
+        <see cref="EndDate"/>. The default is <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+public partial class DateSpanLabel : Control
 {
     static DateSpanLabel()
     {
@@ -37,74 +84,9 @@ public class DateSpanLabel : Control
         );
     }
 
-    /// <summary>
-    /// Identifies the <see cref="StartDate"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty StartDateProperty =
-        DependencyProperty.Register(
-            nameof(StartDate),
-            typeof(DateOnly?),
-            typeof(DateSpanLabel),
-            new PropertyMetadata(null, OnDisplayValueChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="EndDate"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty EndDateProperty =
-        DependencyProperty.Register(
-            nameof(EndDate),
-            typeof(DateOnly?),
-            typeof(DateSpanLabel),
-            new PropertyMetadata(null, OnDisplayValueChanged)
-        );
-
-    private static readonly DependencyPropertyKey SpanTextPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(SpanText),
-            typeof(string),
-            typeof(DateSpanLabel),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="SpanText"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty SpanTextProperty =
-        SpanTextPropertyKey.DependencyProperty;
-
-    /// <summary>
-    /// Gets or sets the first date of the span. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public DateOnly? StartDate
+    private void OnDisplayValueChanged()
     {
-        get => (DateOnly?)GetValue(StartDateProperty);
-        set => SetValue(StartDateProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the last date of the span. The default is
-    /// <see langword="null"/>, which measures the span up to today.
-    /// </summary>
-    public DateOnly? EndDate
-    {
-        get => (DateOnly?)GetValue(EndDateProperty);
-        set => SetValue(EndDateProperty, value);
-    }
-
-    /// <summary>
-    /// Gets the formatted elapsed time between <see cref="StartDate"/> and
-    /// <see cref="EndDate"/>. The default is <see cref="string.Empty"/>.
-    /// </summary>
-    public string SpanText => (string)GetValue(SpanTextProperty);
-
-    private static void OnDisplayValueChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
-    {
-        DateSpanLabel control = (DateSpanLabel)d;
+        DateSpanLabel control = this;
 
         string text = control.StartDate is { } start
             ? DateSpanFormatter.Format(

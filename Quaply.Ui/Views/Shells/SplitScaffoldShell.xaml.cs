@@ -1,6 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
+using DependencyPropertyGenerator;
+using Quaply.Ui.Views.Atoms;
 
 namespace Quaply.Ui.Views.Shells;
 
@@ -47,7 +49,83 @@ namespace Quaply.Ui.Views.Shells;
 /// </code>
 /// </remarks>
 [ContentProperty(nameof(Content))]
-public class SplitScaffoldShell : Control
+// The content slot declarations.
+[DependencyProperty<object>(
+    "HeaderContent",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="HeaderContent"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the content shown above the main area. The default is
+        <see langword="null"/>, which takes no space.
+        </summary>
+        """
+)]
+[AddOwner<object, SplitView>(
+    "Content",
+    XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.ContentProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.Content\"/>"
+)]
+[AddOwner<object, SplitView>(
+    "PaneContent",
+    XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.PaneContentProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.PaneContent\"/>"
+)]
+[DependencyProperty<object>(
+    "FooterContent",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="FooterContent"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the content shown below the main area. The default is
+        <see langword="null"/>, which takes no space.
+        </summary>
+        """
+)]
+// Other properties.
+[AddOwner<bool, SplitView>(
+    "IsPaneEmpty",
+    XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneEmptyProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneEmpty\"/>"
+)]
+// Keep these separate: the nested SplitView writes IsPaneOpen and IsPanePinned
+// back to the shell (TwoWay), and computes IsPaneOverlay back to it
+// (OneWayToSource). AddOwner shares a property identifier, not values between
+// the two instances, and TemplateBinding only supports the shell-to-child flow.
+[DependencyProperty<bool>(
+    "IsPaneOpen",
+    DefaultBindingMode = DefaultBindingMode.TwoWay,
+    XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneOpenProperty\"/>",
+    PropertyXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneOpen\"/>"
+)]
+[DependencyProperty<bool>(
+    "IsPaneOverlay",
+    XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneOverlayProperty\"/>",
+    PropertyXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneOverlay\"/>"
+)]
+[DependencyProperty<bool>(
+    "IsPanePinned",
+    DefaultBindingMode = DefaultBindingMode.TwoWay,
+    XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPanePinnedProperty\"/>",
+    PropertyXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPanePinned\"/>"
+)]
+[AddOwner<double, SplitView>(
+    "OverlayBreakpoint",
+    XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.OverlayBreakpointProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.OverlayBreakpoint\"/>"
+)]
+[AddOwner<double, SplitView>(
+    "OverlayPaneLength",
+    XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.OverlayPaneLengthProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.OverlayPaneLength\"/>"
+)]
+public partial class SplitScaffoldShell : Control
 {
     static SplitScaffoldShell()
     {
@@ -55,222 +133,5 @@ public class SplitScaffoldShell : Control
             typeof(SplitScaffoldShell),
             new FrameworkPropertyMetadata(typeof(SplitScaffoldShell))
         );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="HeaderContent"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty HeaderContentProperty =
-        DependencyProperty.Register(
-            nameof(HeaderContent),
-            typeof(object),
-            typeof(SplitScaffoldShell),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Content"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ContentProperty =
-        DependencyProperty.Register(
-            nameof(Content),
-            typeof(object),
-            typeof(SplitScaffoldShell),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="PaneContent"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PaneContentProperty =
-        DependencyProperty.Register(
-            nameof(PaneContent),
-            typeof(object),
-            typeof(SplitScaffoldShell),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="FooterContent"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty FooterContentProperty =
-        DependencyProperty.Register(
-            nameof(FooterContent),
-            typeof(object),
-            typeof(SplitScaffoldShell),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsPaneOpen"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsPaneOpenProperty =
-        DependencyProperty.Register(
-            nameof(IsPaneOpen),
-            typeof(bool),
-            typeof(SplitScaffoldShell),
-            new FrameworkPropertyMetadata(
-                false,
-                FrameworkPropertyMetadataOptions.BindsTwoWayByDefault
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsPanePinned"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsPanePinnedProperty =
-        DependencyProperty.Register(
-            nameof(IsPanePinned),
-            typeof(bool),
-            typeof(SplitScaffoldShell),
-            new FrameworkPropertyMetadata(
-                false,
-                FrameworkPropertyMetadataOptions.BindsTwoWayByDefault
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsPaneEmpty"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsPaneEmptyProperty =
-        DependencyProperty.Register(
-            nameof(IsPaneEmpty),
-            typeof(bool),
-            typeof(SplitScaffoldShell),
-            new PropertyMetadata(false)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsPaneOverlay"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsPaneOverlayProperty =
-        DependencyProperty.Register(
-            nameof(IsPaneOverlay),
-            typeof(bool),
-            typeof(SplitScaffoldShell),
-            new PropertyMetadata(false)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="OverlayBreakpoint"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty OverlayBreakpointProperty =
-        DependencyProperty.Register(
-            nameof(OverlayBreakpoint),
-            typeof(double),
-            typeof(SplitScaffoldShell),
-            new PropertyMetadata(double.NaN)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="OverlayPaneLength"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty OverlayPaneLengthProperty =
-        DependencyProperty.Register(
-            nameof(OverlayPaneLength),
-            typeof(double),
-            typeof(SplitScaffoldShell),
-            new PropertyMetadata(double.NaN)
-        );
-
-    /// <summary>
-    /// Gets or sets the content shown above the main area. The default is
-    /// <see langword="null"/>, which takes no space.
-    /// </summary>
-    public object? HeaderContent
-    {
-        get => GetValue(HeaderContentProperty);
-        set => SetValue(HeaderContentProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the main content, shown next to the side pane. The default
-    /// is <see langword="null"/>.
-    /// </summary>
-    public object? Content
-    {
-        get => GetValue(ContentProperty);
-        set => SetValue(ContentProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the content of the side pane. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public object? PaneContent
-    {
-        get => GetValue(PaneContentProperty);
-        set => SetValue(PaneContentProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the content shown below the main area. The default is
-    /// <see langword="null"/>, which takes no space.
-    /// </summary>
-    public object? FooterContent
-    {
-        get => GetValue(FooterContentProperty);
-        set => SetValue(FooterContentProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the side pane is open. The default is
-    /// <see langword="false"/>.
-    /// </summary>
-    public bool IsPaneOpen
-    {
-        get => (bool)GetValue(IsPaneOpenProperty);
-        set => SetValue(IsPaneOpenProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the side pane stays open when it loses focus. The
-    /// default is <see langword="false"/>.
-    /// </summary>
-    public bool IsPanePinned
-    {
-        get => (bool)GetValue(IsPanePinnedProperty);
-        set => SetValue(IsPanePinnedProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the side pane has nothing to show. The default is
-    /// <see langword="false"/>.
-    /// </summary>
-    public bool IsPaneEmpty
-    {
-        get => (bool)GetValue(IsPaneEmptyProperty);
-        set => SetValue(IsPaneEmptyProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the side pane is drawn over the content instead of
-    /// beside it. The template reports this value. The default is
-    /// <see langword="false"/>.
-    /// </summary>
-    public bool IsPaneOverlay
-    {
-        get => (bool)GetValue(IsPaneOverlayProperty);
-        set => SetValue(IsPaneOverlayProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the shell width below which the side pane becomes an
-    /// overlay. The default style uses the preview overlay breakpoint.
-    /// </summary>
-    public double OverlayBreakpoint
-    {
-        get => (double)GetValue(OverlayBreakpointProperty);
-        set => SetValue(OverlayBreakpointProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the overlay side pane width. The default style uses the
-    /// preview overlay width.
-    /// </summary>
-    public double OverlayPaneLength
-    {
-        get => (double)GetValue(OverlayPaneLengthProperty);
-        set => SetValue(OverlayPaneLengthProperty, value);
     }
 }

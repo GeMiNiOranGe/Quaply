@@ -1,45 +1,40 @@
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.Views.Atoms.Primitives;
 
 /// <summary>
-/// A grid that lays out one cell per <see cref="TableColumn"/>. The header and
-/// every row use the same column list, so their widths always line up.
-/// Rebuilt only when <see cref="Columns"/> changes (a size-class change), never
-/// when a row is recycled.
+/// A grid that lays out one cell per <see cref="TableColumn"/>.
 /// </summary>
-internal abstract class TableRowBase : Grid
+///
+/// <remarks>
+/// <para>
+/// The header and every row use the same column list, so their widths always
+/// line up. The grid is rebuilt only when <see cref="Columns"/> changes (a
+/// size-class change), never when a row is recycled.
+/// </para>
+/// </remarks>
+[DependencyProperty<IReadOnlyList<TableColumn>>(
+    "Columns",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Columns"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the columns to lay out. The default is <see langword="null"/>.
+        </summary>
+        """
+)]
+internal abstract partial class TableRowBase : Grid
 {
-    /// <summary>
-    /// Identifies the <see cref="Columns"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ColumnsProperty =
-        DependencyProperty.Register(
-            nameof(Columns),
-            typeof(IReadOnlyList<TableColumn>),
-            typeof(TableRowBase),
-            new PropertyMetadata(null, OnColumnsChanged)
-        );
-
-    /// <summary>
-    /// Gets or sets the columns to lay out. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public IReadOnlyList<TableColumn>? Columns
-    {
-        get => (IReadOnlyList<TableColumn>?)GetValue(ColumnsProperty);
-        set => SetValue(ColumnsProperty, value);
-    }
-
     protected abstract UIElement CreateCell(TableColumn column);
 
-    private static void OnColumnsChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    partial void OnColumnsChanged()
     {
-        ((TableRowBase)d).Rebuild();
+        Rebuild();
     }
 
     private void Rebuild()

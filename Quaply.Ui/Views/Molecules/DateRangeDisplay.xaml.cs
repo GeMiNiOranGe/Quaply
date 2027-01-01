@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
 using Wpf.Ui.Controls;
 
 namespace Quaply.Ui.Views.Molecules;
@@ -32,7 +33,146 @@ namespace Quaply.Ui.Views.Molecules;
 /// /&gt;
 /// </code>
 /// </remarks>
-public class DateRangeDisplay : Control
+[DependencyProperty<IconElement>(
+    "Icon",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Icon"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the icon displayed. The default is <see langword="null"/>,
+        in which case the icon area is collapsed.
+        </summary>
+        """
+)]
+[DependencyProperty<DateOnly?>(
+    "StartDate",
+    OnChanged = nameof(OnDisplayValueChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="StartDate"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the first date of the range. The default is
+        <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<DateOnly?>(
+    "EndDate",
+    OnChanged = nameof(OnDisplayValueChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="EndDate"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the last date of the range. The default is
+        <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "DateFormat",
+    OnChanged = nameof(OnDisplayValueChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="DateFormat"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the format string used to display both dates. The default
+        is <see langword="null"/>, which uses the short date format of the
+        current culture.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "Separator",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Separator"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the text displayed between the two values. The default is
+        <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "OpenEndText",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="OpenEndText"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the text of the badge displayed when
+        <see cref="EndDate"/> is <see langword="null"/>. The default is
+        <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "StartText",
+    DefaultValue = "",
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="StartText"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets the formatted <see cref="StartDate"/>. The default is
+        <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "EndText",
+    DefaultValue = "",
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="EndText"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets the formatted <see cref="EndDate"/>. The default is
+        <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<bool>(
+    "IsOpenEnded",
+    DefaultValue = true,
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="IsOpenEnded"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets whether <see cref="EndDate"/> is <see langword="null"/>. The
+        default is <see langword="true"/>.
+        </summary>
+        """
+)]
+public partial class DateRangeDisplay : Control
 {
     static DateRangeDisplay()
     {
@@ -42,205 +182,10 @@ public class DateRangeDisplay : Control
         );
     }
 
-    /// <summary>
-    /// Identifies the <see cref="Icon"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IconProperty =
-        DependencyProperty.Register(
-            nameof(Icon),
-            typeof(IconElement),
-            typeof(DateRangeDisplay),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="StartDate"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty StartDateProperty =
-        DependencyProperty.Register(
-            nameof(StartDate),
-            typeof(DateOnly?),
-            typeof(DateRangeDisplay),
-            new PropertyMetadata(null, OnDisplayValueChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="EndDate"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty EndDateProperty =
-        DependencyProperty.Register(
-            nameof(EndDate),
-            typeof(DateOnly?),
-            typeof(DateRangeDisplay),
-            new PropertyMetadata(null, OnDisplayValueChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="DateFormat"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty DateFormatProperty =
-        DependencyProperty.Register(
-            nameof(DateFormat),
-            typeof(string),
-            typeof(DateRangeDisplay),
-            new PropertyMetadata(null, OnDisplayValueChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Separator"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty SeparatorProperty =
-        DependencyProperty.Register(
-            nameof(Separator),
-            typeof(string),
-            typeof(DateRangeDisplay),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="OpenEndText"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty OpenEndTextProperty =
-        DependencyProperty.Register(
-            nameof(OpenEndText),
-            typeof(string),
-            typeof(DateRangeDisplay),
-            new PropertyMetadata(string.Empty)
-        );
-
-    private static readonly DependencyPropertyKey StartTextPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(StartText),
-            typeof(string),
-            typeof(DateRangeDisplay),
-            new PropertyMetadata(string.Empty)
-        );
-
-    private static readonly DependencyPropertyKey EndTextPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(EndText),
-            typeof(string),
-            typeof(DateRangeDisplay),
-            new PropertyMetadata(string.Empty)
-        );
-
-    private static readonly DependencyPropertyKey IsOpenEndedPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(IsOpenEnded),
-            typeof(bool),
-            typeof(DateRangeDisplay),
-            new PropertyMetadata(true)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="StartText"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty StartTextProperty =
-        StartTextPropertyKey.DependencyProperty;
-
-    /// <summary>
-    /// Identifies the <see cref="EndText"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty EndTextProperty =
-        EndTextPropertyKey.DependencyProperty;
-
-    /// <summary>
-    /// Identifies the <see cref="IsOpenEnded"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsOpenEndedProperty =
-        IsOpenEndedPropertyKey.DependencyProperty;
-
-    /// <summary>
-    /// Gets or sets the icon displayed. The default is <see langword="null"/>,
-    /// in which case the icon area is collapsed.
-    /// </summary>
-    /// <remarks>
-    /// Usage in XAML: <c>Icon="{ui:SymbolIcon Briefcase24}"</c>. The control
-    /// applies its own size and foreground; set them on the icon only to override.
-    /// </remarks>
-    public IconElement? Icon
+    private void OnDisplayValueChanged()
     {
-        get => (IconElement?)GetValue(IconProperty);
-        set => SetValue(IconProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the first date of the range. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public DateOnly? StartDate
-    {
-        get => (DateOnly?)GetValue(StartDateProperty);
-        set => SetValue(StartDateProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the last date of the range. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public DateOnly? EndDate
-    {
-        get => (DateOnly?)GetValue(EndDateProperty);
-        set => SetValue(EndDateProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the format string used to display both dates. The default
-    /// is <see langword="null"/>, which uses the short date format of the
-    /// current culture
-    /// </summary>
-    public string? DateFormat
-    {
-        get => (string?)GetValue(DateFormatProperty);
-        set => SetValue(DateFormatProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the text displayed between the two values. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string Separator
-    {
-        get => (string)GetValue(SeparatorProperty);
-        set => SetValue(SeparatorProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the text of the badge displayed when
-    /// <see cref="EndDate"/> is <see langword="null"/>. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string OpenEndText
-    {
-        get => (string)GetValue(OpenEndTextProperty);
-        set => SetValue(OpenEndTextProperty, value);
-    }
-
-    /// <summary>
-    /// Gets the formatted <see cref="StartDate"/>. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string StartText => (string)GetValue(StartTextProperty);
-
-    /// <summary>
-    /// Gets the formatted <see cref="EndDate"/>. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string EndText => (string)GetValue(EndTextProperty);
-
-    /// <summary>
-    /// Gets whether <see cref="EndDate"/> is <see langword="null"/>. The
-    /// default is <see langword="true"/>.
-    /// </summary>
-    public bool IsOpenEnded => (bool)GetValue(IsOpenEndedProperty);
-
-    private static void OnDisplayValueChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
-    {
-        var control = (DateRangeDisplay)d;
-        var format = control.DateFormat;
+        DateRangeDisplay control = this;
+        string? format = control.DateFormat;
 
         control.SetValue(
             StartTextPropertyKey,
@@ -250,6 +195,9 @@ public class DateRangeDisplay : Control
         control.SetValue(IsOpenEndedPropertyKey, control.EndDate is null);
     }
 
-    private static string Format(DateOnly? value, string? format) =>
-        value?.ToString(format, CultureInfo.CurrentCulture) ?? string.Empty;
+    private static string Format(DateOnly? value, string? format)
+    {
+        return value?.ToString(format, CultureInfo.CurrentCulture)
+            ?? string.Empty;
+    }
 }

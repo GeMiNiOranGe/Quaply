@@ -2,6 +2,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.Views.Molecules;
 
@@ -40,7 +41,54 @@ namespace Quaply.Ui.Views.Molecules;
 /// &lt;/molecules:SectionBlock&gt;
 /// </code>
 /// </remarks>
-public class SectionBlock : ItemsControl
+[DependencyProperty<string>(
+    "Title",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Title"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the text displayed above the items. The default is
+        <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "EmptyText",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="EmptyText"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the text displayed instead of the items when the section
+        is empty. The default is <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<bool>(
+    "IsEmpty",
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="IsEmpty"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets whether the section is currently showing its empty state. The
+        default is <see langword="false"/>; the value is recomputed when the
+        control is initialized, when its items change and when the visibility
+        of an item changes.
+        </summary>
+        """
+)]
+public partial class SectionBlock : ItemsControl
 {
     private static readonly DependencyPropertyDescriptor VisibilityDescriptor =
         DependencyPropertyDescriptor.FromProperty(
@@ -57,70 +105,6 @@ public class SectionBlock : ItemsControl
             new FrameworkPropertyMetadata(typeof(SectionBlock))
         );
     }
-
-    /// <summary>
-    /// Identifies the <see cref="Title"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty TitleProperty =
-        DependencyProperty.Register(
-            nameof(Title),
-            typeof(string),
-            typeof(SectionBlock),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="EmptyText"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty EmptyTextProperty =
-        DependencyProperty.Register(
-            nameof(EmptyText),
-            typeof(string),
-            typeof(SectionBlock),
-            new PropertyMetadata(string.Empty)
-        );
-
-    private static readonly DependencyPropertyKey IsEmptyPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(IsEmpty),
-            typeof(bool),
-            typeof(SectionBlock),
-            new PropertyMetadata(false)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsEmpty"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsEmptyProperty =
-        IsEmptyPropertyKey.DependencyProperty;
-
-    /// <summary>
-    /// Gets or sets the text displayed above the items. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string Title
-    {
-        get => (string)GetValue(TitleProperty);
-        set => SetValue(TitleProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the text displayed instead of the items when the section
-    /// is empty. The default is <see cref="string.Empty"/>.
-    /// </summary>
-    public string EmptyText
-    {
-        get => (string)GetValue(EmptyTextProperty);
-        set => SetValue(EmptyTextProperty, value);
-    }
-
-    /// <summary>
-    /// Gets whether the section is currently showing its empty state. The
-    /// default is <see langword="false"/>; the value is recomputed when the
-    /// control is initialized, when its items change and when the visibility
-    /// of an item changes.
-    /// </summary>
-    public bool IsEmpty => (bool)GetValue(IsEmptyProperty);
 
     protected override void OnInitialized(EventArgs e)
     {

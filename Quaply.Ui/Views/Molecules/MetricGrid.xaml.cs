@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
 using Quaply.Ui.Converters;
 using Quaply.Ui.Foundations;
 
@@ -51,6 +52,11 @@ namespace Quaply.Ui.Views.Molecules;
 /// column count and the density.
 /// </para>
 /// <para>
+/// The hand-written <see cref="MetricCard.ReferenceLengthProperty"/> and
+/// <see cref="MetricCard.BreakpointsProperty"/> owners share their identifiers
+/// with <see cref="MetricCard"/>, so their defaults follow that control.
+/// </para>
+/// <para>
 /// The visual structure lives in the default
 /// <see cref="ControlTemplate"/> (Themes/Generic.xaml) and can be replaced by
 /// the consumer.
@@ -70,7 +76,132 @@ namespace Quaply.Ui.Views.Molecules;
 /// &lt;/molecules:MetricGrid&gt;
 /// </code>
 /// </remarks>
-public sealed class MetricGrid : ItemsControl
+[DependencyProperty<double>(
+    "ColumnsMinWidth",
+    DefaultValue = double.NaN,
+    OnChanged = nameof(OnColumnInputChanged),
+    Validate = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ColumnsMinWidth"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the grid width up to which the column count stays at
+        <see cref="MinColumns"/>. While this or <see cref="ColumnsMaxWidth"/>
+        is <see cref="double.NaN"/>, the column count does not follow the
+        width. The default is <see cref="double.NaN"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<double>(
+    "ColumnsMaxWidth",
+    DefaultValue = double.NaN,
+    OnChanged = nameof(OnColumnInputChanged),
+    Validate = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ColumnsMaxWidth"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the grid width at which the interpolation reaches
+        <see cref="MaxColumns"/>. Because the result is rounded, the count
+        reaches <see cref="MaxColumns"/> before this width, halfway between the
+        last two whole values. While this or <see cref="ColumnsMinWidth"/> is
+        <see cref="double.NaN"/>, the column count does not follow the width.
+        The default is <see cref="double.NaN"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<int>(
+    "MinColumns",
+    DefaultValue = 1,
+    OnChanged = nameof(OnColumnInputChanged),
+    Validate = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="MinColumns"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the column count at <see cref="ColumnsMinWidth"/> and
+        below, and while either column width is <see cref="double.NaN"/>. The
+        default is <c>1</c>.
+        </summary>
+        """
+)]
+[DependencyProperty<int>(
+    "MaxColumns",
+    DefaultValue = 3,
+    OnChanged = nameof(OnColumnInputChanged),
+    Validate = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="MaxColumns"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the column count at <see cref="ColumnsMaxWidth"/> and
+        above. The default is <c>3</c>.
+        </summary>
+        """
+)]
+[DependencyProperty<double>(
+    "ReferenceHeight",
+    DefaultValue = double.NaN,
+    Validate = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ReferenceHeight"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the height compared against
+        <see cref="HeightBreakpoints"/>. The default is
+        <see cref="double.NaN"/>, which assumes unlimited height.
+        </summary>
+        """
+)]
+[DependencyProperty<BreakpointSet>(
+    "HeightBreakpoints",
+    DefaultValueExpression = "global::Quaply.Ui.Foundations.BreakpointSet.Default",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="HeightBreakpoints"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the height thresholds that separate the size classes of
+        adaptive items, compared against <see cref="ReferenceHeight"/>. The
+        default is <see cref="BreakpointSet.Default"/>; <see langword="null"/>
+        also resolves to it.
+        </summary>
+        """
+)]
+[DependencyProperty<int>(
+    "ColumnCount",
+    DefaultValue = 1,
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ColumnCount"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets the column count currently in effect. The default is <c>1</c>,
+        until the column count is first computed.
+        </summary>
+        """
+)]
+public partial class MetricGrid : ItemsControl
 {
     // The smallest positive length: below any realistic Medium breakpoint, so
     // it resolves to Compact, yet still greater than zero, so the adaptive
@@ -83,6 +214,24 @@ public sealed class MetricGrid : ItemsControl
 
     private static readonly LinearInterpolationConverter Interpolation = new();
 
+    static MetricGrid()
+    {
+        DefaultStyleKeyProperty.OverrideMetadata(
+            typeof(MetricGrid),
+            new FrameworkPropertyMetadata(typeof(MetricGrid))
+        );
+    }
+
+    partial void OnReferenceHeightChanged()
+    {
+        UpdateLength();
+    }
+
+    partial void OnHeightBreakpointsChanged()
+    {
+        UpdateBreakpoints();
+    }
+
     // The grid publishes to its items by owning the cards' inherited
     // properties: values set here flow down the visual tree, including through
     // an ItemTemplate. They are private because they are not part of the
@@ -92,177 +241,6 @@ public sealed class MetricGrid : ItemsControl
 
     private static readonly DependencyProperty PublishedBreakpointsProperty =
         MetricCard.BreakpointsProperty.AddOwner(typeof(MetricGrid));
-
-    static MetricGrid()
-    {
-        DefaultStyleKeyProperty.OverrideMetadata(
-            typeof(MetricGrid),
-            new FrameworkPropertyMetadata(typeof(MetricGrid))
-        );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="ColumnsMinWidth"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ColumnsMinWidthProperty =
-        DependencyProperty.Register(
-            nameof(ColumnsMinWidth),
-            typeof(double),
-            typeof(MetricGrid),
-            new PropertyMetadata(double.NaN, OnColumnInputChanged),
-            IsValidOptionalLength
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="ColumnsMaxWidth"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ColumnsMaxWidthProperty =
-        DependencyProperty.Register(
-            nameof(ColumnsMaxWidth),
-            typeof(double),
-            typeof(MetricGrid),
-            new PropertyMetadata(double.NaN, OnColumnInputChanged),
-            IsValidOptionalLength
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="MinColumns"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty MinColumnsProperty =
-        DependencyProperty.Register(
-            nameof(MinColumns),
-            typeof(int),
-            typeof(MetricGrid),
-            new PropertyMetadata(1, OnColumnInputChanged),
-            IsValidColumnCount
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="MaxColumns"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty MaxColumnsProperty =
-        DependencyProperty.Register(
-            nameof(MaxColumns),
-            typeof(int),
-            typeof(MetricGrid),
-            new PropertyMetadata(3, OnColumnInputChanged),
-            IsValidColumnCount
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="ReferenceHeight"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ReferenceHeightProperty =
-        DependencyProperty.Register(
-            nameof(ReferenceHeight),
-            typeof(double),
-            typeof(MetricGrid),
-            new PropertyMetadata(double.NaN, OnReferenceHeightChanged),
-            IsValidReferenceHeight
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="HeightBreakpoints"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty HeightBreakpointsProperty =
-        DependencyProperty.Register(
-            nameof(HeightBreakpoints),
-            typeof(BreakpointSet),
-            typeof(MetricGrid),
-            new PropertyMetadata(
-                BreakpointSet.Default,
-                OnHeightBreakpointsChanged
-            )
-        );
-
-    private static readonly DependencyPropertyKey ColumnCountPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(ColumnCount),
-            typeof(int),
-            typeof(MetricGrid),
-            new PropertyMetadata(1)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="ColumnCount"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ColumnCountProperty =
-        ColumnCountPropertyKey.DependencyProperty;
-
-    /// <summary>
-    /// Gets or sets the grid width up to which the column count stays at
-    /// <see cref="MinColumns"/>. While this or <see cref="ColumnsMaxWidth"/>
-    /// is <see cref="double.NaN"/>, the column count does not follow the
-    /// width. The default is <see cref="double.NaN"/>.
-    /// </summary>
-    public double ColumnsMinWidth
-    {
-        get => (double)GetValue(ColumnsMinWidthProperty);
-        set => SetValue(ColumnsMinWidthProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the grid width at which the interpolation reaches
-    /// <see cref="MaxColumns"/>. Because the result is rounded, the count
-    /// reaches <see cref="MaxColumns"/> before this width, halfway between the
-    /// last two whole values. While this or <see cref="ColumnsMinWidth"/> is
-    /// <see cref="double.NaN"/>, the column count does not follow the width.
-    /// The default is <see cref="double.NaN"/>.
-    /// </summary>
-    public double ColumnsMaxWidth
-    {
-        get => (double)GetValue(ColumnsMaxWidthProperty);
-        set => SetValue(ColumnsMaxWidthProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the column count at <see cref="ColumnsMinWidth"/> and
-    /// below, and while either column width is <see cref="double.NaN"/>. The
-    /// default is <c>1</c>.
-    /// </summary>
-    public int MinColumns
-    {
-        get => (int)GetValue(MinColumnsProperty);
-        set => SetValue(MinColumnsProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the column count at <see cref="ColumnsMaxWidth"/> and
-    /// above. The default is <c>3</c>.
-    /// </summary>
-    public int MaxColumns
-    {
-        get => (int)GetValue(MaxColumnsProperty);
-        set => SetValue(MaxColumnsProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the height compared against
-    /// <see cref="HeightBreakpoints"/>. The default is
-    /// <see cref="double.NaN"/>, which assumes unlimited height.
-    /// </summary>
-    public double ReferenceHeight
-    {
-        get => (double)GetValue(ReferenceHeightProperty);
-        set => SetValue(ReferenceHeightProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the height thresholds that separate the size classes of
-    /// adaptive items, compared against <see cref="ReferenceHeight"/>. The
-    /// default is <c>"0;800"</c>; <see langword="null"/> also resolves to it.
-    /// </summary>
-    public BreakpointSet? HeightBreakpoints
-    {
-        get => (BreakpointSet?)GetValue(HeightBreakpointsProperty);
-        set => SetValue(HeightBreakpointsProperty, value);
-    }
-
-    /// <summary>
-    /// Gets the column count currently in effect. The default is <c>1</c>,
-    /// until the column count is first computed.
-    /// </summary>
-    public int ColumnCount => (int)GetValue(ColumnCountProperty);
 
     /// <inheritdoc />
     protected override void OnInitialized(EventArgs e)
@@ -287,49 +265,50 @@ public sealed class MetricGrid : ItemsControl
         }
     }
 
-    private static bool IsValidOptionalLength(object value)
+    private static partial bool IsColumnsMinWidthValid(double? value)
     {
-        return value is double length
-            && (
-                double.IsNaN(length) || (double.IsFinite(length) && length >= 1)
-            );
+        return value.HasValue && IsValidOptionalLength(value.Value);
     }
 
-    private static bool IsValidReferenceHeight(object value)
+    private static partial bool IsColumnsMaxWidthValid(double? value)
     {
-        return value is double height
-            && (
-                double.IsNaN(height) || (double.IsFinite(height) && height >= 0)
-            );
+        return value.HasValue && IsValidOptionalLength(value.Value);
     }
 
-    private static bool IsValidColumnCount(object value)
+    private static partial bool IsMinColumnsValid(int? value)
     {
-        return value is int count && count >= 1;
+        return value.HasValue && IsValidColumnCount(value.Value);
     }
 
-    private static void OnColumnInputChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    private static partial bool IsMaxColumnsValid(int? value)
     {
-        ((MetricGrid)d).UpdateColumns();
+        return value.HasValue && IsValidColumnCount(value.Value);
     }
 
-    private static void OnReferenceHeightChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    private static partial bool IsReferenceHeightValid(double? value)
     {
-        ((MetricGrid)d).UpdateLength();
+        if (!value.HasValue)
+        {
+            return false;
+        }
+
+        double height = value.Value;
+        return double.IsNaN(height) || (double.IsFinite(height) && height >= 0);
     }
 
-    private static void OnHeightBreakpointsChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    private static bool IsValidOptionalLength(double length)
     {
-        ((MetricGrid)d).UpdateBreakpoints();
+        return double.IsNaN(length) || (double.IsFinite(length) && length >= 1);
+    }
+
+    private static bool IsValidColumnCount(int count)
+    {
+        return count >= 1;
+    }
+
+    private void OnColumnInputChanged()
+    {
+        UpdateColumns();
     }
 
     private void UpdateBreakpoints()

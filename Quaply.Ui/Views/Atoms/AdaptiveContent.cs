@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
+using DependencyPropertyGenerator;
 using Quaply.Ui.Foundations;
 
 namespace Quaply.Ui.Views.Atoms;
@@ -55,66 +56,104 @@ namespace Quaply.Ui.Views.Atoms;
 /// &lt;/atoms:AdaptiveContent&gt;
 /// </code>
 /// </remarks>
-public sealed class AdaptiveContent : ContentPresenter
+[DependencyProperty<DataTemplate>(
+    "Compact",
+    OnChanged = nameof(OnInputChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Compact"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the template used for the <see cref="SizeClass.Compact"/>
+        size class. The default is <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<DataTemplate>(
+    "Medium",
+    OnChanged = nameof(OnInputChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Medium"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the template used for the <see cref="SizeClass.Medium"/>
+        size class. The default is <see langword="null"/>, which reuses
+        <see cref="Compact"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<DataTemplate>(
+    "Expanded",
+    OnChanged = nameof(OnInputChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Expanded"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the template used for the <see cref="SizeClass.Expanded"/>
+        size class. The default is <see langword="null"/>, which reuses
+        <see cref="Medium"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<double>(
+    "ReferenceWidth",
+    DefaultValue = double.NaN,
+    OnChanged = nameof(OnInputChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ReferenceWidth"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the width compared against <see cref="Breakpoints"/>. The
+        default is <see cref="double.NaN"/>, which measures the control itself.
+        </summary>
+        """
+)]
+[DependencyProperty<BreakpointSet>(
+    "Breakpoints",
+    DefaultValueExpression = "global::Quaply.Ui.Foundations.BreakpointSet.Default",
+    OnChanged = nameof(OnInputChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Breakpoints"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the width thresholds that separate the size classes. The
+        default is <see cref="BreakpointSet.Default"/>; <see langword="null"/>
+        also resolves to it.
+        </summary>
+        """
+)]
+[DependencyProperty<SizeClass>(
+    "SizeClass",
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="SizeClass"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets the size class currently in effect. The default is
+        <see cref="SizeClass.Compact"/>, until a width is known.
+        </summary>
+        """
+)]
+public partial class AdaptiveContent : ContentPresenter
 {
     private static readonly DataTemplate EmptyTemplate = CreateEmptyTemplate();
-
-    /// <summary>
-    /// Identifies the <see cref="Compact"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty CompactProperty = RegisterSlot(
-        nameof(Compact)
-    );
-
-    /// <summary>
-    /// Identifies the <see cref="Medium"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty MediumProperty = RegisterSlot(
-        nameof(Medium)
-    );
-
-    /// <summary>
-    /// Identifies the <see cref="Expanded"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ExpandedProperty = RegisterSlot(
-        nameof(Expanded)
-    );
-
-    /// <summary>
-    /// Identifies the <see cref="ReferenceWidth"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ReferenceWidthProperty =
-        DependencyProperty.Register(
-            nameof(ReferenceWidth),
-            typeof(double),
-            typeof(AdaptiveContent),
-            new PropertyMetadata(double.NaN, OnInputChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Breakpoints"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty BreakpointsProperty =
-        DependencyProperty.Register(
-            nameof(Breakpoints),
-            typeof(BreakpointSet),
-            typeof(AdaptiveContent),
-            new PropertyMetadata(BreakpointSet.Default, OnInputChanged)
-        );
-
-    private static readonly DependencyPropertyKey SizeClassPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(SizeClass),
-            typeof(SizeClass),
-            typeof(AdaptiveContent),
-            new PropertyMetadata(SizeClass.Compact)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="SizeClass"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty SizeClassProperty =
-        SizeClassPropertyKey.DependencyProperty;
 
     public AdaptiveContent()
     {
@@ -124,65 +163,6 @@ public sealed class AdaptiveContent : ContentPresenter
         SizeChanged += OnSizeChanged;
     }
 
-    /// <summary>
-    /// Gets or sets the template used for the <see cref="SizeClass.Compact"/>
-    /// size class. The default is <see langword="null"/>.
-    /// </summary>
-    public DataTemplate? Compact
-    {
-        get => (DataTemplate?)GetValue(CompactProperty);
-        set => SetValue(CompactProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the template used for the <see cref="SizeClass.Medium"/>
-    /// size class. The default is <see langword="null"/>, which reuses
-    /// <see cref="Compact"/>.
-    /// </summary>
-    public DataTemplate? Medium
-    {
-        get => (DataTemplate?)GetValue(MediumProperty);
-        set => SetValue(MediumProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the template used for the <see cref="SizeClass.Expanded"/>
-    /// size class. The default is <see langword="null"/>, which reuses
-    /// <see cref="Medium"/>.
-    /// </summary>
-    public DataTemplate? Expanded
-    {
-        get => (DataTemplate?)GetValue(ExpandedProperty);
-        set => SetValue(ExpandedProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the width compared against <see cref="Breakpoints"/>. The
-    /// default is <see cref="double.NaN"/>, which measures the control itself.
-    /// </summary>
-    public double ReferenceWidth
-    {
-        get => (double)GetValue(ReferenceWidthProperty);
-        set => SetValue(ReferenceWidthProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the width thresholds that separate the size classes. The
-    /// default is <see cref="BreakpointSet.Default"/>; <see langword="null"/>
-    /// also resolves to it.
-    /// </summary>
-    public BreakpointSet? Breakpoints
-    {
-        get => (BreakpointSet?)GetValue(BreakpointsProperty);
-        set => SetValue(BreakpointsProperty, value);
-    }
-
-    /// <summary>
-    /// Gets the size class currently in effect. The default is
-    /// <see cref="SizeClass.Compact"/>, until a width is known.
-    /// </summary>
-    public SizeClass SizeClass => (SizeClass)GetValue(SizeClassProperty);
-
     private static DataTemplate CreateEmptyTemplate()
     {
         return (DataTemplate)
@@ -191,20 +171,9 @@ public sealed class AdaptiveContent : ContentPresenter
             );
     }
 
-    private static DependencyProperty RegisterSlot(string name) =>
-        DependencyProperty.Register(
-            name,
-            typeof(DataTemplate),
-            typeof(AdaptiveContent),
-            new PropertyMetadata(null, OnInputChanged)
-        );
-
-    private static void OnInputChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    private void OnInputChanged()
     {
-        ((AdaptiveContent)d).Refresh();
+        Refresh();
     }
 
     private void OnSizeChanged(object sender, SizeChangedEventArgs e)

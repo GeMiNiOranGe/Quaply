@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
+using Quaply.Ui.Views.Molecules.Primitives;
 
 namespace Quaply.Ui.Views.Molecules;
 
@@ -32,7 +34,45 @@ namespace Quaply.Ui.Views.Molecules;
 /// /&gt;
 /// </code>
 /// </remarks>
-public class LabeledComboBox : Control
+[AddOwner<bool, LabeledContent>(
+    "IsOutlined",
+    XmlDocumentation = "<inheritdoc cref=\"LabeledContent.IsOutlinedProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"LabeledContent.IsOutlined\"/>"
+)]
+[AddOwner<string, LabeledContent>(
+    "Label",
+    XmlDocumentation = "<inheritdoc cref=\"LabeledContent.LabelProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"LabeledContent.Label\"/>"
+)]
+[DependencyProperty<double>(
+    "ComboBoxMinWidth",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ComboBoxMinWidth"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the minimum width of the combo box. The default is 0.
+        </summary>
+        """
+)]
+[AddOwner<DataTemplate, ComboBox>(
+    "ItemTemplate",
+    XmlDocumentation = "<inheritdoc cref=\"ComboBox.ItemTemplateProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"ComboBox.ItemTemplate\"/>"
+)]
+[AddOwner<IEnumerable, ComboBox>(
+    "ItemsSource",
+    XmlDocumentation = "<inheritdoc cref=\"ItemsControl.ItemsSourceProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"ItemsControl.ItemsSource\"/>"
+)]
+[AddOwner<object, ComboBox>(
+    "SelectedItem",
+    XmlDocumentation = "<inheritdoc cref=\"Selector.SelectedItemProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"Selector.SelectedItem\"/>"
+)]
+public partial class LabeledComboBox : Control
 {
     static LabeledComboBox()
     {
@@ -40,134 +80,5 @@ public class LabeledComboBox : Control
             typeof(LabeledComboBox),
             new FrameworkPropertyMetadata(typeof(LabeledComboBox))
         );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="IsOutlined"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsOutlinedProperty =
-        DependencyProperty.Register(
-            nameof(IsOutlined),
-            typeof(bool),
-            typeof(LabeledComboBox),
-            new PropertyMetadata(false)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Label"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty LabelProperty =
-        DependencyProperty.Register(
-            nameof(Label),
-            typeof(string),
-            typeof(LabeledComboBox),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="ComboBoxMinWidth"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ComboBoxMinWidthProperty =
-        DependencyProperty.Register(
-            nameof(ComboBoxMinWidth),
-            typeof(double),
-            typeof(LabeledComboBox),
-            new PropertyMetadata(0d)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="ItemTemplate"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ItemTemplateProperty =
-        DependencyProperty.Register(
-            nameof(ItemTemplate),
-            typeof(DataTemplate),
-            typeof(LabeledComboBox),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="ItemsSource"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ItemsSourceProperty =
-        DependencyProperty.Register(
-            nameof(ItemsSource),
-            typeof(IEnumerable),
-            typeof(LabeledComboBox),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="SelectedItem"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty SelectedItemProperty =
-        DependencyProperty.Register(
-            nameof(SelectedItem),
-            typeof(object),
-            typeof(LabeledComboBox),
-            new FrameworkPropertyMetadata(
-                null,
-                FrameworkPropertyMetadataOptions.BindsTwoWayByDefault
-            )
-        );
-
-    /// <summary>
-    /// Gets or sets whether an outline is drawn around the whole row. The
-    /// default is <see langword="false"/>.
-    /// </summary>
-    public bool IsOutlined
-    {
-        get => (bool)GetValue(IsOutlinedProperty);
-        set => SetValue(IsOutlinedProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the label displayed beside the combo box. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string Label
-    {
-        get => (string)GetValue(LabelProperty);
-        set => SetValue(LabelProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the minimum width of the combo box. The default is 0.
-    /// </summary>
-    public double ComboBoxMinWidth
-    {
-        get => (double)GetValue(ComboBoxMinWidthProperty);
-        set => SetValue(ComboBoxMinWidthProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the template used to display each item in the combo box.
-    /// The default is <see langword="null"/>, which uses the default item
-    /// presentation.
-    /// </summary>
-    public DataTemplate? ItemTemplate
-    {
-        get => (DataTemplate?)GetValue(ItemTemplateProperty);
-        set => SetValue(ItemTemplateProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the collection of items the user can choose from.
-    /// The default is <see langword="null"/>.
-    /// </summary>
-    public IEnumerable? ItemsSource
-    {
-        get => (IEnumerable?)GetValue(ItemsSourceProperty);
-        set => SetValue(ItemsSourceProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the currently selected item. The default is
-    /// <see langword="null"/>, which means no item is selected.
-    /// </summary>
-    public object? SelectedItem
-    {
-        get => GetValue(SelectedItemProperty);
-        set => SetValue(SelectedItemProperty, value);
     }
 }

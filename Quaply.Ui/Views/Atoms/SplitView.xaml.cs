@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.Views.Atoms;
 
@@ -90,7 +91,235 @@ namespace Quaply.Ui.Views.Atoms;
 [TemplatePart(Name = ScrimPartName, Type = typeof(FrameworkElement))]
 [TemplatePart(Name = PaneHostPartName, Type = typeof(FrameworkElement))]
 [TemplatePart(Name = ResizeThumbPartName, Type = typeof(Thumb))]
-public class SplitView : ContentControl
+// Content slots beyond the inherited ContentControl. Each must join
+// the logical tree (DataContext, resources, ElementName lookups).
+[DependencyProperty<object>(
+    "PaneContent",
+    OnChanged = nameof(OnPaneContentChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="PaneContent"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the content displayed in the pane. The default is
+        <see langword="null"/>.
+        </summary>
+        """
+)]
+// Other properties.
+[DependencyProperty<bool>(
+    "IsLightDismissEnabled",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="IsLightDismissEnabled"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets whether a click outside a visible overlay closes it. The
+        default is <see langword="false"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<bool>(
+    "IsPaneEmpty",
+    OnChanged = nameof(OnIsPaneEmptyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="IsPaneEmpty"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets whether the pane has nothing to present. The default is
+        <see langword="false"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<bool>(
+    "IsPaneOpen",
+    OnChanged = nameof(OnLayoutPropertyChanged),
+    DefaultBindingMode = DefaultBindingMode.TwoWay,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="IsPaneOpen"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets whether the pane is requested to be open. The control
+        clears it when it closes the pane itself. The default is
+        <see langword="false"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<bool>(
+    "IsPaneOverlay",
+    OnChanged = nameof(OnLayoutPropertyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="IsPaneOverlay"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets whether the pane is displayed as an overlay instead of
+        inline. The control computes it; do not set it directly. The default
+        is <see langword="false"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<bool>(
+    "IsPanePinned",
+    OnChanged = nameof(OnIsPanePinnedChanged),
+    DefaultBindingMode = DefaultBindingMode.TwoWay,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="IsPanePinned"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets whether the pane stays visible inline even when
+        <see cref="IsPaneOpen"/> is false. The default is
+        <see langword="false"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<bool>(
+    "IsPaneVisible",
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="IsPaneVisible"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets whether the pane is currently shown, after display mode,
+        pinning and emptiness are taken into account. The default is
+        <see langword="false"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<double>(
+    "MaxPaneLength",
+    DefaultValueExpression = "double.PositiveInfinity",
+    OnChanged = nameof(OnLayoutPropertyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="MaxPaneLength"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the largest inline pane width. The default is
+        <see cref="double.PositiveInfinity"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<double>(
+    "MinContentLength",
+    DefaultValue = 0.0,
+    OnChanged = nameof(OnLayoutPropertyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="MinContentLength"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the width that is always kept for the content while the
+        pane is inline. The default is <c>0</c>.
+        </summary>
+        """
+)]
+[DependencyProperty<double>(
+    "MinPaneLength",
+    DefaultValue = 0.0,
+    OnChanged = nameof(OnLayoutPropertyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="MinPaneLength"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the smallest inline pane width. The default is <c>0</c>.
+        </summary>
+        """
+)]
+[DependencyProperty<double>(
+    "OverlayBreakpoint",
+    DefaultValue = double.NaN,
+    OnChanged = nameof(OnLayoutPropertyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="OverlayBreakpoint"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the control width below which the pane becomes an overlay.
+        <see cref="double.NaN"/> disables the breakpoint. The default is
+        <see cref="double.NaN"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<double>(
+    "OverlayPaneLength",
+    DefaultValue = double.NaN,
+    OnChanged = nameof(OnLayoutPropertyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="OverlayPaneLength"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the overlay pane width. <see cref="double.NaN"/> or a
+        value that is not positive means the inline pane width. The default is
+        <see cref="double.NaN"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<double>(
+    "PaneLength",
+    DefaultValue = double.NaN,
+    OnChanged = nameof(OnLayoutPropertyChanged),
+    DefaultBindingMode = DefaultBindingMode.TwoWay,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="PaneLength"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the requested inline pane width. The control updates it
+        when the pane is resized. <see cref="double.NaN"/> or a value that is
+        not positive means <see cref="MinPaneLength"/>. The default is
+        <see cref="double.NaN"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<SplitViewPanePlacement>(
+    "PanePlacement",
+    OnChanged = nameof(OnLayoutPropertyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="PanePlacement"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the edge on which the pane is placed. The default is
+        <see cref="SplitViewPanePlacement.Left"/>.
+        </summary>
+        """
+)]
+public partial class SplitView : ContentControl
 {
     private const string LayoutRootPartName = "PART_LayoutRoot";
     private const string ContentHostPartName = "PART_ContentHost";
@@ -110,326 +339,6 @@ public class SplitView : ContentControl
             typeof(SplitView),
             new FrameworkPropertyMetadata(typeof(SplitView))
         );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="PaneContent"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PaneContentProperty =
-        DependencyProperty.Register(
-            nameof(PaneContent),
-            typeof(object),
-            typeof(SplitView),
-            new PropertyMetadata(null, OnPaneContentChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsPaneOpen"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsPaneOpenProperty =
-        DependencyProperty.Register(
-            nameof(IsPaneOpen),
-            typeof(bool),
-            typeof(SplitView),
-            new FrameworkPropertyMetadata(
-                false,
-                FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
-                OnLayoutPropertyChanged
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsPanePinned"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsPanePinnedProperty =
-        DependencyProperty.Register(
-            nameof(IsPanePinned),
-            typeof(bool),
-            typeof(SplitView),
-            new FrameworkPropertyMetadata(
-                false,
-                FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
-                OnIsPanePinnedChanged
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsPaneEmpty"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsPaneEmptyProperty =
-        DependencyProperty.Register(
-            nameof(IsPaneEmpty),
-            typeof(bool),
-            typeof(SplitView),
-            new PropertyMetadata(false, OnIsPaneEmptyChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsPaneOverlay"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsPaneOverlayProperty =
-        DependencyProperty.Register(
-            nameof(IsPaneOverlay),
-            typeof(bool),
-            typeof(SplitView),
-            new PropertyMetadata(false, OnLayoutPropertyChanged)
-        );
-
-    // Key of the read-only IsPaneVisible property; only this class sets it.
-    private static readonly DependencyPropertyKey IsPaneVisiblePropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(IsPaneVisible),
-            typeof(bool),
-            typeof(SplitView),
-            new PropertyMetadata(false)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsPaneVisible"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsPaneVisibleProperty =
-        IsPaneVisiblePropertyKey.DependencyProperty;
-
-    /// <summary>
-    /// Identifies the <see cref="IsLightDismissEnabled"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsLightDismissEnabledProperty =
-        DependencyProperty.Register(
-            nameof(IsLightDismissEnabled),
-            typeof(bool),
-            typeof(SplitView),
-            new PropertyMetadata(false)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="PanePlacement"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PanePlacementProperty =
-        DependencyProperty.Register(
-            nameof(PanePlacement),
-            typeof(SplitViewPanePlacement),
-            typeof(SplitView),
-            new PropertyMetadata(
-                SplitViewPanePlacement.Left,
-                OnLayoutPropertyChanged
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="PaneLength"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PaneLengthProperty =
-        DependencyProperty.Register(
-            nameof(PaneLength),
-            typeof(double),
-            typeof(SplitView),
-            new FrameworkPropertyMetadata(
-                double.NaN,
-                FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
-                OnLayoutPropertyChanged
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="MinPaneLength"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty MinPaneLengthProperty =
-        DependencyProperty.Register(
-            nameof(MinPaneLength),
-            typeof(double),
-            typeof(SplitView),
-            new PropertyMetadata(0.0, OnLayoutPropertyChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="MaxPaneLength"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty MaxPaneLengthProperty =
-        DependencyProperty.Register(
-            nameof(MaxPaneLength),
-            typeof(double),
-            typeof(SplitView),
-            new PropertyMetadata(
-                double.PositiveInfinity,
-                OnLayoutPropertyChanged
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="MinContentLength"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty MinContentLengthProperty =
-        DependencyProperty.Register(
-            nameof(MinContentLength),
-            typeof(double),
-            typeof(SplitView),
-            new PropertyMetadata(0.0, OnLayoutPropertyChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="OverlayBreakpoint"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty OverlayBreakpointProperty =
-        DependencyProperty.Register(
-            nameof(OverlayBreakpoint),
-            typeof(double),
-            typeof(SplitView),
-            new PropertyMetadata(double.NaN, OnLayoutPropertyChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="OverlayPaneLength"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty OverlayPaneLengthProperty =
-        DependencyProperty.Register(
-            nameof(OverlayPaneLength),
-            typeof(double),
-            typeof(SplitView),
-            new PropertyMetadata(double.NaN, OnLayoutPropertyChanged)
-        );
-
-    /// <summary>
-    /// Gets or sets the content displayed in the pane. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public object? PaneContent
-    {
-        get => GetValue(PaneContentProperty);
-        set => SetValue(PaneContentProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the pane is requested to be open. The control
-    /// clears it when it closes the pane itself. The default is
-    /// <see langword="false"/>.
-    /// </summary>
-    public bool IsPaneOpen
-    {
-        get => (bool)GetValue(IsPaneOpenProperty);
-        set => SetValue(IsPaneOpenProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the pane stays visible inline even when
-    /// <see cref="IsPaneOpen"/> is false. The default is
-    /// <see langword="false"/>.
-    /// </summary>
-    public bool IsPanePinned
-    {
-        get => (bool)GetValue(IsPanePinnedProperty);
-        set => SetValue(IsPanePinnedProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the pane has nothing to present. The default is
-    /// <see langword="false"/>.
-    /// </summary>
-    public bool IsPaneEmpty
-    {
-        get => (bool)GetValue(IsPaneEmptyProperty);
-        set => SetValue(IsPaneEmptyProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the pane is displayed as an overlay instead of
-    /// inline. The control computes it; do not set it directly. The default
-    /// is <see langword="false"/>.
-    /// </summary>
-    public bool IsPaneOverlay
-    {
-        get => (bool)GetValue(IsPaneOverlayProperty);
-        set => SetValue(IsPaneOverlayProperty, value);
-    }
-
-    /// <summary>
-    /// Gets whether the pane is currently shown, after display mode,
-    /// pinning and emptiness are taken into account. The default is
-    /// <see langword="false"/>.
-    /// </summary>
-    public bool IsPaneVisible => (bool)GetValue(IsPaneVisibleProperty);
-
-    /// <summary>
-    /// Gets or sets whether a click outside a visible overlay closes it. The
-    /// default is <see langword="false"/>.
-    /// </summary>
-    public bool IsLightDismissEnabled
-    {
-        get => (bool)GetValue(IsLightDismissEnabledProperty);
-        set => SetValue(IsLightDismissEnabledProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the edge on which the pane is placed. The default is
-    /// <see cref="SplitViewPanePlacement.Left"/>.
-    /// </summary>
-    public SplitViewPanePlacement PanePlacement
-    {
-        get => (SplitViewPanePlacement)GetValue(PanePlacementProperty);
-        set => SetValue(PanePlacementProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the requested inline pane width. The control updates it
-    /// when the pane is resized. <see cref="double.NaN"/> or a value that is
-    /// not positive means <see cref="MinPaneLength"/>. The default is
-    /// <see cref="double.NaN"/>.
-    /// </summary>
-    public double PaneLength
-    {
-        get => (double)GetValue(PaneLengthProperty);
-        set => SetValue(PaneLengthProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the smallest inline pane width. The default is
-    /// <c>0</c>.
-    /// </summary>
-    public double MinPaneLength
-    {
-        get => (double)GetValue(MinPaneLengthProperty);
-        set => SetValue(MinPaneLengthProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the largest inline pane width. The default is
-    /// <see cref="double.PositiveInfinity"/>.
-    /// </summary>
-    public double MaxPaneLength
-    {
-        get => (double)GetValue(MaxPaneLengthProperty);
-        set => SetValue(MaxPaneLengthProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the width that is always kept for the content while the
-    /// pane is inline. The default is <c>0</c>.
-    /// </summary>
-    public double MinContentLength
-    {
-        get => (double)GetValue(MinContentLengthProperty);
-        set => SetValue(MinContentLengthProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the control width below which the pane becomes an
-    /// overlay. <see cref="double.NaN"/> disables the breakpoint. The default
-    /// is <see cref="double.NaN"/>.
-    /// </summary>
-    public double OverlayBreakpoint
-    {
-        get => (double)GetValue(OverlayBreakpointProperty);
-        set => SetValue(OverlayBreakpointProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the overlay pane width. <see cref="double.NaN"/> or a
-    /// value that is not positive means the inline pane width. The default is
-    /// <see cref="double.NaN"/>.
-    /// </summary>
-    public double OverlayPaneLength
-    {
-        get => (double)GetValue(OverlayPaneLengthProperty);
-        set => SetValue(OverlayPaneLengthProperty, value);
     }
 
     // --- Lifecycle -----------------------------------------------------------
@@ -520,49 +429,37 @@ public class SplitView : ContentControl
 
     // --- Property-changed callbacks ------------------------------------------
 
-    private static void OnPaneContentChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    private void OnPaneContentChanged(object? oldValue, object? newValue)
     {
-        SplitView splitView = (SplitView)d;
+        SplitView splitView = this;
 
-        if (e.OldValue is DependencyObject oldPane)
+        if (oldValue is DependencyObject oldPane)
         {
             splitView.RemoveLogicalChild(oldPane);
         }
 
-        if (e.NewValue is DependencyObject newPane)
+        if (newValue is DependencyObject newPane)
         {
             splitView.AddLogicalChild(newPane);
         }
     }
 
-    private static void OnLayoutPropertyChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    private void OnLayoutPropertyChanged()
     {
-        ((SplitView)d).Refresh();
+        Refresh();
     }
 
-    private static void OnIsPaneEmptyChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    private void OnIsPaneEmptyChanged()
     {
-        SplitView splitView = (SplitView)d;
+        SplitView splitView = this;
 
         splitView.CloseWhenEmptyAndUnpinned();
         splitView.Refresh();
     }
 
-    private static void OnIsPanePinnedChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    private void OnIsPanePinnedChanged()
     {
-        SplitView splitView = (SplitView)d;
+        SplitView splitView = this;
 
         splitView.CloseWhenEmptyAndUnpinned();
         splitView.Refresh();

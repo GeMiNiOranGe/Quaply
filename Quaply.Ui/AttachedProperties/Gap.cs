@@ -1,99 +1,61 @@
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.AttachedProperties;
 
-public static class Gap
+[AttachedDependencyProperty<double, DependencyObject>(
+    "Vertical",
+    OnChanged = nameof(OnGapChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the Vertical attached dependency property.
+        </summary>
+        """
+)]
+[AttachedDependencyProperty<double, DependencyObject>(
+    "Horizontal",
+    OnChanged = nameof(OnGapChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the Horizontal attached dependency property.
+        </summary>
+        """
+)]
+[AttachedDependencyProperty<double, DependencyObject>(
+    "Uniform",
+    XmlDocumentation = """
+        <summary>
+        Identifies the Uniform attached dependency property.
+        </summary>
+        """
+)]
+public static partial class Gap
 {
-    public static readonly DependencyProperty VerticalProperty =
-        DependencyProperty.RegisterAttached(
-            "Vertical",
-            typeof(double),
-            typeof(Gap),
-            new PropertyMetadata(0.0, OnGapChanged)
-        );
-
-    public static readonly DependencyProperty HorizontalProperty =
-        DependencyProperty.RegisterAttached(
-            "Horizontal",
-            typeof(double),
-            typeof(Gap),
-            new PropertyMetadata(0.0, OnGapChanged)
-        );
-
-    public static readonly DependencyProperty UniformProperty =
-        DependencyProperty.RegisterAttached(
-            "Uniform",
-            typeof(double),
-            typeof(Gap),
-            new PropertyMetadata(0.0, OnUniformChanged)
-        );
-
     // Store the original margin of each child so that Apply() is always idempotent.
-    private static readonly DependencyProperty BaseMarginProperty =
-        DependencyProperty.RegisterAttached(
-            "BaseMargin",
-            typeof(Thickness),
-            typeof(Gap),
-            new PropertyMetadata(new Thickness(double.NaN))
-        ); // NaN = Not yet captured
+    private static readonly ConditionalWeakTable<
+        FrameworkElement,
+        BaseMarginState
+    > BaseMargins = [];
 
-    // --- Vertical ---
-
-    public static void SetVertical(DependencyObject d, double value)
-    {
-        d.SetValue(VerticalProperty, value);
-    }
-
-    public static double GetVertical(DependencyObject d)
-    {
-        return (double)d.GetValue(VerticalProperty);
-    }
-
-    // --- Horizontal ---
-
-    public static void SetHorizontal(DependencyObject d, double value)
-    {
-        d.SetValue(HorizontalProperty, value);
-    }
-
-    public static double GetHorizontal(DependencyObject d)
-    {
-        return (double)d.GetValue(HorizontalProperty);
-    }
-
-    // --- Uniform ---
-
-    public static void SetUniform(DependencyObject d, double value)
-    {
-        d.SetValue(UniformProperty, value);
-    }
-
-    public static double GetUniform(DependencyObject d)
-    {
-        return (double)d.GetValue(UniformProperty);
-    }
-
-    private static void OnUniformChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
+    static partial void OnUniformChanged(
+        DependencyObject dependencyObject,
+        double newValue
     )
     {
         // Setting both Vertical and Horizontal here triggers OnGapChanged twice
         // (once per property), so Apply() runs twice. This is intentional and
         // harmless - Apply() is idempotent - not a bug to "optimize" away.
-        d.SetValue(VerticalProperty, e.NewValue);
-        d.SetValue(HorizontalProperty, e.NewValue);
+        dependencyObject.SetValue(VerticalProperty, newValue);
+        dependencyObject.SetValue(HorizontalProperty, newValue);
     }
 
     // --- Layout application (internal)---
 
-    private static void OnGapChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    private static void OnGapChanged(DependencyObject dependencyObject)
     {
-        if (d is not Panel panel)
+        if (dependencyObject is not Panel panel)
         {
             return;
         }
@@ -115,16 +77,12 @@ public static class Gap
 
     private static Thickness GetOrCaptureBaseMargin(FrameworkElement child)
     {
-        Thickness stored = (Thickness)child.GetValue(BaseMarginProperty);
-
-        if (double.IsNaN(stored.Left))
-        {
-            // preserve the original margin you declared in XAML (if any)
-            stored = child.Margin;
-            child.SetValue(BaseMarginProperty, stored);
-        }
-
-        return stored;
+        return BaseMargins
+            .GetValue(
+                child,
+                static element => new BaseMarginState(element.Margin)
+            )
+            .Margin;
     }
 
     private static void Apply(Panel panel)
@@ -165,5 +123,10 @@ public static class Gap
                     baseMargin.Bottom + trailing
                 );
         }
+    }
+
+    private sealed class BaseMarginState(Thickness margin)
+    {
+        public Thickness Margin { get; } = margin;
     }
 }

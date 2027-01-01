@@ -1,4 +1,5 @@
 using System.Windows;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.MarkupHelpers;
 
@@ -129,22 +130,21 @@ namespace Quaply.Ui.MarkupHelpers;
 ///   </item>
 /// </list>
 /// </remarks>
-public class BindingProxy : Freezable
+[DependencyProperty<object>(
+    "Data",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Data"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the data value. The default is <see langword="null"/>.
+        </summary>
+        """
+)]
+public partial class BindingProxy : Freezable
 {
-    public static readonly DependencyProperty DataProperty =
-        DependencyProperty.Register(
-            nameof(Data),
-            typeof(object),
-            typeof(BindingProxy),
-            new UIPropertyMetadata(null)
-        );
-
-    public object Data
-    {
-        get => GetValue(DataProperty);
-        set => SetValue(DataProperty, value);
-    }
-
     // Mandatory override - Freezable requires this method to clone itself.
     protected override Freezable CreateInstanceCore()
     {

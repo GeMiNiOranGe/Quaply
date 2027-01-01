@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.Views.Molecules;
 
@@ -31,7 +32,70 @@ namespace Quaply.Ui.Views.Molecules;
 /// /&gt;
 /// </code>
 /// </remarks>
-public class Pager : Control
+[AddOwner<string, TextBlock>(
+    "Text",
+    XmlDocumentation = "<inheritdoc cref=\"TextBlock.TextProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"TextBlock.Text\"/>"
+)]
+[DependencyProperty<ICommand>(
+    "PreviousCommand",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="PreviousCommand"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the command executed by the previous button. The default is
+        <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "PreviousToolTip",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="PreviousToolTip"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the tooltip of the previous button. The default is
+        <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<ICommand>(
+    "NextCommand",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="NextCommand"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the command executed by the next button. The default is
+        <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "NextToolTip",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="NextToolTip"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the tooltip of the next button. The default is
+        <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+public partial class Pager : Control
 {
     static Pager()
     {
@@ -39,110 +103,5 @@ public class Pager : Control
             typeof(Pager),
             new FrameworkPropertyMetadata(typeof(Pager))
         );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="Text"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty TextProperty =
-        DependencyProperty.Register(
-            nameof(Text),
-            typeof(string),
-            typeof(Pager),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="PreviousCommand"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PreviousCommandProperty =
-        DependencyProperty.Register(
-            nameof(PreviousCommand),
-            typeof(ICommand),
-            typeof(Pager),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="PreviousToolTip"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PreviousToolTipProperty =
-        DependencyProperty.Register(
-            nameof(PreviousToolTip),
-            typeof(string),
-            typeof(Pager),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="NextCommand"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty NextCommandProperty =
-        DependencyProperty.Register(
-            nameof(NextCommand),
-            typeof(ICommand),
-            typeof(Pager),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="NextToolTip"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty NextToolTipProperty =
-        DependencyProperty.Register(
-            nameof(NextToolTip),
-            typeof(string),
-            typeof(Pager),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Gets or sets the text displayed between the buttons. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string Text
-    {
-        get => (string)GetValue(TextProperty);
-        set => SetValue(TextProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the command executed by the previous button. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public ICommand? PreviousCommand
-    {
-        get => (ICommand?)GetValue(PreviousCommandProperty);
-        set => SetValue(PreviousCommandProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the tooltip of the previous button. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string PreviousToolTip
-    {
-        get => (string)GetValue(PreviousToolTipProperty);
-        set => SetValue(PreviousToolTipProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the command executed by the next button. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public ICommand? NextCommand
-    {
-        get => (ICommand?)GetValue(NextCommandProperty);
-        set => SetValue(NextCommandProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the tooltip of the next button. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string NextToolTip
-    {
-        get => (string)GetValue(NextToolTipProperty);
-        set => SetValue(NextToolTipProperty, value);
     }
 }

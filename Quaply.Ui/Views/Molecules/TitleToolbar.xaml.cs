@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.Views.Molecules;
 
@@ -37,7 +38,36 @@ namespace Quaply.Ui.Views.Molecules;
 /// </code>
 /// </remarks>
 [ContentProperty(nameof(Actions))]
-public class TitleToolbar : Control
+[DependencyProperty<string>(
+    "Title",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Title"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the text displayed as the title. The default is
+        <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<object>(
+    "Actions",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Actions"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the content displayed after the title. The default is
+        <see langword="null"/>.
+        </summary>
+        """
+)]
+public partial class TitleToolbar : Control
 {
     static TitleToolbar()
     {
@@ -45,47 +75,5 @@ public class TitleToolbar : Control
             typeof(TitleToolbar),
             new FrameworkPropertyMetadata(typeof(TitleToolbar))
         );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="Title"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty TitleProperty =
-        DependencyProperty.Register(
-            nameof(Title),
-            typeof(string),
-            typeof(TitleToolbar),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Actions"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ActionsProperty =
-        DependencyProperty.Register(
-            nameof(Actions),
-            typeof(object),
-            typeof(TitleToolbar),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Gets or sets the text displayed as the title. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string Title
-    {
-        get => (string)GetValue(TitleProperty);
-        set => SetValue(TitleProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the content displayed after the title. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public object? Actions
-    {
-        get => GetValue(ActionsProperty);
-        set => SetValue(ActionsProperty, value);
     }
 }

@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.Views.Shells;
 
@@ -48,7 +49,109 @@ namespace Quaply.Ui.Views.Shells;
 /// &lt;/shells:PanelShell&gt;
 /// </code>
 /// </remarks>
-public class PanelShell : Control
+[DependencyProperty<object>(
+    "HeaderContent",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="HeaderContent"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the content displayed above the body. The default is
+        <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<global::System.Windows.Thickness>(
+    "HeaderPadding",
+    DefaultValueExpression = "new global::System.Windows.Thickness(0)",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="HeaderPadding"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the padding around the header content. The default is
+        <c>new Thickness(0)</c>.
+        </summary>
+        """
+)]
+[DependencyProperty<object>(
+    "BodyContent",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="BodyContent"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the content displayed between the header and the footer.
+        The default is <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<object>(
+    "FooterContent",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="FooterContent"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the content displayed below the body. The default is
+        <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<global::System.Windows.Thickness>(
+    "FooterPadding",
+    DefaultValueExpression = "new global::System.Windows.Thickness(0)",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="FooterPadding"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the padding around the footer content. The default is
+        <c>new Thickness(0)</c>.
+        </summary>
+        """
+)]
+[DependencyProperty<global::System.Windows.Visibility>(
+    "FooterVisibility",
+    DefaultValue = Visibility.Visible,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="FooterVisibility"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the visibility of the whole footer, including its separator
+        line and padding. The default is <see cref="Visibility.Visible"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<bool>(
+    "IsElevated",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="IsElevated"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets whether the shell is displayed raised above its
+        surroundings, with a shadow and a distinct background. The default is
+        <see langword="false"/>.
+        </summary>
+        """
+)]
+public partial class PanelShell : Control
 {
     static PanelShell()
     {
@@ -56,155 +159,5 @@ public class PanelShell : Control
             typeof(PanelShell),
             new FrameworkPropertyMetadata(typeof(PanelShell))
         );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="HeaderContent"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty HeaderContentProperty =
-        DependencyProperty.Register(
-            nameof(HeaderContent),
-            typeof(object),
-            typeof(PanelShell),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="HeaderPadding"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty HeaderPaddingProperty =
-        DependencyProperty.Register(
-            nameof(HeaderPadding),
-            typeof(Thickness),
-            typeof(PanelShell),
-            new PropertyMetadata(new Thickness(0))
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="BodyContent"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty BodyContentProperty =
-        DependencyProperty.Register(
-            nameof(BodyContent),
-            typeof(object),
-            typeof(PanelShell),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="FooterContent"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty FooterContentProperty =
-        DependencyProperty.Register(
-            nameof(FooterContent),
-            typeof(object),
-            typeof(PanelShell),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="FooterPadding"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty FooterPaddingProperty =
-        DependencyProperty.Register(
-            nameof(FooterPadding),
-            typeof(Thickness),
-            typeof(PanelShell),
-            new PropertyMetadata(new Thickness(0))
-        );
-
-    /// <summary>
-    /// <summary>
-    /// Identifies the <see cref="FooterVisibility"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty FooterVisibilityProperty =
-        DependencyProperty.Register(
-            nameof(FooterVisibility),
-            typeof(Visibility),
-            typeof(PanelShell),
-            new PropertyMetadata(Visibility.Visible)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsElevated"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsElevatedProperty =
-        DependencyProperty.Register(
-            nameof(IsElevated),
-            typeof(bool),
-            typeof(PanelShell),
-            new PropertyMetadata(false)
-        );
-
-    /// <summary>
-    /// Gets or sets the content displayed above the body. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public object? HeaderContent
-    {
-        get => GetValue(HeaderContentProperty);
-        set => SetValue(HeaderContentProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the padding around the header content. The default is
-    /// <c>new Thickness(0)</c>.
-    /// </summary>
-    public Thickness HeaderPadding
-    {
-        get => (Thickness)GetValue(HeaderPaddingProperty);
-        set => SetValue(HeaderPaddingProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the content displayed between the header and the footer.
-    /// The default is <see langword="null"/>.
-    /// </summary>
-    public object? BodyContent
-    {
-        get => GetValue(BodyContentProperty);
-        set => SetValue(BodyContentProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the content displayed below the body. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public object? FooterContent
-    {
-        get => GetValue(FooterContentProperty);
-        set => SetValue(FooterContentProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the padding around the footer content. The default is
-    /// <c>new Thickness(0)</c>.
-    /// </summary>
-    public Thickness FooterPadding
-    {
-        get => (Thickness)GetValue(FooterPaddingProperty);
-        set => SetValue(FooterPaddingProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the visibility of the whole footer, including its
-    /// separator line and padding. The default is
-    /// <see cref="Visibility.Visible"/>.
-    /// </summary>
-    public Visibility FooterVisibility
-    {
-        get => (Visibility)GetValue(FooterVisibilityProperty);
-        set => SetValue(FooterVisibilityProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the shell is displayed raised above its
-    /// surroundings, with a shadow and a distinct background. The default is
-    /// <see langword="false"/>.
-    /// </summary>
-    public bool IsElevated
-    {
-        get => (bool)GetValue(IsElevatedProperty);
-        set => SetValue(IsElevatedProperty, value);
     }
 }

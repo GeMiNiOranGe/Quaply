@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
+using DependencyPropertyGenerator;
 using Wpf.Ui.Controls;
 
 namespace Quaply.Ui.Views.Molecules;
@@ -38,7 +39,68 @@ namespace Quaply.Ui.Views.Molecules;
 /// </code>
 /// </remarks>
 [ContentProperty(nameof(Actions))]
-public class EmptyState : Control
+[DependencyProperty<IconElement>(
+    "Icon",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Icon"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the icon displayed above the title. The default is
+        <see langword="null"/>, in which case the icon area is collapsed.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "Title",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Title"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the headline text. The default is
+        <see cref="string.Empty"/>, in which case the title area is collapsed.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "Description",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Description"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the secondary text shown below <see cref="Title"/>. The
+        default is <see cref="string.Empty"/>, in which case the description
+        area is collapsed.
+        </summary>
+        """
+)]
+[DependencyProperty<object>(
+    "Actions",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Actions"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the content shown below the description, usually buttons.
+        The default is <see langword="null"/>, in which case the action area is
+        collapsed. Wrap several elements in a panel, because this is a single
+        object.
+        </summary>
+        """
+)]
+public partial class EmptyState : Control
 {
     static EmptyState()
     {
@@ -46,92 +108,5 @@ public class EmptyState : Control
             typeof(EmptyState),
             new FrameworkPropertyMetadata(typeof(EmptyState))
         );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="Icon"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IconProperty =
-        DependencyProperty.Register(
-            nameof(Icon),
-            typeof(IconElement),
-            typeof(EmptyState),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Title"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty TitleProperty =
-        DependencyProperty.Register(
-            nameof(Title),
-            typeof(string),
-            typeof(EmptyState),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Description"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty DescriptionProperty =
-        DependencyProperty.Register(
-            nameof(Description),
-            typeof(string),
-            typeof(EmptyState),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Actions"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ActionsProperty =
-        DependencyProperty.Register(
-            nameof(Actions),
-            typeof(object),
-            typeof(EmptyState),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Gets or sets the icon displayed above the title. The default is
-    /// <see langword="null"/>, in which case the icon area is collapsed.
-    /// </summary>
-    public IconElement? Icon
-    {
-        get => (IconElement?)GetValue(IconProperty);
-        set => SetValue(IconProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the headline text. The default is
-    /// <see cref="string.Empty"/>, in which case the title area is collapsed.
-    /// </summary>
-    public string Title
-    {
-        get => (string)GetValue(TitleProperty);
-        set => SetValue(TitleProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the secondary text shown below <see cref="Title"/>. The
-    /// default is <see cref="string.Empty"/>, in which case the description
-    /// area is collapsed.
-    /// </summary>
-    public string Description
-    {
-        get => (string)GetValue(DescriptionProperty);
-        set => SetValue(DescriptionProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the content shown below the description, usually buttons.
-    /// The default is <see langword="null"/>, in which case the action area is
-    /// collapsed. Wrap several elements in a panel, because this is a single
-    /// object.
-    /// </summary>
-    public object? Actions
-    {
-        get => GetValue(ActionsProperty);
-        set => SetValue(ActionsProperty, value);
     }
 }

@@ -1,41 +1,30 @@
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.AttachedProperties;
 
-public static class ContextMenuBehavior
+[AttachedDependencyProperty<bool, DependencyObject>(
+    "OpenOnClick",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="OpenOnClick"/> dependency property.
+        </summary>
+        """
+)]
+public static partial class ContextMenuBehavior
 {
-    // --- OpenOnClick ---
-
-    public static readonly DependencyProperty OpenOnClickProperty =
-        DependencyProperty.RegisterAttached(
-            "OpenOnClick",
-            typeof(bool),
-            typeof(ContextMenuBehavior),
-            new PropertyMetadata(false, OnOpenOnClickChanged)
-        );
-
-    public static void SetOpenOnClick(DependencyObject element, bool value)
-    {
-        element.SetValue(OpenOnClickProperty, value);
-    }
-
-    public static bool GetOpenOnClick(DependencyObject element)
-    {
-        return (bool)element.GetValue(OpenOnClickProperty);
-    }
-
-    private static void OnOpenOnClickChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
+    static partial void OnOpenOnClickChanged(
+        DependencyObject dependencyObject,
+        bool newValue
     )
     {
-        if (d is not Button button)
+        if (dependencyObject is not Button button)
         {
             return;
         }
 
-        if ((bool)e.NewValue)
+        if (newValue)
         {
             button.Click += OnButtonClick;
         }

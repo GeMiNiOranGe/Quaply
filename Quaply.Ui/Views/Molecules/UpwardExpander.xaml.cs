@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using DependencyPropertyGenerator;
 using Wpf.Ui.Controls;
 
 namespace Quaply.Ui.Views.Molecules;
@@ -49,7 +50,41 @@ namespace Quaply.Ui.Views.Molecules;
 /// </remarks>
 [TemplatePart(Name = ContentHostPartName, Type = typeof(Border))]
 [TemplatePart(Name = ContentPartName, Type = typeof(ContentPresenter))]
-public class UpwardExpander : Expander
+[DependencyProperty<IconElement>(
+    "Icon",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Icon"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the icon displayed at the start of the header bar.
+        The default is <see langword="null"/>.
+        </summary>
+        """
+)]
+[AddOwner<CornerRadius, Border>(
+    "CornerRadius",
+    XmlDocumentation = "<inheritdoc cref=\"Border.CornerRadiusProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"Border.CornerRadius\"/>"
+)]
+[DependencyProperty<Thickness>(
+    "ContentPadding",
+    DefaultValueExpression = "new global::System.Windows.Thickness(0)",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ContentPadding"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the padding around the content shown above the header.
+        The default is <c>0</c>.
+        </summary>
+        """
+)]
+public partial class UpwardExpander : Expander
 {
     private const string ContentHostPartName = "PART_ContentHost";
     private const string ContentPartName = "PART_Content";
@@ -80,69 +115,6 @@ public class UpwardExpander : Expander
                 CoerceExpandDirection
             )
         );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="Icon"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IconProperty =
-        DependencyProperty.Register(
-            nameof(Icon),
-            typeof(IconElement),
-            typeof(UpwardExpander),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="CornerRadius"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty CornerRadiusProperty =
-        DependencyProperty.Register(
-            nameof(CornerRadius),
-            typeof(CornerRadius),
-            typeof(UpwardExpander),
-            new PropertyMetadata(new CornerRadius(0))
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="ContentPadding"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ContentPaddingProperty =
-        DependencyProperty.Register(
-            nameof(ContentPadding),
-            typeof(Thickness),
-            typeof(UpwardExpander),
-            new PropertyMetadata(new Thickness(0))
-        );
-
-    /// <summary>
-    /// Gets or sets the icon displayed at the start of the header bar.
-    /// The default is <see langword="null"/>.
-    /// </summary>
-    public IconElement? Icon
-    {
-        get => (IconElement?)GetValue(IconProperty);
-        set => SetValue(IconProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the corner radius of the outer border and the header bar.
-    /// The default is <c>0</c>.
-    /// </summary>
-    public CornerRadius CornerRadius
-    {
-        get => (CornerRadius)GetValue(CornerRadiusProperty);
-        set => SetValue(CornerRadiusProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the padding around the content shown above the header.
-    /// The default is <c>0</c>.
-    /// </summary>
-    public Thickness ContentPadding
-    {
-        get => (Thickness)GetValue(ContentPaddingProperty);
-        set => SetValue(ContentPaddingProperty, value);
     }
 
     private static object CoerceExpandDirection(

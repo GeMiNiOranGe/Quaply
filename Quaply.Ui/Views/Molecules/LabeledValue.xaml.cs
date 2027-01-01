@@ -1,5 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
+using Quaply.Ui.Views.Molecules.Primitives;
 
 namespace Quaply.Ui.Views.Molecules;
 
@@ -38,7 +40,27 @@ namespace Quaply.Ui.Views.Molecules;
 /// &lt;/StackPanel&gt;
 /// </code>
 /// </remarks>
-public class LabeledValue : Control
+[AddOwner<string, LabeledContent>(
+    "Label",
+    XmlDocumentation = "<inheritdoc cref=\"LabeledContent.LabelProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"LabeledContent.Label\"/>"
+)]
+[DependencyProperty<string>(
+    "Value",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Value"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the text displayed as the value. The default is
+        <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+public partial class LabeledValue : Control
 {
     static LabeledValue()
     {
@@ -46,47 +68,5 @@ public class LabeledValue : Control
             typeof(LabeledValue),
             new FrameworkPropertyMetadata(typeof(LabeledValue))
         );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="Label"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty LabelProperty =
-        DependencyProperty.Register(
-            nameof(Label),
-            typeof(string),
-            typeof(LabeledValue),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Value"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ValueProperty =
-        DependencyProperty.Register(
-            nameof(Value),
-            typeof(string),
-            typeof(LabeledValue),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Gets or sets the text displayed as the label. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string Label
-    {
-        get => (string)GetValue(LabelProperty);
-        set => SetValue(LabelProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the text displayed as the value. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string Value
-    {
-        get => (string)GetValue(ValueProperty);
-        set => SetValue(ValueProperty, value);
     }
 }

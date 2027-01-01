@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using DependencyPropertyGenerator;
 using Quaply.Ui.Foundations;
 using Quaply.Ui.Utilities;
 using Quaply.Ui.Views.Molecules.Primitives;
@@ -62,7 +63,122 @@ namespace Quaply.Ui.Views.Molecules;
 /// </code>
 /// </remarks>
 [TemplatePart(Name = OverflowButtonPart, Type = typeof(ButtonBase))]
-public sealed class OverflowActionBar : Control
+[DependencyProperty<IEnumerable<OverflowActionBarItemBase>>(
+    "Items",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Items"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the entries to display, in order. The default is
+        <see langword="null"/>, which displays nothing.
+        </summary>
+        """
+)]
+[AddOwner<object, ButtonBase>(
+    "CommandParameter",
+    XmlDocumentation = "<inheritdoc cref=\"ButtonBase.CommandParameterProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"ButtonBase.CommandParameter\"/>"
+)]
+[DependencyProperty<double>(
+    "ReferenceWidth",
+    DefaultValue = double.NaN,
+    OnChanged = nameof(OnLayoutInputChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ReferenceWidth"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the width compared against <see cref="Breakpoints"/>. The
+        default is <see cref="double.NaN"/>, which selects the
+        <see cref="SizeClass.Compact"/> size class.
+        </summary>
+        """
+)]
+[DependencyProperty<BreakpointSet>(
+    "Breakpoints",
+    DefaultValueExpression = "global::Quaply.Ui.Foundations.BreakpointSet.Default",
+    OnChanged = nameof(OnLayoutInputChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Breakpoints"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the width thresholds that separate the size classes. The
+        default is <see cref="BreakpointSet.Default"/>; <see langword="null"/>
+        also resolves to it.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "OverflowButtonLabel",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="OverflowButtonLabel"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the tooltip and accessible name of the overflow button.
+        The default is <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<IReadOnlyList<OverflowActionBarItemBase>>(
+    "InlineItems",
+    DefaultValueExpression = "global::System.Array.Empty<global::Quaply.Ui.Views.Molecules.Primitives.OverflowActionBarItemBase>()",
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="InlineItems"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets the entries currently shown as buttons. The default is an empty
+        list.
+        </summary>
+        """
+)]
+[DependencyProperty<IReadOnlyList<OverflowActionBarItemBase>>(
+    "OverflowItems",
+    DefaultValueExpression = "global::System.Array.Empty<global::Quaply.Ui.Views.Molecules.Primitives.OverflowActionBarItemBase>()",
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="OverflowItems"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets the entries currently listed in the menu. The default is an empty
+        list.
+        </summary>
+        """
+)]
+[DependencyProperty<bool>(
+    "HasOverflowItems",
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="HasOverflowItems"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets whether the menu has at least one entry. The default is
+        <see langword="false"/>.
+        </summary>
+        """
+)]
+public partial class OverflowActionBar : Control
 {
     static OverflowActionBar()
     {
@@ -77,221 +193,26 @@ public sealed class OverflowActionBar : Control
     private ButtonBase? _overflowButton;
     private SizeClass? _appliedSizeClass;
 
-    /// <summary>
-    /// Identifies the <see cref="Items"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ItemsProperty =
-        DependencyProperty.Register(
-            nameof(Items),
-            typeof(IEnumerable<OverflowActionBarItemBase>),
-            typeof(OverflowActionBar),
-            new PropertyMetadata(null, OnItemsChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="CommandParameter"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty CommandParameterProperty =
-        DependencyProperty.Register(
-            nameof(CommandParameter),
-            typeof(object),
-            typeof(OverflowActionBar),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="ReferenceWidth"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ReferenceWidthProperty =
-        DependencyProperty.Register(
-            nameof(ReferenceWidth),
-            typeof(double),
-            typeof(OverflowActionBar),
-            new PropertyMetadata(double.NaN, OnLayoutInputChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Breakpoints"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty BreakpointsProperty =
-        DependencyProperty.Register(
-            nameof(Breakpoints),
-            typeof(BreakpointSet),
-            typeof(OverflowActionBar),
-            new PropertyMetadata(BreakpointSet.Default, OnLayoutInputChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="OverflowButtonLabel"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty OverflowButtonLabelProperty =
-        DependencyProperty.Register(
-            nameof(OverflowButtonLabel),
-            typeof(string),
-            typeof(OverflowActionBar),
-            new PropertyMetadata(string.Empty)
-        );
-
-    private static readonly DependencyPropertyKey InlineItemsPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(InlineItems),
-            typeof(IReadOnlyList<OverflowActionBarItemBase>),
-            typeof(OverflowActionBar),
-            new PropertyMetadata(Array.Empty<OverflowActionBarItemBase>())
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="InlineItems"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty InlineItemsProperty =
-        InlineItemsPropertyKey.DependencyProperty;
-
-    private static readonly DependencyPropertyKey OverflowItemsPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(OverflowItems),
-            typeof(IReadOnlyList<OverflowActionBarItemBase>),
-            typeof(OverflowActionBar),
-            new PropertyMetadata(Array.Empty<OverflowActionBarItemBase>())
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="OverflowItems"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty OverflowItemsProperty =
-        OverflowItemsPropertyKey.DependencyProperty;
-
-    private static readonly DependencyPropertyKey HasOverflowItemsPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(HasOverflowItems),
-            typeof(bool),
-            typeof(OverflowActionBar),
-            new PropertyMetadata(false)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="HasOverflowItems"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty HasOverflowItemsProperty =
-        HasOverflowItemsPropertyKey.DependencyProperty;
-
-    /// <summary>
-    /// Gets or sets the entries to display, in order. The default is
-    /// <see langword="null"/>, which displays nothing.
-    /// </summary>
-    public IEnumerable<OverflowActionBarItemBase>? Items
+    partial void OnItemsChanged()
     {
-        get => (IEnumerable<OverflowActionBarItemBase>?)GetValue(ItemsProperty);
-        set => SetValue(ItemsProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the parameter passed to the command of every item. The
-    /// default is <see langword="null"/>.
-    /// </summary>
-    public object? CommandParameter
-    {
-        get => GetValue(CommandParameterProperty);
-        set => SetValue(CommandParameterProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the width compared against <see cref="Breakpoints"/>. The
-    /// default is <see cref="double.NaN"/>, which selects the
-    /// <see cref="SizeClass.Compact"/> size class.
-    /// </summary>
-    public double ReferenceWidth
-    {
-        get => (double)GetValue(ReferenceWidthProperty);
-        set => SetValue(ReferenceWidthProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the width thresholds that separate the size classes. The
-    /// default is <see cref="BreakpointSet.Default"/>; <see langword="null"/>
-    /// also resolves to it.
-    /// </summary>
-    public BreakpointSet? Breakpoints
-    {
-        get => (BreakpointSet?)GetValue(BreakpointsProperty);
-        set => SetValue(BreakpointsProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the tooltip and accessible name of the overflow button.
-    /// The default is <see cref="string.Empty"/>.
-    /// </summary>
-    public string OverflowButtonLabel
-    {
-        get => (string)GetValue(OverflowButtonLabelProperty);
-        set => SetValue(OverflowButtonLabelProperty, value);
-    }
-
-    /// <summary>
-    /// Gets the entries currently shown as buttons. The default is an empty
-    /// list.
-    /// </summary>
-    public IReadOnlyList<OverflowActionBarItemBase> InlineItems
-    {
-        get =>
-            (IReadOnlyList<OverflowActionBarItemBase>)
-                GetValue(InlineItemsProperty);
-        private set => SetValue(InlineItemsPropertyKey, value);
-    }
-
-    /// <summary>
-    /// Gets the entries currently listed in the menu. The default is an empty
-    /// list.
-    /// </summary>
-    public IReadOnlyList<OverflowActionBarItemBase> OverflowItems
-    {
-        get =>
-            (IReadOnlyList<OverflowActionBarItemBase>)
-                GetValue(OverflowItemsProperty);
-        private set => SetValue(OverflowItemsPropertyKey, value);
-    }
-
-    /// <summary>
-    /// Gets whether the menu has at least one entry. The default is
-    /// <see langword="false"/>.
-    /// </summary>
-    public bool HasOverflowItems
-    {
-        get => (bool)GetValue(HasOverflowItemsProperty);
-        private set => SetValue(HasOverflowItemsPropertyKey, value);
+        Refresh(force: true);
     }
 
     /// <inheritdoc />
     public override void OnApplyTemplate()
     {
-        if (_overflowButton is not null)
-        {
-            _overflowButton.Click -= OnOverflowButtonClick;
-        }
+        _overflowButton?.Click -= OnOverflowButtonClick;
 
         base.OnApplyTemplate();
 
         _overflowButton = GetTemplateChild(OverflowButtonPart) as ButtonBase;
 
-        if (_overflowButton is not null)
-        {
-            _overflowButton.Click += OnOverflowButtonClick;
-        }
+        _overflowButton?.Click += OnOverflowButtonClick;
     }
 
-    private static void OnItemsChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    private void OnLayoutInputChanged()
     {
-        ((OverflowActionBar)d).Refresh(force: true);
-    }
-
-    private static void OnLayoutInputChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
-    {
-        ((OverflowActionBar)d).Refresh(force: false);
+        Refresh(force: false);
     }
 
     private void Refresh(bool force)

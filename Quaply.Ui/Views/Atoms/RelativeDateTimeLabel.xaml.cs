@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.Views.Atoms;
 
@@ -25,7 +26,36 @@ namespace Quaply.Ui.Views.Atoms;
 /// /&gt;
 /// </code>
 /// </remarks>
-public class RelativeDateTimeLabel : Control
+[DependencyProperty<DateTime?>(
+    "Value",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Value"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the date and time to display. The default is
+        <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "Prefix",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Prefix"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the text shown before the relative time. The default is
+        <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+public partial class RelativeDateTimeLabel : Control
 {
     static RelativeDateTimeLabel()
     {
@@ -33,47 +63,5 @@ public class RelativeDateTimeLabel : Control
             typeof(RelativeDateTimeLabel),
             new FrameworkPropertyMetadata(typeof(RelativeDateTimeLabel))
         );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="Value"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ValueProperty =
-        DependencyProperty.Register(
-            nameof(Value),
-            typeof(DateTime?),
-            typeof(RelativeDateTimeLabel),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Prefix"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PrefixProperty =
-        DependencyProperty.Register(
-            nameof(Prefix),
-            typeof(string),
-            typeof(RelativeDateTimeLabel),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Gets or sets the date and time to display. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public DateTime? Value
-    {
-        get => (DateTime?)GetValue(ValueProperty);
-        set => SetValue(ValueProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the text shown before the relative time. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string Prefix
-    {
-        get => (string)GetValue(PrefixProperty);
-        set => SetValue(PrefixProperty, value);
     }
 }

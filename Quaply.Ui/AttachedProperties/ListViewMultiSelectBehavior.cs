@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using DependencyPropertyGenerator;
 using Quaply.Ui.Interfaces;
 
 namespace Quaply.Ui.AttachedProperties;
@@ -33,7 +34,31 @@ namespace Quaply.Ui.AttachedProperties;
 /// </code>
 /// Items must implement <see cref="ISelectableItem"/>.
 /// </summary>
-public static class ListViewMultiSelectBehavior
+[AttachedDependencyProperty<bool, DependencyObject>(
+    "IsEnabled",
+    XmlDocumentation = """
+        <summary>
+        Identifies the IsEnabled attached dependency property.
+        </summary>
+        """
+)]
+[AttachedDependencyProperty<ICommand, DependencyObject>(
+    "AfterSyncCommand",
+    XmlDocumentation = """
+        <summary>
+        Identifies the AfterSyncCommand attached dependency property.
+        </summary>
+        """
+)]
+[AttachedDependencyProperty<ListBox, DependencyObject>(
+    "SelectAllFor",
+    XmlDocumentation = """
+        <summary>
+        Identifies the SelectAllFor attached dependency property.
+        </summary>
+        """
+)]
+public static partial class ListViewMultiSelectBehavior
 {
     private enum SelectionGesture
     {
@@ -53,56 +78,20 @@ public static class ListViewMultiSelectBehavior
     private static readonly ConditionalWeakTable<ListBox, ListState> _states =
     [];
 
-    public static readonly DependencyProperty IsEnabledProperty =
-        DependencyProperty.RegisterAttached(
-            "IsEnabled",
-            typeof(bool),
-            typeof(ListViewMultiSelectBehavior),
-            new PropertyMetadata(false, OnIsEnabledChanged)
-        );
-
     // Invoked after every sync so the owning ViewModel can refresh derived
     // state (SelectedCount, IsAllSelected, ...). A command keeps the behavior
     // ViewModel-agnostic.
-    public static readonly DependencyProperty AfterSyncCommandProperty =
-        DependencyProperty.RegisterAttached(
-            "AfterSyncCommand",
-            typeof(ICommand),
-            typeof(ListViewMultiSelectBehavior),
-            new PropertyMetadata(null)
-        );
-
-    public static readonly DependencyProperty SelectAllForProperty =
-        DependencyProperty.RegisterAttached(
-            "SelectAllFor",
-            typeof(ListBox),
-            typeof(ListViewMultiSelectBehavior),
-            new PropertyMetadata(null, OnSelectAllForChanged)
-        );
-
-    // --- IsEnabled ---
-
-    public static void SetIsEnabled(DependencyObject element, bool value)
-    {
-        element.SetValue(IsEnabledProperty, value);
-    }
-
-    public static bool GetIsEnabled(DependencyObject element)
-    {
-        return (bool)element.GetValue(IsEnabledProperty);
-    }
-
-    private static void OnIsEnabledChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
+    static partial void OnIsEnabledChanged(
+        DependencyObject dependencyObject,
+        bool newValue
     )
     {
-        if (d is not ListBox list)
+        if (dependencyObject is not ListBox list)
         {
             return;
         }
 
-        if ((bool)e.NewValue)
+        if (newValue)
         {
             list.PreviewMouseLeftButtonDown += OnPreviewMouseLeftButtonDown;
             list.SelectionChanged += OnSelectionChanged;
@@ -115,46 +104,19 @@ public static class ListViewMultiSelectBehavior
         }
     }
 
-    // --- AfterSyncCommand ---
-
-    public static void SetAfterSyncCommand(
-        DependencyObject element,
-        ICommand? value
+    static partial void OnSelectAllForChanged(
+        DependencyObject dependencyObject,
+        ListBox? newValue
     )
     {
-        element.SetValue(AfterSyncCommandProperty, value);
-    }
-
-    public static ICommand? GetAfterSyncCommand(DependencyObject element)
-    {
-        return (ICommand?)element.GetValue(AfterSyncCommandProperty);
-    }
-
-    // --- SelectAllFor ---
-
-    public static void SetSelectAllFor(DependencyObject element, ListBox? value)
-    {
-        element.SetValue(SelectAllForProperty, value);
-    }
-
-    public static ListBox? GetSelectAllFor(DependencyObject element)
-    {
-        return (ListBox?)element.GetValue(SelectAllForProperty);
-    }
-
-    private static void OnSelectAllForChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
-    {
-        if (d is not CheckBox checkBox)
+        if (dependencyObject is not CheckBox checkBox)
         {
             return;
         }
 
         checkBox.Click -= OnSelectAllCheckBoxClick;
 
-        if (e.NewValue is ListBox)
+        if (newValue is not null)
         {
             checkBox.Click += OnSelectAllCheckBoxClick;
         }

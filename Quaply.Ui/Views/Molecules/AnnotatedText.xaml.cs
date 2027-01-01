@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.Views.Molecules;
 
@@ -27,7 +28,42 @@ namespace Quaply.Ui.Views.Molecules;
 /// /&gt;
 /// </code>
 /// </remarks>
-public class AnnotatedText : Control
+[AddOwner<string, TextBlock>(
+    "Text",
+    XmlDocumentation = "<inheritdoc cref=\"TextBlock.TextProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"TextBlock.Text\"/>"
+)]
+[DependencyProperty<string>(
+    "SecondaryText",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="SecondaryText"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the secondary text displayed by the control when
+        <see cref="IsSecondaryTextVisible"/> is <see langword="true"/>.
+        The default is <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<bool>(
+    "IsSecondaryTextVisible",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="IsSecondaryTextVisible"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets whether the secondary text is visible.
+        The default is <see langword="false"/>.
+        </summary>
+        """
+)]
+public partial class AnnotatedText : Control
 {
     static AnnotatedText()
     {
@@ -35,69 +71,5 @@ public class AnnotatedText : Control
             typeof(AnnotatedText),
             new FrameworkPropertyMetadata(typeof(AnnotatedText))
         );
-    }
-
-    /// <summary>
-    /// Identifies the <see cref="Text"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty TextProperty =
-        DependencyProperty.Register(
-            nameof(Text),
-            typeof(string),
-            typeof(AnnotatedText),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="SecondaryText"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty SecondaryTextProperty =
-        DependencyProperty.Register(
-            nameof(SecondaryText),
-            typeof(string),
-            typeof(AnnotatedText),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsSecondaryTextVisible"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsSecondaryTextVisibleProperty =
-        DependencyProperty.Register(
-            nameof(IsSecondaryTextVisible),
-            typeof(bool),
-            typeof(AnnotatedText),
-            new PropertyMetadata(false)
-        );
-
-    /// <summary>
-    /// Gets or sets the primary text displayed by the control. The default is
-    /// <see cref="string.Empty"/>.
-    /// </summary>
-    public string Text
-    {
-        get => (string)GetValue(TextProperty);
-        set => SetValue(TextProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the secondary text displayed by the control when
-    /// <see cref="IsSecondaryTextVisible"/> is <see langword="true"/>.
-    /// The default is <see cref="string.Empty"/>.
-    /// </summary>
-    public string SecondaryText
-    {
-        get => (string)GetValue(SecondaryTextProperty);
-        set => SetValue(SecondaryTextProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets whether the secondary text is visible.
-    /// The default is <see langword="false"/>.
-    /// </summary>
-    public bool IsSecondaryTextVisible
-    {
-        get => (bool)GetValue(IsSecondaryTextVisibleProperty);
-        set => SetValue(IsSecondaryTextVisibleProperty, value);
     }
 }

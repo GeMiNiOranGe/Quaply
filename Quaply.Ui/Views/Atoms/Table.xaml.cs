@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
+using DependencyPropertyGenerator;
 using Quaply.Ui.Views.Atoms.Primitives;
 
 namespace Quaply.Ui.Views.Atoms;
@@ -49,7 +50,38 @@ namespace Quaply.Ui.Views.Atoms;
 /// </code>
 /// </remarks>
 [ContentProperty(nameof(Columns))]
-public sealed class Table : ListView
+[DependencyProperty<double>(
+    "ReferenceWidth",
+    DefaultValue = double.NaN,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ReferenceWidth"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the width used to pick each column's size class. The
+        default is <see cref="double.NaN"/>, which uses the control's own width.
+        </summary>
+        """
+)]
+[DependencyProperty<IReadOnlyList<TableColumn>>(
+    "ResolvedColumns",
+    DefaultValueExpression = "global::System.Array.Empty<global::Quaply.Ui.Views.Atoms.Primitives.TableColumn>()",
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ResolvedColumns"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets the physical columns resolved for the current width. The default
+        is an empty list.
+        </summary>
+        """
+)]
+public partial class Table : ListView
 {
     private const string HeaderHostPartName = "PART_HeaderHost";
     private const string ScrollViewerPartName = "PART_ScrollViewer";
@@ -66,56 +98,16 @@ public sealed class Table : ListView
         );
     }
 
-    /// <summary>
-    /// Identifies the <see cref="ReferenceWidth"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ReferenceWidthProperty =
-        DependencyProperty.Register(
-            nameof(ReferenceWidth),
-            typeof(double),
-            typeof(Table),
-            new PropertyMetadata(double.NaN, OnReferenceWidthChanged)
-        );
-
-    private static readonly DependencyPropertyKey ResolvedColumnsPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(ResolvedColumns),
-            typeof(IReadOnlyList<TableColumn>),
-            typeof(Table),
-            new PropertyMetadata(Array.Empty<TableColumn>())
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="ResolvedColumns"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ResolvedColumnsProperty =
-        ResolvedColumnsPropertyKey.DependencyProperty;
+    partial void OnReferenceWidthChanged()
+    {
+        Refresh();
+    }
 
     /// <summary>
     /// Gets the ordered logical columns: <see cref="TableColumn"/> or
     /// <see cref="AdaptiveTableColumn"/>.
     /// </summary>
     public ObservableCollection<TableColumnBase> Columns { get; } = [];
-
-    /// <summary>
-    /// Gets or sets the width used to pick each column's size class. The
-    /// default is <see cref="double.NaN"/>, which uses the control's own width.
-    /// </summary>
-    public double ReferenceWidth
-    {
-        get => (double)GetValue(ReferenceWidthProperty);
-        set => SetValue(ReferenceWidthProperty, value);
-    }
-
-    /// <summary>
-    /// Gets the physical columns resolved for the current width. The default
-    /// is an empty list.
-    /// </summary>
-    public IReadOnlyList<TableColumn> ResolvedColumns
-    {
-        get => (IReadOnlyList<TableColumn>)GetValue(ResolvedColumnsProperty);
-        private set => SetValue(ResolvedColumnsPropertyKey, value);
-    }
 
     public override void OnApplyTemplate()
     {
@@ -174,14 +166,6 @@ public sealed class Table : ListView
         {
             Refresh();
         }
-    }
-
-    private static void OnReferenceWidthChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
-    {
-        ((Table)d).Refresh();
     }
 
     private void Refresh()

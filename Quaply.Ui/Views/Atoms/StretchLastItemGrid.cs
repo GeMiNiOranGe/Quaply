@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.Views.Atoms;
 
@@ -36,33 +37,25 @@ namespace Quaply.Ui.Views.Atoms;
 /// &lt;/atoms:StretchLastItemGrid&gt;
 /// </code>
 /// </remarks>
-public sealed class StretchLastItemGrid : Panel
+[DependencyProperty<int>(
+    "Columns",
+    DefaultValue = 1,
+    AffectsMeasure = true,
+    AffectsArrange = true,
+    Validate = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Columns"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the number of columns. The default is <c>1</c>.
+        </summary>
+        """
+)]
+public sealed partial class StretchLastItemGrid : Panel
 {
-    /// <summary>
-    /// Identifies the <see cref="Columns"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ColumnsProperty =
-        DependencyProperty.Register(
-            nameof(Columns),
-            typeof(int),
-            typeof(StretchLastItemGrid),
-            new FrameworkPropertyMetadata(
-                1,
-                FrameworkPropertyMetadataOptions.AffectsMeasure
-                    | FrameworkPropertyMetadataOptions.AffectsArrange
-            ),
-            IsValidColumns
-        );
-
-    /// <summary>
-    /// Gets or sets the number of columns. The default is <c>1</c>.
-    /// </summary>
-    public int Columns
-    {
-        get => (int)GetValue(ColumnsProperty);
-        set => SetValue(ColumnsProperty, value);
-    }
-
     /// <inheritdoc />
     protected override Size MeasureOverride(Size availableSize)
     {
@@ -146,9 +139,9 @@ public sealed class StretchLastItemGrid : Panel
         return finalSize;
     }
 
-    private static bool IsValidColumns(object value)
+    private static partial bool IsColumnsValid(int? value)
     {
-        return value is int count && count >= 1;
+        return value.HasValue && value.Value >= 1;
     }
 
     private static int GetRowCount(int itemCount, int columns)

@@ -1,7 +1,8 @@
 using System.Collections;
-using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using DependencyPropertyGenerator;
+using Quaply.Ui.Views.Molecules;
 
 namespace Quaply.Ui.Views.Organisms;
 
@@ -65,245 +66,142 @@ namespace Quaply.Ui.Views.Organisms;
 /// /&gt;
 /// </code>
 /// </remarks>
+[AddOwner<string, AnnotatedText>(
+    "Text",
+    XmlDocumentation = "<inheritdoc cref=\"AnnotatedText.TextProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"AnnotatedText.Text\"/>"
+)]
+[AddOwner<string, AnnotatedText>(
+    "SecondaryText",
+    XmlDocumentation = "<inheritdoc cref=\"AnnotatedText.SecondaryTextProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"AnnotatedText.SecondaryText\"/>"
+)]
+[AddOwner<bool, AnnotatedText>(
+    "IsSecondaryTextVisible",
+    XmlDocumentation = "<inheritdoc cref=\"AnnotatedText.IsSecondaryTextVisibleProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"AnnotatedText.IsSecondaryTextVisible\"/>"
+)]
+[DependencyProperty<string>(
+    "PageSizeLabel",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="PageSizeLabel"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the label displayed beside the page size selector.
+        The default is <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<IEnumerable>(
+    "PageSizeOptions",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="PageSizeOptions"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the collection of page sizes the user can choose from.
+        The default is <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<object>(
+    "PageSize",
+    DefaultBindingMode = DefaultBindingMode.TwoWay,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="PageSize"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the currently selected page size. The default is
+        <see langword="null"/>, which means no page size is selected.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "PageIndicatorText",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="PageIndicatorText"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the text displayed beside the navigation buttons, for example
+        the current page position. The default is <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<ICommand>(
+    "PreviousPageCommand",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="PreviousPageCommand"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the command executed when the previous page button is clicked.
+        The default is <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "PreviousPageToolTip",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="PreviousPageToolTip"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the tooltip shown on the previous page button.
+        The default is <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<ICommand>(
+    "NextPageCommand",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="NextPageCommand"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the command executed when the next page button is clicked.
+        The default is <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<string>(
+    "NextPageToolTip",
+    DefaultValue = "",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="NextPageToolTip"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the tooltip shown on the next page button.
+        The default is <see cref="string.Empty"/>.
+        </summary>
+        """
+)]
 public partial class PaginationFooter : UserControl
 {
-    /// <summary>
-    /// Identifies the <see cref="Text"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty TextProperty =
-        DependencyProperty.Register(
-            nameof(Text),
-            typeof(string),
-            typeof(PaginationFooter),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="SecondaryText"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty SecondaryTextProperty =
-        DependencyProperty.Register(
-            nameof(SecondaryText),
-            typeof(string),
-            typeof(PaginationFooter),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="IsSecondaryTextVisible"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty IsSecondaryTextVisibleProperty =
-        DependencyProperty.Register(
-            nameof(IsSecondaryTextVisible),
-            typeof(bool),
-            typeof(PaginationFooter),
-            new PropertyMetadata(false)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="PageSizeLabel"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PageSizeLabelProperty =
-        DependencyProperty.Register(
-            nameof(PageSizeLabel),
-            typeof(string),
-            typeof(PaginationFooter),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="PageSizeOptions"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PageSizeOptionsProperty =
-        DependencyProperty.Register(
-            nameof(PageSizeOptions),
-            typeof(IEnumerable),
-            typeof(PaginationFooter),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="PageSize"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PageSizeProperty =
-        DependencyProperty.Register(
-            nameof(PageSize),
-            typeof(object),
-            typeof(PaginationFooter),
-            new FrameworkPropertyMetadata(
-                null,
-                FrameworkPropertyMetadataOptions.BindsTwoWayByDefault
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="PageIndicatorText"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PageIndicatorTextProperty =
-        DependencyProperty.Register(
-            nameof(PageIndicatorText),
-            typeof(string),
-            typeof(PaginationFooter),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="PreviousPageCommand"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PreviousPageCommandProperty =
-        DependencyProperty.Register(
-            nameof(PreviousPageCommand),
-            typeof(ICommand),
-            typeof(PaginationFooter),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="PreviousPageToolTip"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty PreviousPageToolTipProperty =
-        DependencyProperty.Register(
-            nameof(PreviousPageToolTip),
-            typeof(string),
-            typeof(PaginationFooter),
-            new PropertyMetadata(string.Empty)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="NextPageCommand"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty NextPageCommandProperty =
-        DependencyProperty.Register(
-            nameof(NextPageCommand),
-            typeof(ICommand),
-            typeof(PaginationFooter),
-            new PropertyMetadata(null)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="NextPageToolTip"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty NextPageToolTipProperty =
-        DependencyProperty.Register(
-            nameof(NextPageToolTip),
-            typeof(string),
-            typeof(PaginationFooter),
-            new PropertyMetadata(string.Empty)
-        );
-
     public PaginationFooter()
     {
         InitializeComponent();
-    }
-
-    /// <summary>
-    /// Gets or sets the primary text displayed on the left side of the footer.
-    /// The default is <see cref="string.Empty"/>.
-    /// </summary>
-    public string Text
-    {
-        get => (string)GetValue(TextProperty);
-        set => SetValue(TextProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the secondary text displayed beside the primary text when
-    /// <see cref="IsSecondaryTextVisible"/> is <see langword="true"/>.
-    /// The default is <see cref="string.Empty"/>.
-    /// </summary>
-    public string SecondaryText
-    {
-        get => (string)GetValue(SecondaryTextProperty);
-        set => SetValue(SecondaryTextProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether the secondary text is visible.
-    /// The default is <see langword="false"/>.
-    /// </summary>
-    public bool IsSecondaryTextVisible
-    {
-        get => (bool)GetValue(IsSecondaryTextVisibleProperty);
-        set => SetValue(IsSecondaryTextVisibleProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the label displayed beside the page size selector.
-    /// The default is <see cref="string.Empty"/>.
-    /// </summary>
-    public string PageSizeLabel
-    {
-        get => (string)GetValue(PageSizeLabelProperty);
-        set => SetValue(PageSizeLabelProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the collection of page sizes the user can choose from.
-    /// The default is <see langword="null"/>.
-    /// </summary>
-    public IEnumerable? PageSizeOptions
-    {
-        get => (IEnumerable?)GetValue(PageSizeOptionsProperty);
-        set => SetValue(PageSizeOptionsProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the currently selected page size. The default is
-    /// <see langword="null"/>, which means no page size is selected.
-    /// </summary>
-    public object? PageSize
-    {
-        get => GetValue(PageSizeProperty);
-        set => SetValue(PageSizeProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the text displayed beside the navigation buttons, for example
-    /// the current page position. The default is <see cref="string.Empty"/>.
-    /// </summary>
-    public string PageIndicatorText
-    {
-        get => (string)GetValue(PageIndicatorTextProperty);
-        set => SetValue(PageIndicatorTextProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the command executed when the previous page button is clicked.
-    /// The default is <see langword="null"/>.
-    /// </summary>
-    public ICommand? PreviousPageCommand
-    {
-        get => (ICommand?)GetValue(PreviousPageCommandProperty);
-        set => SetValue(PreviousPageCommandProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the tooltip shown on the previous page button.
-    /// The default is <see cref="string.Empty"/>.
-    /// </summary>
-    public string PreviousPageToolTip
-    {
-        get => (string)GetValue(PreviousPageToolTipProperty);
-        set => SetValue(PreviousPageToolTipProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the command executed when the next page button is clicked.
-    /// The default is <see langword="null"/>.
-    /// </summary>
-    public ICommand? NextPageCommand
-    {
-        get => (ICommand?)GetValue(NextPageCommandProperty);
-        set => SetValue(NextPageCommandProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the tooltip shown on the next page button.
-    /// The default is <see cref="string.Empty"/>.
-    /// </summary>
-    public string NextPageToolTip
-    {
-        get => (string)GetValue(NextPageToolTipProperty);
-        set => SetValue(NextPageToolTipProperty, value);
     }
 }

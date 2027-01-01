@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using DependencyPropertyGenerator;
 using Wpf.Ui.Controls;
 
 namespace Quaply.Ui.Views.Molecules;
@@ -50,7 +51,133 @@ namespace Quaply.Ui.Views.Molecules;
 /// &lt;/molecules:SegmentedButton&gt;
 /// </code>
 /// </remarks>
-public sealed class SegmentedButton : ItemsControl
+[DependencyProperty<double>(
+    "ItemSpacing",
+    DefaultValueExpression = "DefaultItemSpacing",
+    OnChanged = nameof(OnSegmentsPropertyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ItemSpacing"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the horizontal gap between adjacent segments. The default
+        is <c>2</c>.
+        </summary>
+        """
+)]
+[DependencyProperty<Thickness>(
+    "ItemPadding",
+    DefaultValueExpression = "DefaultItemPadding",
+    OnChanged = nameof(OnSegmentsPropertyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ItemPadding"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the space between the content of a segment and its edge.
+        The default is <c>16,6,16,7</c>.
+        </summary>
+        """
+)]
+[DependencyProperty<CornerRadius>(
+    "ItemCornerRadius",
+    DefaultValueExpression = "new global::System.Windows.CornerRadius(DefaultItemCornerRadius)",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="ItemCornerRadius"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the corner radius of every segment. The default is
+        <c>4</c>.
+        </summary>
+        """
+)]
+[DependencyProperty<object>(
+    "SelectedValue",
+    OnChanged = nameof(OnSegmentsPropertyChanged),
+    DefaultBindingMode = DefaultBindingMode.TwoWay,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="SelectedValue"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the value of the selected segment. The default is
+        <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<ICommand>(
+    "Command",
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Command"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the command executed with the clicked segment's value as
+        parameter. The default is <see langword="null"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<ControlAppearance>(
+    "Appearance",
+    DefaultValue = ControlAppearance.Transparent,
+    OnChanged = nameof(OnSegmentsPropertyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="Appearance"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the appearance of segments that are not selected. The
+        default is <see cref="ControlAppearance.Transparent"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<ControlAppearance>(
+    "SelectedAppearance",
+    DefaultValue = ControlAppearance.Secondary,
+    OnChanged = nameof(OnSegmentsPropertyChanged),
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="SelectedAppearance"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets or sets the appearance of the selected segment. The default is
+        <see cref="ControlAppearance.Secondary"/>.
+        </summary>
+        """
+)]
+[DependencyProperty<CornerRadius>(
+    "FrameCornerRadius",
+    DefaultValueExpression = "new global::System.Windows.CornerRadius(DefaultItemCornerRadius + DefaultFramePadding)",
+    IsReadOnly = true,
+    XmlDocumentation = """
+        <summary>
+        Identifies the <see cref="FrameCornerRadius"/> dependency property.
+        </summary>
+        """,
+    PropertyXmlDocumentation = """
+        <summary>
+        Gets the corner radius of the frame around the segments. It is the
+        segment radius plus the frame padding, so corners stay concentric. The
+        default is <c>6</c>.
+        </summary>
+        """
+)]
+public partial class SegmentedButton : ItemsControl
 {
     private const int MinItems = 2;
     private const int MaxItems = 3;
@@ -86,112 +213,6 @@ public sealed class SegmentedButton : ItemsControl
         );
     }
 
-    /// <summary>
-    /// Identifies the <see cref="ItemSpacing"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ItemSpacingProperty =
-        DependencyProperty.Register(
-            nameof(ItemSpacing),
-            typeof(double),
-            typeof(SegmentedButton),
-            new PropertyMetadata(DefaultItemSpacing, OnSegmentsPropertyChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="ItemPadding"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ItemPaddingProperty =
-        DependencyProperty.Register(
-            nameof(ItemPadding),
-            typeof(Thickness),
-            typeof(SegmentedButton),
-            new PropertyMetadata(DefaultItemPadding, OnSegmentsPropertyChanged)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="ItemCornerRadius"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty ItemCornerRadiusProperty =
-        DependencyProperty.Register(
-            nameof(ItemCornerRadius),
-            typeof(CornerRadius),
-            typeof(SegmentedButton),
-            new PropertyMetadata(
-                new CornerRadius(DefaultItemCornerRadius),
-                OnItemCornerRadiusChanged
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="SelectedValue"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty SelectedValueProperty =
-        DependencyProperty.Register(
-            nameof(SelectedValue),
-            typeof(object),
-            typeof(SegmentedButton),
-            new FrameworkPropertyMetadata(
-                null,
-                FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
-                OnSegmentsPropertyChanged
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Command"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty CommandProperty =
-        DependencyProperty.Register(
-            nameof(Command),
-            typeof(ICommand),
-            typeof(SegmentedButton)
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="Appearance"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty AppearanceProperty =
-        DependencyProperty.Register(
-            nameof(Appearance),
-            typeof(ControlAppearance),
-            typeof(SegmentedButton),
-            new PropertyMetadata(
-                ControlAppearance.Transparent,
-                OnSegmentsPropertyChanged
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="SelectedAppearance"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty SelectedAppearanceProperty =
-        DependencyProperty.Register(
-            nameof(SelectedAppearance),
-            typeof(ControlAppearance),
-            typeof(SegmentedButton),
-            new PropertyMetadata(
-                ControlAppearance.Secondary,
-                OnSegmentsPropertyChanged
-            )
-        );
-
-    private static readonly DependencyPropertyKey FrameCornerRadiusPropertyKey =
-        DependencyProperty.RegisterReadOnly(
-            nameof(FrameCornerRadius),
-            typeof(CornerRadius),
-            typeof(SegmentedButton),
-            // Segment radius + the default frame padding.
-            new PropertyMetadata(
-                new CornerRadius(DefaultItemCornerRadius + DefaultFramePadding)
-            )
-        );
-
-    /// <summary>
-    /// Identifies the <see cref="FrameCornerRadius"/> dependency property.
-    /// </summary>
-    public static readonly DependencyProperty FrameCornerRadiusProperty =
-        FrameCornerRadiusPropertyKey.DependencyProperty;
-
     public SegmentedButton()
     {
         AddHandler(
@@ -202,83 +223,12 @@ public sealed class SegmentedButton : ItemsControl
         Loaded += OnLoaded;
     }
 
-    /// <summary>
-    /// Gets or sets the horizontal gap between adjacent segments. The default
-    /// is <c>2</c>.
-    /// </summary>
-    public double ItemSpacing
+    partial void OnItemCornerRadiusChanged()
     {
-        get => (double)GetValue(ItemSpacingProperty);
-        set => SetValue(ItemSpacingProperty, value);
+        SegmentedButton control = this;
+        control.UpdateFrameCornerRadius();
+        control.RefreshSegments();
     }
-
-    /// <summary>
-    /// Gets or sets the space between the content of a segment and its edge.
-    /// The default is <c>16,6,16,7</c>.
-    /// </summary>
-    public Thickness ItemPadding
-    {
-        get => (Thickness)GetValue(ItemPaddingProperty);
-        set => SetValue(ItemPaddingProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the corner radius of every segment. The default is
-    /// <c>4</c>.
-    /// </summary>
-    public CornerRadius ItemCornerRadius
-    {
-        get => (CornerRadius)GetValue(ItemCornerRadiusProperty);
-        set => SetValue(ItemCornerRadiusProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the value of the selected segment. The default is
-    /// <see langword="null"/>.
-    /// </summary>
-    public object? SelectedValue
-    {
-        get => GetValue(SelectedValueProperty);
-        set => SetValue(SelectedValueProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the command executed with the clicked segment's value as
-    /// parameter. The default is <see langword="null"/>.
-    /// </summary>
-    public ICommand? Command
-    {
-        get => (ICommand?)GetValue(CommandProperty);
-        set => SetValue(CommandProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the appearance of segments that are not selected. The
-    /// default is <see cref="ControlAppearance.Transparent"/>.
-    /// </summary>
-    public ControlAppearance Appearance
-    {
-        get => (ControlAppearance)GetValue(AppearanceProperty);
-        set => SetValue(AppearanceProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the appearance of the selected segment. The default is
-    /// <see cref="ControlAppearance.Secondary"/>.
-    /// </summary>
-    public ControlAppearance SelectedAppearance
-    {
-        get => (ControlAppearance)GetValue(SelectedAppearanceProperty);
-        set => SetValue(SelectedAppearanceProperty, value);
-    }
-
-    /// <summary>
-    /// Gets the corner radius of the frame around the segments. It is the
-    /// segment radius plus the frame padding, so corners stay concentric. The
-    /// default is <c>6</c>.
-    /// </summary>
-    public CornerRadius FrameCornerRadius =>
-        (CornerRadius)GetValue(FrameCornerRadiusProperty);
 
     protected override bool IsItemItsOwnContainerOverride(object item)
     {
@@ -313,22 +263,9 @@ public sealed class SegmentedButton : ItemsControl
         ((SegmentedButton)d).UpdateFrameCornerRadius();
     }
 
-    private static void OnItemCornerRadiusChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
+    private void OnSegmentsPropertyChanged()
     {
-        var control = (SegmentedButton)d;
-        control.UpdateFrameCornerRadius();
-        control.RefreshSegments();
-    }
-
-    private static void OnSegmentsPropertyChanged(
-        DependencyObject d,
-        DependencyPropertyChangedEventArgs e
-    )
-    {
-        ((SegmentedButton)d).RefreshSegments();
+        RefreshSegments();
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
