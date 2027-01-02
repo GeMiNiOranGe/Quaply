@@ -7,8 +7,8 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a small title above a list of
-/// items, or an empty text when none of the items is displayed.
+/// A control that displays a small title above a list of items, or an empty
+/// text when none of the items is displayed.
 /// </summary>
 ///
 /// <remarks>
@@ -22,13 +22,7 @@ namespace Quaply.Ui.Views.Molecules;
 /// <see cref="UIElement"/> always count as displayed, and
 /// <see cref="Visibility.Hidden"/> is not treated as empty. Emptiness is
 /// re-evaluated when items are added or removed and when the visibility of an
-/// item changes. <see cref="EmptyText"/> is empty by default, so an empty
-/// section shows only its header.
-/// </para>
-/// <para>
-/// The visual structure lives in the default
-/// <see cref="ControlTemplate"/> (Themes/Generic.xaml) and can be replaced by
-/// the consumer.
+/// item changes.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -67,7 +61,8 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the text displayed instead of the items when the section
-        is empty. The default is <see cref="string.Empty"/>.
+        is empty. The default is <see cref="string.Empty"/>, so an empty section
+        shows only its header.
         </summary>
         """
 )]

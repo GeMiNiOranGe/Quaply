@@ -5,17 +5,13 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Molecules.Primitives;
 
 /// <summary>
-/// A presentational molecule that arranges a label, content and validation text.
+/// A control that arranges a label, content and validation text.
 /// </summary>
 ///
 /// <remarks>
 /// <para>
 /// The control presents the supplied label and error text; validation logic
 /// remains with the consumer.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>

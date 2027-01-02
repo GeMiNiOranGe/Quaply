@@ -10,8 +10,8 @@ using Wpf.Ui.Controls;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a label beside a row of mutually
-/// exclusive segmented buttons.
+/// A control that displays a label beside a row of mutually exclusive segmented
+/// buttons.
 /// </summary>
 ///
 /// <remarks>
@@ -26,11 +26,6 @@ namespace Quaply.Ui.Views.Molecules;
 /// Every forwarded property starts with the default of the matching
 /// <see cref="SegmentedButton"/> property, so both controls look the same
 /// until a value is set. <see cref="SelectedValue"/> binds two-way by default.
-/// The label is empty by default.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>

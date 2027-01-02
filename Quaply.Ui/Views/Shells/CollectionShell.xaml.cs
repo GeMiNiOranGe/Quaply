@@ -5,7 +5,7 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Shells;
 
 /// <summary>
-/// A presentational template that displays a header, a switchable body and
+/// A control that displays a header, a switchable body and
 /// a footer stacked vertically.
 /// </summary>
 ///
@@ -14,18 +14,6 @@ namespace Quaply.Ui.Views.Shells;
 /// The control does not decide when it is empty and does not supply any
 /// items. The consumer sets <see cref="HasItems"/> and provides the content
 /// for each view mode.
-/// </para>
-/// <para>
-/// <see cref="HeaderContent"/> and <see cref="FooterContent"/> are collapsed
-/// when they are <see langword="null"/>. When <see cref="HasItems"/> is
-/// <see langword="false"/>, <see cref="EmptyContent"/> replaces the body
-/// in every view mode. Changing <see cref="ViewMode"/> swaps the template, so
-/// only the content of the active mode is part of the visual tree. All
-/// content properties are empty by default.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -58,7 +46,7 @@ namespace Quaply.Ui.Views.Shells;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the content displayed above the body. The default is
-        <see langword="null"/>.
+        <see langword="null"/>, which collapses the header.
         </summary>
         """
 )]
@@ -72,7 +60,7 @@ namespace Quaply.Ui.Views.Shells;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the content displayed below the body. The default is
-        <see langword="null"/>.
+        <see langword="null"/>, which collapses the footer.
         </summary>
         """
 )]
@@ -115,9 +103,9 @@ namespace Quaply.Ui.Views.Shells;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the content displayed in place of the body when
-        <see cref="HasItems"/> is <see langword="false"/>. The default is
-        <see langword="null"/>.
+        Gets or sets the content displayed in place of the body in every view
+        mode when <see cref="HasItems"/> is <see langword="false"/>. The default
+        is <see langword="null"/>.
         </summary>
         """
 )]
@@ -163,7 +151,9 @@ namespace Quaply.Ui.Views.Shells;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets how the body content is laid out. The default is
-        <see cref="CollectionShellViewMode.Table"/>.
+        <see cref="CollectionShellViewMode.Table"/>. Changing it swaps the
+        template, so only the content of the active mode is part of the visual
+        tree.
         </summary>
         """
 )]

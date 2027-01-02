@@ -5,8 +5,7 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Molecules.Primitives;
 
 /// <summary>
-/// A presentational molecule that displays a label beside a single piece of
-/// content on one row.
+/// A control that displays a label beside a single piece of content on one row.
 /// </summary>
 ///
 /// <remarks>
@@ -20,17 +19,6 @@ namespace Quaply.Ui.Views.Molecules.Primitives;
 /// only fills the remaining width when
 /// <see cref="Control.HorizontalContentAlignment"/> is set to
 /// <see cref="HorizontalAlignment.Stretch"/>.
-/// </para>
-/// <para>
-/// The label column joins a shared size group only when
-/// <see cref="LabelSharedSizeGroup"/> is set. Instances with the same group
-/// name inside an element that sets <c>Grid.IsSharedSizeScope="True"</c> use
-/// the width of the widest label; otherwise each instance sizes its label
-/// column to its own text.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -79,9 +67,12 @@ namespace Quaply.Ui.Views.Molecules.Primitives;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the name of the shared size group of the label column. The
+        default is <see langword="null"/>, which means the label column is not
+        shared. Instances with the same name inside an element that sets
+        <c>Grid.IsSharedSizeScope="True"</c> use the width of the widest label;
+        otherwise each instance sizes its label column to its own text. The
         name may contain only letters, digits and underscores, and must not
-        start with a digit. The default is <see langword="null"/>, which means
-        the label column is not shared.
+        start with a digit.
         </summary>
         """
 )]

@@ -3,7 +3,7 @@ using System.Windows.Controls;
 namespace Quaply.Ui.Views.Pages;
 
 /// <summary>
-/// Interaction logic for WorkExperienceRecoveryPage.xaml
+/// A page that restores work-experience items from recovery entries.
 /// </summary>
 public partial class WorkExperienceRecoveryPage : UserControl
 {

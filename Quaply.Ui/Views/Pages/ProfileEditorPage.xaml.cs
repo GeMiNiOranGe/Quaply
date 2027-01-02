@@ -3,7 +3,7 @@
 namespace Quaply.Ui.Views.Pages;
 
 /// <summary>
-/// Interaction logic for ProfileEditorPage.xaml
+/// A page that provides editing controls for a profile.
 /// </summary>
 public partial class ProfileEditorPage : UserControl
 {

@@ -9,8 +9,8 @@ using Quaply.Ui.Views.Molecules.Primitives;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a row of icon-only buttons and
-/// moves the ones that do not fit the available width into an overflow menu.
+/// A control that displays a row of icon-only buttons and moves the ones that
+/// do not fit the available width into an overflow menu.
 /// </summary>
 ///
 /// <remarks>
@@ -24,9 +24,7 @@ namespace Quaply.Ui.Views.Molecules;
 /// <para>
 /// The size class is resolved from <see cref="ReferenceWidth"/> and
 /// <see cref="Breakpoints"/>, never from the width of the control itself, so
-/// the control is safe in an auto-sized container. While
-/// <see cref="ReferenceWidth"/> is <see cref="double.NaN"/>, the
-/// <see cref="SizeClass.Compact"/> size class is used. An item is shown as a
+/// the control is safe in an auto-sized container. An item is shown as a
 /// button when the size class is at least its
 /// <see cref="OverflowActionBarItem.MinSizeClass"/>; otherwise it is listed in
 /// the menu. Both lists keep the order of <see cref="Items"/>.
@@ -41,15 +39,11 @@ namespace Quaply.Ui.Views.Molecules;
 /// Every button and menu entry receives its own copy of the icon of its item,
 /// so one <see cref="Items"/> can be assigned to any number of bars. The menu
 /// is created when the overflow button is clicked and discarded afterwards.
-/// The placement is computed when <see cref="Items"/> is assigned or the size
-/// class changes; adding or removing entries later is not tracked.
 /// </para>
 /// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer. A replacement
-/// template should present <see cref="InlineItems"/> and name its overflow
-/// button <c>PART_OverflowButton</c>, because the control opens the menu from
-/// it.
+/// A replacement template should present <see cref="InlineItems"/> and name its
+/// overflow button <c>PART_OverflowButton</c>, because the control opens the
+/// menu from it.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -73,7 +67,9 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the entries to display, in order. The default is
-        <see langword="null"/>, which displays nothing.
+        <see langword="null"/>, which displays nothing. The placement is
+        computed when this is assigned or the size class changes; adding or
+        removing entries later is not tracked.
         </summary>
         """
 )]
@@ -95,7 +91,8 @@ namespace Quaply.Ui.Views.Molecules;
         <summary>
         Gets or sets the width compared against <see cref="Breakpoints"/>. The
         default is <see cref="double.NaN"/>, which selects the
-        <see cref="SizeClass.Compact"/> size class.
+        <see cref="SizeClass.Compact"/> size class, as does a value that is not
+        positive.
         </summary>
         """
 )]

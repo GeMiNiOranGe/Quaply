@@ -5,7 +5,7 @@ using UiTextBox = Wpf.Ui.Controls.TextBox;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// Interaction logic for PrefixedTextBoxField.xaml
+/// A field that displays a prefix beside a text input.
 /// </summary>
 [DependencyProperty<string>(
     "Label",
@@ -52,6 +52,7 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the text value. The default is <see cref="string.Empty"/>.
+        The property binds two-way by default.
         </summary>
         """
 )]

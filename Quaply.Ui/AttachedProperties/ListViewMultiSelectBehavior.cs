@@ -8,11 +8,18 @@ using Quaply.Ui.Interfaces;
 namespace Quaply.Ui.AttachedProperties;
 
 /// <summary>
-/// Keeps a list's checkbox column (<see cref="ISelectableItem.IsSelected"/>) in
-/// sync with its native row selection (click / Ctrl+Click / Shift+Click), and
-/// optionally wires up a "Select All" header checkbox. The
-/// <see cref="ListBox"/> (so <c>ListView</c>) counterpart of
-/// <c>DataGridMultiSelectBehavior</c>.
+/// Keeps the checkbox column of a list in sync with its native row selection.
+/// </summary>
+///
+/// <remarks>
+/// <para>
+/// The sync follows click, Ctrl+Click and Shift+Click, and can also wire up a
+/// "Select All" header checkbox. This is the <see cref="ListBox"/> (so
+/// <c>ListView</c>) counterpart of <c>DataGridMultiSelectBehavior</c>. Items
+/// must implement <see cref="ISelectableItem"/>; its
+/// <see cref="ISelectableItem.IsSelected"/> property drives the checkbox
+/// column.
+/// </para>
 /// <para>
 /// Unlike a DataGrid row, a list item does not select itself when the click
 /// lands on a control that handles the mouse (a CheckBox, a Button). So a click
@@ -20,6 +27,8 @@ namespace Quaply.Ui.AttachedProperties;
 /// the derived state), and a click on an action button does not change the
 /// selection at all.
 /// </para>
+///
+/// <para><b>Example</b></para>
 /// <code>
 /// &lt;atoms:Table
 ///   behaviors:ListViewMultiSelectBehavior.IsEnabled="True"
@@ -27,18 +36,24 @@ namespace Quaply.Ui.AttachedProperties;
 /// /&gt;
 ///
 /// &lt;CheckBox
-///   behaviors:ListViewMultiSelectBehavior.SelectAllFor="{Binding ...}"
+///   behaviors:ListViewMultiSelectBehavior.SelectAllFor="{Binding ElementName=ItemsList}"
 ///   IsChecked="{Binding IsAllSelected}"
 ///   IsThreeState="True"
 /// /&gt;
 /// </code>
-/// Items must implement <see cref="ISelectableItem"/>.
-/// </summary>
+/// </remarks>
 [AttachedDependencyProperty<bool, DependencyObject>(
     "IsEnabled",
     XmlDocumentation = """
         <summary>
         Identifies the IsEnabled attached dependency property.
+        </summary>
+        """,
+    GetterXmlDocumentation = """
+        <summary>
+        Gets whether the selection sync is enabled on the list. The default is
+        <see langword="false"/>. It has an effect only on a
+        <see cref="ListBox"/>.
         </summary>
         """
 )]
@@ -48,6 +63,15 @@ namespace Quaply.Ui.AttachedProperties;
         <summary>
         Identifies the AfterSyncCommand attached dependency property.
         </summary>
+        """,
+    GetterXmlDocumentation = """
+        <summary>
+        Gets the command executed with a <see langword="null"/> parameter after
+        each selection change the behavior syncs, so the owner can refresh the
+        state derived from the selection. The default is
+        <see langword="null"/>. It is not executed for changes made by the
+        "Select All" header checkbox.
+        </summary>
         """
 )]
 [AttachedDependencyProperty<ListBox, DependencyObject>(
@@ -55,6 +79,14 @@ namespace Quaply.Ui.AttachedProperties;
     XmlDocumentation = """
         <summary>
         Identifies the SelectAllFor attached dependency property.
+        </summary>
+        """,
+    GetterXmlDocumentation = """
+        <summary>
+        Gets the list that a checkbox selects or clears as a whole. The default
+        is <see langword="null"/>. Set it on a <see cref="CheckBox"/>: clicking
+        it selects every row or clears the selection, and an indeterminate
+        result of the click is reset to unchecked.
         </summary>
         """
 )]
@@ -78,9 +110,6 @@ public static partial class ListViewMultiSelectBehavior
     private static readonly ConditionalWeakTable<ListBox, ListState> _states =
     [];
 
-    // Invoked after every sync so the owning ViewModel can refresh derived
-    // state (SelectedCount, IsAllSelected, ...). A command keeps the behavior
-    // ViewModel-agnostic.
     static partial void OnIsEnabledChanged(
         DependencyObject dependencyObject,
         bool newValue
@@ -245,6 +274,7 @@ public static partial class ListViewMultiSelectBehavior
             }
         }
 
+        // A command keeps the behavior independent of any view model.
         GetAfterSyncCommand(list)?.Execute(null);
     }
 }

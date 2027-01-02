@@ -3,7 +3,7 @@ using System.Windows.Controls;
 namespace Quaply.Ui.Views.Pages;
 
 /// <summary>
-/// Interaction logic for WorkExperienceEditorPage.xaml
+/// A page that provides editing controls for work experience.
 /// </summary>
 public partial class WorkExperienceEditorPage : UserControl
 {

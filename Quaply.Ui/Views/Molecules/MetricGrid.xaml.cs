@@ -8,9 +8,9 @@ using Quaply.Ui.Foundations;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that arranges its items in a uniform grid whose
-/// last item fills its row, with the column count following its own width and
-/// the items' density following a reference height.
+/// A control that arranges its items in a uniform grid whose last item fills
+/// its row, with the column count following its own width and the items'
+/// density following a reference height.
 /// </summary>
 ///
 /// <remarks>
@@ -29,9 +29,7 @@ namespace Quaply.Ui.Views.Molecules;
 /// <see cref="MinColumns"/> up to <see cref="ColumnsMinWidth"/> and reaches
 /// <see cref="MaxColumns"/> at <see cref="ColumnsMaxWidth"/>. Between the two
 /// it follows a rounded linear interpolation, so each increase happens halfway
-/// between two whole values, not at the bounds. Both widths are
-/// <see cref="double.NaN"/> by default, which turns the adaptation off and
-/// keeps the count at <see cref="MinColumns"/>. The control must be stretched
+/// between two whole values, not at the bounds. The control must be stretched
 /// and not placed in an auto-sized container, because its content would then
 /// change its width and in turn the column count.
 /// </para>
@@ -40,26 +38,12 @@ namespace Quaply.Ui.Views.Molecules;
 /// <see cref="HeightBreakpoints"/>: below the Medium breakpoint adaptive items
 /// switch to their compact layout. It is published to them through the
 /// inherited <see cref="MetricCard.ReferenceLengthProperty"/> and
-/// <see cref="MetricCard.BreakpointsProperty"/>. <see cref="ReferenceHeight"/>
-/// must come from outside the control, from a height that does not depend on
-/// this control's own size; otherwise a layout change would alter the height
-/// that triggered it. While it is <see cref="double.NaN"/>, unlimited height
-/// is assumed and items keep their non-compact layout.
+/// <see cref="MetricCard.BreakpointsProperty"/>.
 /// </para>
 /// <para>
 /// A single column is always compact, regardless of
 /// <see cref="ReferenceHeight"/>. This is the only coupling between the
 /// column count and the density.
-/// </para>
-/// <para>
-/// The hand-written <see cref="MetricCard.ReferenceLengthProperty"/> and
-/// <see cref="MetricCard.BreakpointsProperty"/> owners share their identifiers
-/// with <see cref="MetricCard"/>, so their defaults follow that control.
-/// </para>
-/// <para>
-/// The visual structure lives in the default
-/// <see cref="ControlTemplate"/> (Themes/Generic.xaml) and can be replaced by
-/// the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -89,9 +73,10 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the grid width up to which the column count stays at
-        <see cref="MinColumns"/>. While this or <see cref="ColumnsMaxWidth"/>
-        is <see cref="double.NaN"/>, the column count does not follow the
-        width. The default is <see cref="double.NaN"/>.
+        <see cref="MinColumns"/>. The default is <see cref="double.NaN"/>.
+        While this or <see cref="ColumnsMaxWidth"/> is <see cref="double.NaN"/>,
+        the column count does not follow the width. The value must be
+        <see cref="double.NaN"/> or at least <c>1</c>.
         </summary>
         """
 )]
@@ -108,11 +93,12 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the grid width at which the interpolation reaches
-        <see cref="MaxColumns"/>. Because the result is rounded, the count
-        reaches <see cref="MaxColumns"/> before this width, halfway between the
-        last two whole values. While this or <see cref="ColumnsMinWidth"/> is
-        <see cref="double.NaN"/>, the column count does not follow the width.
-        The default is <see cref="double.NaN"/>.
+        <see cref="MaxColumns"/>. The default is <see cref="double.NaN"/>.
+        While this or <see cref="ColumnsMinWidth"/> is <see cref="double.NaN"/>,
+        the column count does not follow the width. Because the result
+        is rounded, the count reaches <see cref="MaxColumns"/> before
+        this width, halfway between the last two whole values. The value
+        must be <see cref="double.NaN"/> or at least <c>1</c>.
         </summary>
         """
 )]
@@ -130,7 +116,7 @@ namespace Quaply.Ui.Views.Molecules;
         <summary>
         Gets or sets the column count at <see cref="ColumnsMinWidth"/> and
         below, and while either column width is <see cref="double.NaN"/>. The
-        default is <c>1</c>.
+        default is <c>1</c>. The value must be at least <c>1</c>.
         </summary>
         """
 )]
@@ -147,7 +133,7 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the column count at <see cref="ColumnsMaxWidth"/> and
-        above. The default is <c>3</c>.
+        above. The default is <c>3</c>. The value must be at least <c>1</c>.
         </summary>
         """
 )]
@@ -164,7 +150,11 @@ namespace Quaply.Ui.Views.Molecules;
         <summary>
         Gets or sets the height compared against
         <see cref="HeightBreakpoints"/>. The default is
-        <see cref="double.NaN"/>, which assumes unlimited height.
+        <see cref="double.NaN"/>, which assumes unlimited height. The value
+        must be <see cref="double.NaN"/> or a non-negative finite number, and
+        it must come from outside the control, from a height that does not
+        depend on this control's own size; otherwise a layout change would
+        alter the height that triggered it.
         </summary>
         """
 )]

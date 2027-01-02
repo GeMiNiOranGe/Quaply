@@ -8,8 +8,8 @@ using Quaply.Ui.Views.Atoms.Primitives;
 namespace Quaply.Ui.Views.Atoms;
 
 /// <summary>
-/// A presentational atom that displays a read-only, virtualized table whose
-/// columns adapt to the available width.
+/// A control that displays a read-only, virtualized table whose columns adapt
+/// to the available width.
 /// </summary>
 ///
 /// <remarks>
@@ -20,31 +20,35 @@ namespace Quaply.Ui.Views.Atoms;
 /// </para>
 /// <para>
 /// The content is <see cref="Columns"/>, read top to bottom as the final column
-/// order. Each <see cref="AdaptiveTableColumn"/> is resolved against the width
-/// (<see cref="ReferenceWidth"/>, or the control's own width when unset); rows
-/// are rebuilt only when the resolved set changes. Column widths are pixel,
-/// star or Auto (shared across the header and the rows) so they stay aligned.
-/// <see cref="Control.Padding"/> is applied around the rows inside
-/// the scroll viewer. Virtualization, recycling and pixel scrolling
+/// order. Each <see cref="AdaptiveTableColumn"/> is resolved against the
+/// available width; rows are rebuilt only when the resolved set changes.
+/// Column widths are pixel, star or Auto (shared across the header and the
+/// rows) so they stay aligned. Virtualization, recycling and pixel scrolling
 /// are on by default.
 /// </para>
 /// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer. A replacement
-/// should keep the <c>PART_HeaderHost</c> border and the
-/// <c>PART_ScrollViewer</c> scroll viewer so the header stays aligned.
+/// The default template applies <see cref="Control.Padding"/> around the rows
+/// inside the scroll viewer. A replacement should keep the <c>PART_HeaderHost</c>
+/// border and the <c>PART_ScrollViewer</c> scroll viewer so the header stays
+/// aligned.
 /// </para>
 ///
 /// <para><b>Example</b></para>
 /// <code>
 /// &lt;atoms:Table
 ///   ItemsSource="{Binding Items}"
-///   ReferenceWidth="{Binding ActualWidth, ElementName=host}"&gt;
-///   &lt;atoms:TableColumn Width="*" Header="Title" Binding="{Binding Title}"
-/// /&gt;
+///   ReferenceWidth="{Binding ActualWidth, ElementName=host}"
+/// &gt;
+///   &lt;atoms:TableColumn Width="*" Header="Title" Binding="{Binding Title}" /&gt;
+///
 ///   &lt;atoms:AdaptiveTableColumn Breakpoints="0;960"&gt;
-///     &lt;atoms:AdaptiveTableColumn.Compact&gt;...&lt;/atoms:AdaptiveTableColumn.Compact&gt;
-///     &lt;atoms:AdaptiveTableColumn.Medium&gt;...&lt;/atoms:AdaptiveTableColumn.Medium&gt;
+///     &lt;atoms:AdaptiveTableColumn.Compact&gt;
+///       ...
+///     &lt;/atoms:AdaptiveTableColumn.Compact&gt;
+///
+///     &lt;atoms:AdaptiveTableColumn.Medium&gt;
+///       ...
+///     &lt;/atoms:AdaptiveTableColumn.Medium&gt;
 ///   &lt;/atoms:AdaptiveTableColumn&gt;
 /// &lt;/atoms:Table&gt;
 /// </code>
@@ -109,6 +113,7 @@ public partial class Table : ListView
     /// </summary>
     public ObservableCollection<TableColumnBase> Columns { get; } = [];
 
+    /// <inheritdoc/>
     public override void OnApplyTemplate()
     {
         _scrollViewer?.ScrollChanged -= OnScrollChanged;

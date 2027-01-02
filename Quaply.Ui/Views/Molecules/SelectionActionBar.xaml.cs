@@ -8,8 +8,8 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a summary text, a slot for actions
-/// and a clear button in a bar that can be shown or hidden.
+/// A control that displays summary text, a slot for actions and a clear button
+/// in a bar that can be shown or hidden.
 /// </summary>
 ///
 /// <remarks>
@@ -21,22 +21,7 @@ namespace Quaply.Ui.Views.Molecules;
 /// responsibility.
 /// </para>
 /// <para>
-/// Changing <see cref="IsOpen"/> plays a show or hide animation, and the bar is
-/// collapsed once the hide animation ends. The actions slot, together with its
-/// divider, is collapsed while <see cref="Actions"/> is
-/// <see langword="null"/>.
-/// </para>
-/// <para>
-/// <see cref="SummaryText"/> is read-only and derived from
-/// <see cref="SelectedCount"/> and <see cref="SummaryFormat"/>. An empty or
-/// invalid format falls back to showing only the count.
-/// </para>
-/// <para>
 /// Elements placed inside the control become its <see cref="Actions"/>.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -80,7 +65,8 @@ namespace Quaply.Ui.Views.Molecules;
         <summary>
         Gets or sets the composite format used for the summary, where
         <c>{0}</c> is <see cref="SelectedCount"/>. The default is
-        <see cref="string.Empty"/>, which displays only the count.
+        <see cref="string.Empty"/>, which displays only the count; an invalid
+        format also falls back to the count.
         </summary>
         """
 )]
@@ -121,8 +107,9 @@ namespace Quaply.Ui.Views.Molecules;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets whether the bar is shown. Changing it plays the show or
-        hide animation. The default is <see langword="false"/>.
+        Gets or sets whether the bar is shown. The default is
+        <see langword="false"/>. Changing it plays the show or hide animation,
+        and the bar is collapsed once the hide animation ends.
         </summary>
         """
 )]
@@ -137,7 +124,8 @@ namespace Quaply.Ui.Views.Molecules;
         <summary>
         Gets or sets the content shown before the clear button, usually buttons.
         This is a single object, so wrap several elements in a horizontal panel.
-        The default is <see langword="null"/>, which hides the actions slot.
+        The default is <see langword="null"/>, which hides the actions slot
+        together with its divider.
         </summary>
         """
 )]

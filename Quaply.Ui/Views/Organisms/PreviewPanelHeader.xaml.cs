@@ -6,8 +6,8 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Organisms;
 
 /// <summary>
-/// A presentational organism that displays a title with a toggleable pin
-/// button and a close button.
+/// A control that displays a title with a toggleable pin button and a close
+/// button.
 /// </summary>
 ///
 /// <remarks>
@@ -15,17 +15,6 @@ namespace Quaply.Ui.Views.Organisms;
 /// The control holds no pin or close logic. What happens on click is decided
 /// by the bound <see cref="PinCommand"/> and <see cref="CloseCommand"/>, and
 /// each button is enabled according to that command's <c>CanExecute</c>.
-/// </para>
-/// <para>
-/// <see cref="IsPinned"/> only changes which icon and tooltip the pin
-/// button shows; the control never toggles it by itself.
-/// <see cref="PinVisibility"/> is independent of <see cref="IsPinned"/>.
-/// The title is empty and all tooltips are <see langword="null"/> by
-/// default, so nothing is displayed until the consumer sets them.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -66,7 +55,8 @@ namespace Quaply.Ui.Views.Organisms;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets whether the pin button shows its pinned state. The default
-        is <see langword="false"/>.
+        is <see langword="false"/>. It only changes which icon and tooltip the
+        button shows; the control never toggles it by itself.
         </summary>
         """
 )]
@@ -125,7 +115,8 @@ namespace Quaply.Ui.Views.Organisms;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the visibility of the pin button. The default is
-        <see cref="Visibility.Visible"/>.
+        <see cref="Visibility.Visible"/>. It is independent of
+        <see cref="IsPinned"/>.
         </summary>
         """
 )]

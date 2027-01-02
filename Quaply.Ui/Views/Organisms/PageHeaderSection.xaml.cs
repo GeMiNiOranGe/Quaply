@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using DependencyPropertyGenerator;
+using Quaply.Ui.Views.Molecules;
 
 namespace Quaply.Ui.Views.Organisms;
 
@@ -12,31 +13,20 @@ namespace Quaply.Ui.Views.Organisms;
 /// </summary>
 ///
 /// <remarks>
-/// <list type="bullet">
-///   <item>
-///   <b>Role:</b> composition only. <see cref="Title"/>, <see cref="Subtitle"/>,
-///   <see cref="GoBackCommand"/> and <see cref="GoForwardCommand"/> are forwarded
-///   unchanged to the inner molecules; the control contains no logic of its own.
-///   </item>
-///   <item>
-///   <b>Actions slot:</b> business buttons (Trash, Add, ...) are not part of this
-///   control. A page supplies them through <see cref="Actions"/>, which is rendered
-///   on the right side of the navigation row. Pages that need none leave it unset.
-///   </item>
-///   <item>
-///   <b>Single element:</b> <see cref="Actions"/> accepts one element. To supply
-///   several buttons, wrap them in a container such as <c>StackPanel</c>.
-///   </item>
-///   <item>
-///   <b>DataContext:</b> this control does not set its own <c>DataContext</c>, so
-///   bindings declared inside <see cref="Actions"/> resolve against the page
-///   ViewModel. Consumers should not set one either, or those bindings will break.
-///   </item>
-///   <item>
-///   <b>Layout:</b> the control defines no outer margin. Spacing below the header
-///   is the responsibility of the page.
-///   </item>
-/// </list>
+/// <para>
+/// The control only composes <see cref="TitleBlock"/> and
+/// <see cref="PageNavigationBar"/>; it contains no logic of its own, and its
+/// properties are forwarded to those controls.
+/// </para>
+/// <para>
+/// The control does not set its own <c>DataContext</c>, so bindings declared
+/// inside <see cref="Actions"/> resolve against the page view model.
+/// Consumers should not set one either, or those bindings will break.
+/// </para>
+/// <para>
+/// The control defines no outer margin. Spacing below the header is the
+/// responsibility of the page.
+/// </para>
 ///
 /// <para><b>Example</b></para>
 /// <code language="xml">
@@ -67,8 +57,8 @@ namespace Quaply.Ui.Views.Organisms;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the page title. Forwarded to <see cref="TitleBlock.Title"/>.
-        The default is <see cref="string.Empty"/>.
+        Gets or sets the page title. The default is <see cref="string.Empty"/>.
+        Forwarded to <see cref="TitleBlock.Title"/>.
         </summary>
         """
 )]
@@ -82,9 +72,9 @@ namespace Quaply.Ui.Views.Organisms;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the description shown below the title. Hidden when null
-        or empty. Forwarded to <see cref="TitleBlock.Subtitle"/>. The default
-        is <see cref="string.Empty"/>.
+        Gets or sets the description shown below the title. The default is
+        <see cref="string.Empty"/>, which hides it, as does
+        <see langword="null"/>. Forwarded to <see cref="TitleBlock.Subtitle"/>.
         </summary>
         """
 )]
@@ -97,9 +87,9 @@ namespace Quaply.Ui.Views.Organisms;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the command for the Back button. Null disables the button.
-        Forwarded to <see cref="PageNavigationBar.GoBackCommand"/>. The default
-        is <see langword="null"/>.
+        Gets or sets the command executed by the back button. The default is
+        <see langword="null"/>, which disables the button. Forwarded to
+        <see cref="PageNavigationBar.GoBackCommand"/>.
         </summary>
         """
 )]
@@ -126,9 +116,9 @@ namespace Quaply.Ui.Views.Organisms;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the command for the Forward button. Null disables the button.
-        Forwarded to <see cref="PageNavigationBar.GoForwardCommand"/>. The default
-        is <see langword="null"/>.
+        Gets or sets the command executed by the forward button. The default is
+        <see langword="null"/>, which disables the button. Forwarded to
+        <see cref="PageNavigationBar.GoForwardCommand"/>.
         </summary>
         """
 )]
@@ -188,7 +178,9 @@ namespace Quaply.Ui.Views.Organisms;
         <summary>
         Gets or sets the command executed when a breadcrumb item is clicked,
         with the clicked item as its parameter. The default is
-        <see langword="null"/>.
+        <see langword="null"/>. The last item represents the current location
+        and cannot be clicked. The command may also be invoked once with a
+        <see langword="null"/> parameter, so it must ignore null.
         </summary>
         """
 )]
@@ -202,8 +194,9 @@ namespace Quaply.Ui.Views.Organisms;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets page-specific content displayed on the right side of the
-        navigation row, typically a <c>StackPanel</c> of buttons. When unset,
-        the slot is empty. The default is <see langword="null"/>.
+        navigation row. The default is <see langword="null"/>, which leaves the
+        slot empty. This is a single element: to supply several buttons, wrap
+        them in a container such as a <c>StackPanel</c>.
         </summary>
         """
 )]

@@ -5,8 +5,8 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a search box along with
-/// leading, center, and trailing regions in a single row.
+/// A control that displays a search box along with leading, center, and
+/// trailing regions in a single row.
 /// </summary>
 ///
 /// <remarks>
@@ -14,22 +14,6 @@ namespace Quaply.Ui.Views.Molecules;
 /// The control only arranges its regions. It holds no searching, filtering,
 /// or sorting logic and does not know how many pickers or buttons each
 /// region contains.
-/// </para>
-/// <para>
-/// Each region collapses, together with its divider, while its content is
-/// <see langword="null"/>. <see cref="SearchText"/> binds two-way by
-/// default. All display text is empty by default and must be supplied by the
-/// consumer.
-/// </para>
-/// <para>
-/// <see cref="AvailableContentWidth"/> is measured by the default template and
-/// reports the width shared by the leading, center, and trailing regions. Content
-/// placed in those regions can bind to it. Do not set it directly.
-/// </para>
-/// <para>
-/// The visual structure lives in the default
-/// <see cref="ControlTemplate"/> (Themes/Generic.xaml) and can be replaced by
-/// the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -58,7 +42,7 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the text typed into the search box. The default is
-        <see cref="string.Empty"/>.
+        <see cref="string.Empty"/>. The property binds two-way by default.
         </summary>
         """
 )]
@@ -102,8 +86,9 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the width, in device-independent pixels, available to the
-        leading, center and trailing regions. The value is written by the template;
-        consumers should only read it. The default is <see cref="double.NaN"/>.
+        leading, center and trailing regions. The default is
+        <see cref="double.NaN"/>. The template writes it, so do not set it
+        directly; content placed in the regions can bind to it.
         </summary>
         """
 )]
@@ -132,7 +117,8 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the content shown in the leading region. The default is
-        <see langword="null"/>.
+        <see langword="null"/>, which collapses the region together with its
+        divider.
         </summary>
         """
 )]
@@ -146,7 +132,8 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the content shown in the center region. The default is
-        <see langword="null"/>.
+        <see langword="null"/>, which collapses the region together with its
+        divider.
         </summary>
         """
 )]
@@ -160,7 +147,8 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the content shown in the trailing region. The default is
-        <see langword="null"/>.
+        <see langword="null"/>, which collapses the region together with its
+        divider.
         </summary>
         """
 )]

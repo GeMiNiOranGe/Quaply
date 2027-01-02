@@ -7,16 +7,25 @@ namespace Quaply.Ui.Views.Atoms;
 
 /// <summary>
 /// A <see cref="TableColumn"/> whose cell is rendered by
-/// <see cref="CellTemplate"/>. The <see cref="Table"/> counterpart of
-/// <c>DataGridTemplateColumn</c>.
+/// <see cref="CellTemplate"/>.
 /// </summary>
+///
+/// <remarks>
+/// <para>
+/// This is the <see cref="Table"/> counterpart of
+/// <c>DataGridTemplateColumn</c>.
+/// </para>
+/// </remarks>
 public sealed class TableTemplateColumn : TableColumn
 {
     // Empty path = the data context (the row's item). A Binding can be shared.
     private static readonly Binding ItemBinding = new();
 
     /// <summary>
-    /// Template of the cell. Its data context is the row's item. Required.
+    /// Gets or sets the template used to display the cell content. The default
+    /// is <see langword="null"/>, which is not valid: the template is required
+    /// and a cell cannot be created without it. Its data context is the row's
+    /// item.
     /// </summary>
     public DataTemplate? CellTemplate { get; set; }
 

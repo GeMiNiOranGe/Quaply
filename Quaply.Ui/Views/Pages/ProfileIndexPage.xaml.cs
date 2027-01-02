@@ -3,7 +3,7 @@ using System.Windows.Controls;
 namespace Quaply.Ui.Views.Pages;
 
 /// <summary>
-/// Interaction logic for ProfileIndexPage.xaml
+/// A page that displays the profile collection.
 /// </summary>
 public partial class ProfileIndexPage : UserControl
 {

@@ -5,12 +5,44 @@ using DependencyPropertyGenerator;
 
 namespace Quaply.Ui.AttachedProperties;
 
+/// <summary>
+/// Adds a gap between the children of a panel.
+/// </summary>
+///
+/// <remarks>
+/// <para>
+/// The gap is added as trailing margin to every child except the last: on the
+/// right for a horizontal <see cref="StackPanel"/>, and at the bottom for any
+/// other <see cref="Panel"/>. It is applied when the panel is loaded and when a
+/// gap value changes, so children added later are not adjusted until then.
+/// </para>
+/// <para>
+/// The original margin of each child is captured the first time the gap is
+/// applied; a margin set on a child afterwards is overwritten by the next
+/// application.
+/// </para>
+///
+/// <para><b>Example</b></para>
+/// <code>
+/// &lt;StackPanel behaviors:Gap.Vertical="8"&gt;
+///   &lt;TextBlock Text="First" /&gt;
+///   &lt;TextBlock Text="Second" /&gt;
+/// &lt;/StackPanel&gt;
+/// </code>
+/// </remarks>
 [AttachedDependencyProperty<double, DependencyObject>(
     "Vertical",
     OnChanged = nameof(OnGapChanged),
     XmlDocumentation = """
         <summary>
         Identifies the Vertical attached dependency property.
+        </summary>
+        """,
+    GetterXmlDocumentation = """
+        <summary>
+        Gets the vertical gap inserted after each child of the panel, except the
+        last. The default is <c>0</c>. It applies to every panel except a
+        horizontal <see cref="StackPanel"/>.
         </summary>
         """
 )]
@@ -21,6 +53,13 @@ namespace Quaply.Ui.AttachedProperties;
         <summary>
         Identifies the Horizontal attached dependency property.
         </summary>
+        """,
+    GetterXmlDocumentation = """
+        <summary>
+        Gets the horizontal gap inserted after each child of the panel, except
+        the last. The default is <c>0</c>. It applies only to a horizontal
+        <see cref="StackPanel"/>.
+        </summary>
         """
 )]
 [AttachedDependencyProperty<double, DependencyObject>(
@@ -28,6 +67,13 @@ namespace Quaply.Ui.AttachedProperties;
     XmlDocumentation = """
         <summary>
         Identifies the Uniform attached dependency property.
+        </summary>
+        """,
+    GetterXmlDocumentation = """
+        <summary>
+        Gets the gap applied in both directions. The default is <c>0</c>.
+        Setting it sets <see cref="VerticalProperty"/> and
+        <see cref="HorizontalProperty"/> on the same element.
         </summary>
         """
 )]

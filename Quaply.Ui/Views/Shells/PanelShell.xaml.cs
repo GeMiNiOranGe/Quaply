@@ -5,7 +5,7 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Shells;
 
 /// <summary>
-/// A presentational template that displays a header, a body and a footer
+/// A control that displays a header, a body and a footer
 /// stacked vertically inside a card.
 /// </summary>
 ///
@@ -14,20 +14,6 @@ namespace Quaply.Ui.Views.Shells;
 /// The control does not scroll its body, does not decide when the body is
 /// empty and does not supply any content. The consumer wraps the body in a
 /// scrolling container when needed and chooses what to show in each slot.
-/// </para>
-/// <para>
-/// <see cref="HeaderContent"/> and <see cref="FooterContent"/> are collapsed
-/// when they are <see langword="null"/>, while the body is always displayed.
-/// <see cref="FooterVisibility"/> is independent of the footer content and
-/// applies to the whole footer, including its separator line and padding;
-/// the footer is displayed only when it has content and
-/// <see cref="FooterVisibility"/> is <see cref="Visibility.Visible"/>.
-/// <see cref="IsElevated"/> only changes the shadow and the background. All
-/// content properties are empty by default.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -59,11 +45,11 @@ namespace Quaply.Ui.Views.Shells;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the content displayed above the body. The default is
-        <see langword="null"/>.
+        <see langword="null"/>, which collapses the header.
         </summary>
         """
 )]
-[DependencyProperty<global::System.Windows.Thickness>(
+[DependencyProperty<Thickness>(
     "HeaderPadding",
     DefaultValueExpression = "new global::System.Windows.Thickness(0)",
     XmlDocumentation = """
@@ -88,7 +74,7 @@ namespace Quaply.Ui.Views.Shells;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the content displayed between the header and the footer.
-        The default is <see langword="null"/>.
+        The default is <see langword="null"/>. The body is always displayed.
         </summary>
         """
 )]
@@ -102,11 +88,11 @@ namespace Quaply.Ui.Views.Shells;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the content displayed below the body. The default is
-        <see langword="null"/>.
+        <see langword="null"/>, which collapses the footer.
         </summary>
         """
 )]
-[DependencyProperty<global::System.Windows.Thickness>(
+[DependencyProperty<Thickness>(
     "FooterPadding",
     DefaultValueExpression = "new global::System.Windows.Thickness(0)",
     XmlDocumentation = """
@@ -121,7 +107,7 @@ namespace Quaply.Ui.Views.Shells;
         </summary>
         """
 )]
-[DependencyProperty<global::System.Windows.Visibility>(
+[DependencyProperty<Visibility>(
     "FooterVisibility",
     DefaultValue = Visibility.Visible,
     XmlDocumentation = """
@@ -132,7 +118,9 @@ namespace Quaply.Ui.Views.Shells;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the visibility of the whole footer, including its separator
-        line and padding. The default is <see cref="Visibility.Visible"/>.
+        line and padding. The default is <see cref="Visibility.Visible"/>. It
+        is independent of the footer content: the footer is displayed only when
+        it has content and this is <see cref="Visibility.Visible"/>.
         </summary>
         """
 )]

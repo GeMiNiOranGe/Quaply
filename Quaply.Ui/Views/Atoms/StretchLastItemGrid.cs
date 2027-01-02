@@ -5,8 +5,8 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Atoms;
 
 /// <summary>
-/// A presentational atom that arranges its children in a uniform grid and
-/// stretches the last child across the cells left in its row.
+/// A grid that arranges its children in uniform columns and stretches the last
+/// child across the cells left in its row.
 /// </summary>
 ///
 /// <remarks>
@@ -50,7 +50,8 @@ namespace Quaply.Ui.Views.Atoms;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the number of columns. The default is <c>1</c>.
+        Gets or sets the number of columns. The default is <c>1</c>. The value
+        must be at least <c>1</c>; a smaller value is rejected.
         </summary>
         """
 )]

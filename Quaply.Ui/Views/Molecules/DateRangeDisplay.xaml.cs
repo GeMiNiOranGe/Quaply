@@ -7,20 +7,14 @@ using Wpf.Ui.Controls;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a start date, a separator and
-/// either an end date or an open-end label.
+/// A control that displays a start date, a separator and either an end date or
+/// an open-end label.
 /// </summary>
 ///
 /// <remarks>
-/// <para>The control only formats and arranges the values it is given. The
-/// separator, the date format and the open-end text are all empty by default
-/// and must be supplied by the consumer.</para>
-/// <para>When <see cref="EndDate"/> is <see langword="null"/>, the end date is
-/// hidden and <see cref="OpenEndText"/> is shown in a badge instead. The badge
-/// stays hidden while <see cref="OpenEndText"/> is empty.</para>
-/// <para>The visual structure lives in the default
-/// <see cref="ControlTemplate"/> (Themes/Generic.xaml) and can be replaced by
-/// the consumer.</para>
+/// <para>
+/// The control only formats and arranges the values it is given.
+/// </para>
 ///
 /// <para><b>Example</b></para>
 /// <code>
@@ -73,7 +67,8 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the last date of the range. The default is
-        <see langword="null"/>.
+        <see langword="null"/>, which hides the end date and shows
+        <see cref="OpenEndText"/> in a badge instead.
         </summary>
         """
 )]
@@ -118,9 +113,9 @@ namespace Quaply.Ui.Views.Molecules;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the text of the badge displayed when
-        <see cref="EndDate"/> is <see langword="null"/>. The default is
-        <see cref="string.Empty"/>.
+        Gets or sets the text of the badge displayed when <see cref="EndDate"/>
+        is <see langword="null"/>. The default is <see cref="string.Empty"/>,
+        which keeps the badge hidden.
         </summary>
         """
 )]

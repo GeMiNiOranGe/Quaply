@@ -6,19 +6,15 @@ using Quaply.Ui.Utilities;
 namespace Quaply.Ui.Views.Atoms;
 
 /// <summary>
-/// A presentational atom that displays the elapsed time between a start date
-/// and an optional end date.
+/// A label that displays the elapsed time between a start date and an optional
+/// end date.
 /// </summary>
 ///
 /// <remarks>
-/// <para>The displayed text stays empty while <see cref="StartDate"/> is
-/// <see langword="null"/>. When <see cref="EndDate"/> is
-/// <see langword="null"/>, the span is measured up to today.</para>
-/// <para>The text is computed when <see cref="StartDate"/> or
-/// <see cref="EndDate"/> changes, so it is not refreshed as time passes.</para>
-/// <para>The visual structure lives in the default
-/// <see cref="ControlTemplate"/> (Themes/Generic.xaml) and can be replaced by
-/// the consumer.</para>
+/// <para>
+/// The displayed text is computed when <see cref="StartDate"/> or
+/// <see cref="EndDate"/> changes, so it is not refreshed as time passes.
+/// </para>
 ///
 /// <para><b>Example</b></para>
 /// <code>
@@ -39,7 +35,7 @@ namespace Quaply.Ui.Views.Atoms;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the first date of the span. The default is
-        <see langword="null"/>.
+        <see langword="null"/>, which leaves <see cref="SpanText"/> empty.
         </summary>
         """
 )]
@@ -70,7 +66,8 @@ namespace Quaply.Ui.Views.Atoms;
     PropertyXmlDocumentation = """
         <summary>
         Gets the formatted elapsed time between <see cref="StartDate"/> and
-        <see cref="EndDate"/>. The default is <see cref="string.Empty"/>.
+        <see cref="EndDate"/>. The default is <see cref="string.Empty"/>, which
+        is also the value while <see cref="StartDate"/> is <see langword="null"/>.
         </summary>
         """
 )]

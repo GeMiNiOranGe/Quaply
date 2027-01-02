@@ -4,23 +4,41 @@ using Quaply.Ui.Views.Atoms.Primitives;
 namespace Quaply.Ui.Views.Atoms;
 
 /// <summary>
-/// One <i>logical</i> column of an <see cref="Table"/>: it resolves
-/// to zero, one or several physical <see cref="TableColumn"/>s depending on the
-/// width. A <see cref="Breakpoints"/> plus Compact / Medium / Expanded slots,
-/// same downward fallback (Expanded -> Medium -> Compact).
+/// One <i>logical</i> column of a <see cref="Table"/>: it resolves to zero, one
+/// or several physical <see cref="TableColumn"/>s depending on the width.
 /// </summary>
+///
+/// <remarks>
+/// <para>
+/// <see cref="Breakpoints"/> select the size class, and the matching
+/// <see cref="Compact"/>, <see cref="Medium"/> or <see cref="Expanded"/> list
+/// supplies the columns.
+/// </para>
+/// </remarks>
 public sealed class AdaptiveTableColumn : TableColumnBase
 {
     /// <summary>
-    /// Same type as <c>AdaptiveContent.Breakpoints</c>: <c>Breakpoints="0;800;1040"</c>.
-    /// Defaults to <see cref="BreakpointSet.Default"/>.
+    /// Gets or sets the breakpoints that select a column layout. The default is
+    /// <see langword="null"/>, which uses <see cref="BreakpointSet.Default"/>.
     /// </summary>
     public BreakpointSet? Breakpoints { get; set; }
 
+    /// <summary>
+    /// Gets the columns displayed in the compact layout. The default is an
+    /// empty list.
+    /// </summary>
     public List<TableColumn> Compact { get; } = [];
 
+    /// <summary>
+    /// Gets the columns displayed in the medium layout. The default is an empty
+    /// list, which reuses <see cref="Compact"/>.
+    /// </summary>
     public List<TableColumn> Medium { get; } = [];
 
+    /// <summary>
+    /// Gets the columns displayed in the expanded layout. The default is an
+    /// empty list, which reuses <see cref="Medium"/>.
+    /// </summary>
     public List<TableColumn> Expanded { get; } = [];
 
     internal override IReadOnlyList<TableColumn> Resolve(double width)

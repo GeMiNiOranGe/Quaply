@@ -4,7 +4,7 @@ using UiButton = Wpf.Ui.Controls.Button;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays one option in a segmented button.
+/// A button that displays one option in a segmented button.
 /// </summary>
 ///
 /// <remarks>

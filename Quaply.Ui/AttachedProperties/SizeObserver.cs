@@ -9,22 +9,21 @@ namespace Quaply.Ui.AttachedProperties;
 ///
 /// <remarks>
 /// <para>
-/// <see cref="ActualWidth"/> cannot be the target of a binding, so this
-/// helper copies it into <see cref="ObservedWidthProperty"/>. Bind that
-/// property with <c>Mode=OneWayToSource</c> to push the width to a source.
+/// <see cref="FrameworkElement.ActualWidth"/> cannot be the target of a
+/// binding, so this helper copies it into <see cref="ObservedWidthProperty"/>.
+/// Bind that property with <c>Mode=OneWayToSource</c> to push the width
+/// to a source.
 /// </para>
 /// <para>
-/// Observation starts when <see cref="ObserveWidthProperty"/> is set to
-/// <see langword="true"/>. Observe an element whose width does not depend
-/// on its own content, otherwise the reported width can feed back into
-/// layout.
+/// Observe an element whose width does not depend on its own content, otherwise
+/// the reported width can feed back into layout.
 /// </para>
 ///
 /// <para><b>Example</b></para>
 /// <code>
 /// &lt;Grid
-///   local:SizeObserver.ObserveWidth="True"
-///   local:SizeObserver.ObservedWidth="{Binding AreaWidth, Mode=OneWayToSource}"
+///   behaviors:SizeObserver.ObserveWidth="True"
+///   behaviors:SizeObserver.ObservedWidth="{Binding AreaWidth, Mode=OneWayToSource}"
 /// /&gt;
 /// </code>
 /// </remarks>
@@ -40,11 +39,6 @@ namespace Quaply.Ui.AttachedProperties;
         Gets whether the width of the element is observed. The default is
         <see langword="false"/>.
         </summary>
-        """,
-    SetterXmlDocumentation = """
-        <summary>
-        Sets whether the width of the element is observed.
-        </summary>
         """
 )]
 [AttachedDependencyProperty<double, DependencyObject>(
@@ -58,11 +52,6 @@ namespace Quaply.Ui.AttachedProperties;
     GetterXmlDocumentation = """
         <summary>
         Gets the last observed width. The default is <see cref="double.NaN"/>.
-        </summary>
-        """,
-    SetterXmlDocumentation = """
-        <summary>
-        Sets the observed width.
         </summary>
         """
 )]

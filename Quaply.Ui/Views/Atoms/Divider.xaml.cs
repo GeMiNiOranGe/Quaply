@@ -5,15 +5,10 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Atoms;
 
 /// <summary>
-/// A presentational atom that displays a horizontal or vertical visual divider.
+/// A control that displays a horizontal or vertical visual divider.
 /// </summary>
 ///
 /// <remarks>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
-/// </para>
-///
 /// <para><b>Example</b></para>
 /// <code>
 /// &lt;atoms:Divider Orientation="Vertical" /&gt;

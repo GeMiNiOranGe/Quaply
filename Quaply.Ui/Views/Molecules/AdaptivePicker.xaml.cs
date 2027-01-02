@@ -8,8 +8,8 @@ using Wpf.Ui.Controls;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational organism that displays a single-choice list in a layout
-/// that adapts to the available width.
+/// A control that displays a single-choice list in a layout that adapts to the
+/// available width.
 /// </summary>
 ///
 /// <remarks>
@@ -18,10 +18,8 @@ namespace Quaply.Ui.Views.Molecules;
 /// <see cref="SelectedValue"/>; the consumer decides what a change means.
 /// </para>
 /// <para>
-/// <see cref="SelectedValue"/> is two-way by default. When
-/// <see cref="ExpandedTemplate"/> is <see langword="null"/>, the expanded
-/// layout falls back to a labeled combo box. The narrower layouts show a
-/// button that opens a menu built from <see cref="ItemsSource"/>.
+/// The narrower layouts show a button that opens a menu built from
+/// <see cref="ItemsSource"/>.
 /// </para>
 /// <para>
 /// The data context of <see cref="ExpandedTemplate"/> is the picker itself,
@@ -29,14 +27,10 @@ namespace Quaply.Ui.Views.Molecules;
 /// <see cref="ItemTemplate"/>, <see cref="SelectedValue"/> and
 /// <see cref="Label"/> instead of the consumer's view model.
 /// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
-/// </para>
 ///
 /// <para><b>Example</b></para>
 /// <code>
-/// &lt;organisms:AdaptivePicker
+/// &lt;molecules:AdaptivePicker
 ///   ItemsSource="{Binding SortOptions}"
 ///   ItemTemplate="{StaticResource OptionTemplate}"
 ///   Label="Sort by"
@@ -60,6 +54,7 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the chosen item. The default is <see langword="null"/>.
+        The property binds two-way by default.
         </summary>
         """
 )]

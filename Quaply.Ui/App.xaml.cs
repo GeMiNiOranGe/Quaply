@@ -14,7 +14,7 @@ using System.Runtime.InteropServices;
 namespace Quaply.Ui;
 
 /// <summary>
-/// Interaction logic for App.xaml
+/// Configures and starts the application.
 /// </summary>
 public partial class App : Application
 {

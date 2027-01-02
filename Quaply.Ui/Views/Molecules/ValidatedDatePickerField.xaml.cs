@@ -7,7 +7,7 @@ using Quaply.Ui.Views.Molecules.Primitives;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// Interaction logic for ValidatedDatePickerField.xaml
+/// A field that displays a date picker and validation text.
 /// </summary>
 [AddOwner<string, ValidatedField>(
     "Label",
@@ -33,8 +33,11 @@ namespace Quaply.Ui.Views.Molecules;
         </summary>
         """,
     PropertyXmlDocumentation = """
-        <summary>Cho phép disable DatePicker bên trong (ví dụ: EndDate khi IsCurrentlyWorking = true)
-        mà không đụng vào UserControl.IsEnabled (vốn ảnh hưởng cả Label lẫn ErrorText). The default is <see langword="true"/>.
+        <summary>
+        Gets or sets whether the date picker accepts input. The default is
+        <see langword="true"/>. Unlike <see cref="UIElement.IsEnabled"/>, setting
+        it to <see langword="false"/> disables only the date picker and leaves
+        the label and the error text unaffected.
         </summary>
         """
 )]

@@ -8,8 +8,8 @@ using Wpf.Ui.Controls;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a header bar with collapsible
-/// content that opens above it.
+/// A control that displays a header bar with collapsible content that opens
+/// above it.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -22,15 +22,7 @@ namespace Quaply.Ui.Views.Molecules;
 /// <see cref="ExpandDirection.Up"/>; any other value is coerced back.
 /// The content area takes its full height immediately and its content
 /// slides and fades in; the animation is skipped on first load and when
-/// the system animation setting is off. <see cref="Icon"/> is
-/// <see langword="null"/> by default and its slot is collapsed when unset.
-/// <see cref="ContentPadding"/> applies only to the content area and does
-/// not affect the header bar, which uses <see cref="Control.Padding"/>.
-/// </para>
-/// <para>
-/// The visual structure lives in the default
-/// <see cref="ControlTemplate"/> (Themes/Generic.xaml) and can be replaced by
-/// the consumer.
+/// the system animation setting is off.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -59,8 +51,8 @@ namespace Quaply.Ui.Views.Molecules;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the icon displayed at the start of the header bar.
-        The default is <see langword="null"/>.
+        Gets or sets the icon displayed at the start of the header bar. The
+        default is <see langword="null"/>, which collapses the icon slot.
         </summary>
         """
 )]
@@ -80,7 +72,8 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the padding around the content shown above the header.
-        The default is <c>0</c>.
+        The default is <c>0</c>. It does not affect the header bar, which uses
+        <see cref="Control.Padding"/>.
         </summary>
         """
 )]

@@ -7,7 +7,7 @@ using Quaply.Ui.Views.Molecules.Primitives;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a label next to a combo box.
+/// A control that displays a label next to a combo box.
 /// </summary>
 ///
 /// <remarks>
@@ -19,10 +19,6 @@ namespace Quaply.Ui.Views.Molecules;
 /// <para>
 /// <see cref="SelectedItem"/> binds two-way by default, so the selection made by
 /// the user flows back to the consumer without specifying <c>Mode=TwoWay</c>.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -53,7 +49,7 @@ namespace Quaply.Ui.Views.Molecules;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the minimum width of the combo box. The default is 0.
+        Gets or sets the minimum width of the combo box. The default is <c>0</c>.
         </summary>
         """
 )]

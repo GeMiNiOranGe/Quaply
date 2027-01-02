@@ -5,27 +5,18 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a title with an optional subtitle.
+/// A control that displays a title with an optional subtitle.
 /// </summary>
 ///
 /// <remarks>
 /// <para>
-/// The subtitle line is collapsed when <see cref="Subtitle"/> is
-/// <see langword="null"/> or empty and <see cref="SubtitlePlaceholder"/>
-/// is empty. When only the placeholder has text, it is shown in a muted,
-/// italic style instead.
-/// </para>
-/// <para>
 /// <see cref="TitleFontSize"/> and <see cref="TitleFontWeight"/> apply to the
-/// title only. When they are <see langword="null"/>, the title inherits its
-/// font size and weight like any other text, and the subtitle keeps a fixed
-/// secondary style.
+/// title only; the subtitle keeps a fixed secondary style.
 /// </para>
 /// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer. A replacement
-/// template should name its title element <c>PART_Title</c> to keep
-/// <see cref="TitleFontSize"/> and <see cref="TitleFontWeight"/> working.
+/// A replacement template should name its title element <c>PART_Title</c>
+/// to keep <see cref="TitleFontSize"/> and <see cref="TitleFontWeight"/>
+/// working.
 /// </para>
 ///
 /// <para><b>Example</b></para>

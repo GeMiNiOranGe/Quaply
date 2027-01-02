@@ -7,8 +7,8 @@ using UiTextBox = Wpf.Ui.Controls.TextBox;
 namespace Quaply.Ui.Views.Atoms;
 
 /// <summary>
-/// A presentational atom that displays a text input with a leading icon, a
-/// busy indicator and a clear button.
+/// A text input that displays a leading icon, a busy indicator and a clear
+/// button.
 /// </summary>
 ///
 /// <remarks>
@@ -19,16 +19,10 @@ namespace Quaply.Ui.Views.Atoms;
 /// <para>
 /// <see cref="Text"/> binds two-way and updates its source on every change by
 /// default. The clear button is visible whenever <see cref="Text"/> is not
-/// empty, regardless of focus. The busy indicator is visible only while
-/// <see cref="IsBusy"/> is <see langword="true"/>.
+/// empty, regardless of focus.
 /// </para>
 /// <para>
-/// The <see cref="CornerRadius"/> property shares its identifier
-/// with <see cref="Border"/>, so its default follows that control.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
+/// The default style applies the theme corner radius to the control border.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -104,22 +98,8 @@ namespace Quaply.Ui.Views.Atoms;
 )]
 [AddOwner<CornerRadius, Border>(
     "CornerRadius",
-    XmlDocumentation = """
-        <summary>
-        Identifies the <see cref="CornerRadius"/> dependency property.
-        </summary>
-        """,
-    GetterXmlDocumentation = """
-        <summary>
-        Gets or sets the corner radius of the control border. The default is
-        <c>0</c>; the default style sets the theme corner radius.
-        </summary>
-        """,
-    SetterXmlDocumentation = """
-        <summary>
-        Sets the corner radius of the control border.
-        </summary>
-        """
+    XmlDocumentation = "<inheritdoc cref=\"Border.CornerRadiusProperty\"/>",
+    GetterXmlDocumentation = "<inheritdoc cref=\"Border.CornerRadius\"/>"
 )]
 public partial class SearchBox : UiTextBox
 {

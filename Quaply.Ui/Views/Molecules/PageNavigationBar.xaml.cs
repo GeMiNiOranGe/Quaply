@@ -7,27 +7,13 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays back and forward buttons next to a
-/// breadcrumb.
+/// A control that displays back and forward buttons next to a breadcrumb.
 /// </summary>
 ///
 /// <remarks>
 /// <para>
 /// The control contains no navigation logic. What each button does, and
-/// whether it can run, is decided by the supplied commands'
-/// <c>CanExecute</c>.
-/// </para>
-/// <para>
-/// Each button is disabled while its command is <see langword="null"/>.
-/// </para>
-/// <para>
-/// The last breadcrumb item represents the current location and cannot be
-/// clicked. <see cref="BreadcrumbItemCommand"/> may also be invoked once
-/// with a <see langword="null"/> parameter, so it must ignore null.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
+/// whether it can run, is decided by the supplied commands' <c>CanExecute</c>.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -140,7 +126,9 @@ namespace Quaply.Ui.Views.Molecules;
         <summary>
         Gets or sets the command executed when a breadcrumb item is clicked,
         with the clicked item as its parameter. The default is
-        <see langword="null"/>.
+        <see langword="null"/>. The last item represents the current location
+        and cannot be clicked. The command may also be invoked once with a
+        <see langword="null"/> parameter, so it must ignore null.
         </summary>
         """
 )]

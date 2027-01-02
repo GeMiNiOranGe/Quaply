@@ -7,7 +7,7 @@ using Quaply.Ui.Views.Atoms;
 namespace Quaply.Ui.Views.Shells;
 
 /// <summary>
-/// A page shell that arranges a header, a main content area with a collapsible
+/// A control that arranges a header, a main content area with a collapsible
 /// side pane, and a footer strip.
 /// </summary>
 ///
@@ -18,18 +18,8 @@ namespace Quaply.Ui.Views.Shells;
 /// decides when the pane opens, pins or closes.
 /// </para>
 /// <para>
-/// <see cref="HeaderContent"/> and <see cref="FooterContent"/> take no space
-/// while they are <see langword="null"/>. <see cref="IsPaneOpen"/> and
-/// <see cref="IsPanePinned"/> bind one-way by default; use two-way bindings
-/// when the consumer needs to receive changes made by the pane.
-/// <see cref="IsPaneOverlay"/> is reported by the template (the pane switches
-/// to an overlay when the width is small), so bind it one-way-to-source. The
-/// inherited <see cref="Control.Padding"/> is the outer spacing of the whole
-/// template; the default style sets it.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
+/// The inherited <see cref="Control.Padding"/> is the outer spacing of the
+/// whole template; the default style sets it.
 /// </para>
 ///
 /// <para><b>Example</b></para>

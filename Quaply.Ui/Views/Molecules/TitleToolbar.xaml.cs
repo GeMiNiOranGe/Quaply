@@ -6,25 +6,13 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a title with a trailing slot for
-/// arbitrary content.
+/// A control that displays a title with a trailing slot for arbitrary content.
 /// </summary>
 ///
 /// <remarks>
 /// <para>
-/// The control does not arrange or space the content placed in
-/// <see cref="Actions"/>. To show several elements, the consumer supplies a
-/// single layout container such as a <see cref="StackPanel"/>.
-/// </para>
-/// <para>
 /// Content written between the opening and closing tags in XAML is assigned
-/// to <see cref="Actions"/>. <see cref="Title"/> is empty and
-/// <see cref="Actions"/> is <see langword="null"/> by default, so nothing is
-/// displayed until the consumer sets them.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
+/// to <see cref="Actions"/>.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -63,7 +51,9 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the content displayed after the title. The default is
-        <see langword="null"/>.
+        <see langword="null"/>. The control does not arrange or space the
+        content; to show several elements, supply a single layout container
+        such as a <see cref="StackPanel"/>.
         </summary>
         """
 )]

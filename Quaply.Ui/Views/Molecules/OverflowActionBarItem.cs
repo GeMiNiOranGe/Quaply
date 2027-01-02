@@ -18,11 +18,6 @@ namespace Quaply.Ui.Views.Molecules;
 /// has no parameter of its own: the bar passes its own
 /// <see cref="OverflowActionBar.CommandParameter"/>.
 /// </para>
-/// <para>
-/// <see cref="Label"/> is the tooltip and the accessible name of the button,
-/// and the header of the menu entry. <see cref="Icon"/> is only a prototype:
-/// the bar gives every button and menu entry its own copy.
-/// </para>
 ///
 /// <para><b>Example</b></para>
 /// <code>
@@ -73,8 +68,7 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the command invoked by the button or the menu entry. The
-        item is shown disabled while this is <see langword="null"/>. The
-        default is <see langword="null"/>.
+        default is <see langword="null"/>, which shows the item disabled.
         </summary>
         """
 )]
@@ -88,8 +82,8 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets whether the item is drawn with the critical foreground.
-        It does not affect where the item is placed. The default is
-        <see langword="false"/>.
+        The default is <see langword="false"/>. It does not affect where the
+        item is placed.
         </summary>
         """
 )]

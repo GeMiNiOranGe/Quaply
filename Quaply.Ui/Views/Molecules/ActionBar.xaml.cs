@@ -9,8 +9,8 @@ using Wpf.Ui.Controls;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a row of three buttons: two
-/// flexible labeled buttons and one compact icon-only button.
+/// A control that displays a row of three buttons: two flexible labeled buttons
+/// and one compact icon-only button.
 /// </summary>
 ///
 /// <remarks>
@@ -19,21 +19,12 @@ namespace Quaply.Ui.Views.Molecules;
 /// is available; each command's <c>CanExecute</c> does.
 /// </para>
 /// <para>
-/// All text and icons are empty by default, so the consumer must set them.
 /// <see cref="CommandParameter"/> is shared by all three buttons.
 /// </para>
 /// <para>
-/// The tertiary button is collapsed while <see cref="TertiaryIcon"/> is
-/// <see langword="null"/>, and the remaining two buttons then share the
-/// full width of the row. A <see langword="null"/> foreground on the
-/// secondary or tertiary button keeps the foreground of the button style.
-/// </para>
-/// <para>
-/// The visual structure lives in the default
-/// <see cref="ControlTemplate"/> (Themes/Generic.xaml) and can be replaced
-/// by the consumer. A replacement template should name its secondary and
-/// tertiary buttons <c>PART_SecondaryButton</c> and
-/// <c>PART_TertiaryButton</c> so the foreground properties keep working.
+/// A replacement template should name its secondary and tertiary buttons
+/// <c>PART_SecondaryButton</c> and <c>PART_TertiaryButton</c> so the foreground
+/// properties keep working.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -180,9 +171,9 @@ namespace Quaply.Ui.Views.Molecules;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the icon of the tertiary, icon-only button. The button is
-        collapsed while this is <see langword="null"/>. The default is
-        <see langword="null"/>.
+        Gets or sets the icon of the tertiary, icon-only button. The default is
+        <see langword="null"/>, which collapses the button; the other two buttons
+        then share the full width of the row.
         </summary>
         """
 )]

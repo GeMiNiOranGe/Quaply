@@ -5,7 +5,7 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a primary text and an optional secondary text.
+/// A control that displays primary text and optional secondary text.
 /// </summary>
 ///
 /// <remarks>
@@ -13,10 +13,6 @@ namespace Quaply.Ui.Views.Molecules;
 /// The secondary text is hidden by default. Setting <see cref="SecondaryText"/>
 /// does not make it visible automatically; visibility is controlled independently
 /// through <see cref="IsSecondaryTextVisible"/>.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>

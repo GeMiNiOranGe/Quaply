@@ -9,8 +9,8 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Atoms;
 
 /// <summary>
-/// A presentational atom that displays a main content area beside a pane
-/// that is shown inline or as an overlay.
+/// A control that displays a main content area beside a pane that is shown
+/// inline or as an overlay.
 /// </summary>
 ///
 /// <remarks>
@@ -24,9 +24,7 @@ namespace Quaply.Ui.Views.Atoms;
 /// The pane is shown as an overlay when the control is narrower than
 /// <see cref="OverlayBreakpoint"/>, or when it cannot fit
 /// <see cref="MinContentLength"/> plus <see cref="MinPaneLength"/>. The
-/// result is exposed through <see cref="IsPaneOverlay"/>, which is computed
-/// by the control: read it with a one-way binding or push it with
-/// <c>Mode=OneWayToSource</c>, never set it directly.
+/// control exposes the result through <see cref="IsPaneOverlay"/>.
 /// </para>
 /// <para>
 /// Inline, the pane is visible while <see cref="IsPaneOpen"/> or
@@ -39,8 +37,7 @@ namespace Quaply.Ui.Views.Atoms;
 /// <para>
 /// When <see cref="IsPaneEmpty"/> becomes true, or <see cref="IsPanePinned"/>
 /// becomes false, an empty and unpinned pane closes itself by clearing
-/// <see cref="IsPaneOpen"/>. Its binding default is one-way; use a two-way
-/// binding when the consumer needs to receive that change.
+/// <see cref="IsPaneOpen"/>.
 /// </para>
 /// <para>
 /// The control has no commands. To close the pane, set
@@ -50,25 +47,22 @@ namespace Quaply.Ui.Views.Atoms;
 /// consumer decides whether closing also clears <see cref="IsPanePinned"/>.
 /// </para>
 /// <para>
-/// While an overlay is visible, <see cref="ScrimBrush"/> paints a layer
-/// between the content and the pane. The layer blocks interaction with the
-/// content. It is optional: without a brush, no layer is shown.
+/// While an overlay is visible, the optional <c>PART_Scrim</c> template part
+/// is shown as a layer between the content and the pane. The layer blocks
+/// interaction with the content.
 /// </para>
 /// <para>
-/// Inline, the pane can be resized with the handle between the areas, unless
-/// <see cref="MaxPaneLength"/> is not greater than
-/// <see cref="MinPaneLength"/>. The pane width is
-/// <see cref="PaneLength"/> clamped between <see cref="MinPaneLength"/> and
-/// <see cref="MaxPaneLength"/>, and never takes more room than leaves
-/// <see cref="MinContentLength"/> to the content. The width is not modified
-/// by clamping, so it is restored when the control grows again.
+/// Inline, the pane can be resized with the handle between the areas, except
+/// when <see cref="MaxPaneLength"/> does not exceed
+/// <see cref="MinPaneLength"/>. The pane width is <see cref="PaneLength"/>
+/// clamped between <see cref="MinPaneLength"/> and <see cref="MaxPaneLength"/>,
+/// and never takes more room than leaves <see cref="MinContentLength"/>
+/// to the content.
 /// </para>
 /// <para>
-/// The visual structure lives in the default
-/// <see cref="ControlTemplate"/> (Themes/Generic.xaml) and can be replaced
-/// by the consumer. A replacement template must keep the parts named by
-/// <see cref="TemplatePartAttribute"/>, and a three-column
-/// <see cref="Grid"/> for <c>PART_LayoutRoot</c>.
+/// A replacement template must keep the parts named by
+/// <see cref="TemplatePartAttribute"/>, and a three-column <see cref="Grid"/>
+/// for <c>PART_LayoutRoot</c>.
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -78,8 +72,10 @@ namespace Quaply.Ui.Views.Atoms;
 ///   IsPaneOpen="{Binding IsSummaryOpen, Mode=TwoWay}"
 ///   MinPaneLength="400"
 ///   OverlayBreakpoint="1120"
-///   PanePlacement="Right"&gt;
+///   PanePlacement="Right"
+/// &gt;
 ///   &lt;ListView ItemsSource="{Binding Items}" /&gt;
+///
 ///   &lt;atoms:SplitView.PaneContent&gt;
 ///     &lt;TextBlock Text="{Binding SummaryText}" /&gt;
 ///   &lt;/atoms:SplitView.PaneContent&gt;
@@ -148,10 +144,10 @@ namespace Quaply.Ui.Views.Atoms;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets whether the pane is requested to be open. The control
-        clears it when it closes the pane itself. The default is
-        <see langword="false"/>. Use a two-way binding if the consumer needs
-        to receive control-initiated changes.
+        Gets or sets whether the pane is requested to be open. The default is
+        <see langword="false"/>. The control clears it when it closes the pane
+        itself; use a two-way binding if the consumer needs to receive that
+        change.
         </summary>
         """
 )]
@@ -166,8 +162,9 @@ namespace Quaply.Ui.Views.Atoms;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets whether the pane is displayed as an overlay instead of
-        inline. The control computes it; do not set it directly. The default
-        is <see langword="false"/>.
+        inline. The default is <see langword="false"/>. The control computes
+        it, so do not set it directly: read it with a one-way binding or push
+        it with <c>Mode=OneWayToSource</c>.
         </summary>
         """
 )]
@@ -215,7 +212,8 @@ namespace Quaply.Ui.Views.Atoms;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the largest inline pane width. The default is
-        <see cref="double.PositiveInfinity"/>.
+        <see cref="double.PositiveInfinity"/>. <see cref="double.NaN"/> is
+        treated as no limit.
         </summary>
         """
 )]
@@ -262,8 +260,7 @@ namespace Quaply.Ui.Views.Atoms;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the control width below which the pane becomes an overlay.
-        <see cref="double.NaN"/> disables the breakpoint. The default is
-        <see cref="double.NaN"/>.
+        The default is <see cref="double.NaN"/>, which disables the breakpoint.
         </summary>
         """
 )]
@@ -278,9 +275,9 @@ namespace Quaply.Ui.Views.Atoms;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the overlay pane width. <see cref="double.NaN"/> or a
-        value that is not positive means the inline pane width. The default is
-        <see cref="double.NaN"/>.
+        Gets or sets the overlay pane width. The default is
+        <see cref="double.NaN"/>, which uses the inline pane width, as does a
+        value that is not positive.
         </summary>
         """
 )]
@@ -296,10 +293,12 @@ namespace Quaply.Ui.Views.Atoms;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets or sets the requested inline pane width. The control updates it
-        when the pane is resized. <see cref="double.NaN"/> or a value that is
-        not positive means <see cref="MinPaneLength"/>. The default is
-        <see cref="double.NaN"/>.
+        Gets or sets the requested inline pane width. The default is
+        <see cref="double.NaN"/>, which uses <see cref="MinPaneLength"/>, as
+        does a value that is not positive. The property binds two-way by
+        default, and the control updates it when the pane is resized. Clamping
+        to the pane limits does not change it, so the requested width is
+        restored when the control grows again.
         </summary>
         """
 )]
@@ -342,6 +341,7 @@ public partial class SplitView : ContentControl
 
     // --- Lifecycle -----------------------------------------------------------
 
+    /// <inheritdoc/>
     public override void OnApplyTemplate()
     {
         base.OnApplyTemplate();

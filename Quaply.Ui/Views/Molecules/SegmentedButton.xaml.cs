@@ -10,34 +10,21 @@ using Wpf.Ui.Controls;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays 2-3 mutually exclusive buttons in
-/// a single row.
+/// A control that displays 2-3 mutually exclusive buttons in a single row.
 /// </summary>
 ///
 /// <remarks>
 /// <para>
 /// The control does not decide what a selection means; it only reports the
-/// clicked value through <see cref="SelectedValue"/> and
-/// <see cref="Command"/>. For more options use ComboBox or DropDownButton.
+/// clicked value through <see cref="SelectedValue"/> and <see cref="Command"/>.
+/// It supports at most three items; more throw an
+/// <see cref="InvalidOperationException"/>. For more options use ComboBox or
+/// DropDownButton.
 /// </para>
 /// <para>
-/// <see cref="SelectedValue"/> binds two-way by default. The frame's fill
-/// comes from <see cref="Control.Background"/>, which the default style sets
-/// to a theme brush. The space between the frame and the segments comes from
-/// <see cref="Control.Padding"/> (<c>2</c> by default) and the gap between
-/// segments from <see cref="ItemSpacing"/> (<c>2</c> by default). The space
-/// inside each segment comes from <see cref="ItemPadding"/>, which together
-/// with the font decides the height of the control.
-/// </para>
-/// <para>
-/// The corner radius of the segments comes from <see cref="ItemCornerRadius"/>
-/// (<c>4</c> by default). The frame's radius is derived from it plus
-/// the padding and is exposed read-only as <see cref="FrameCornerRadius"/>,
-/// so corners stay concentric.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
+/// The frame's fill comes from <see cref="Control.Background"/>, which the
+/// default style sets to a theme brush. The space between the frame and the
+/// segments comes from <see cref="Control.Padding"/> (<c>2</c> by default).
 /// </para>
 ///
 /// <para><b>Example</b></para>
@@ -79,7 +66,8 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the space between the content of a segment and its edge.
-        The default is <c>16,6,16,7</c>.
+        The default is <c>16,6,16,7</c>. Together with the font it decides the
+        height of the control.
         </summary>
         """
 )]
@@ -110,7 +98,7 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the value of the selected segment. The default is
-        <see langword="null"/>.
+        <see langword="null"/>. The property binds two-way by default.
         </summary>
         """
 )]
@@ -124,7 +112,8 @@ namespace Quaply.Ui.Views.Molecules;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the command executed with the clicked segment's value as
-        parameter. The default is <see langword="null"/>.
+        parameter. The default is <see langword="null"/>. It is not executed
+        when the clicked segment is already selected.
         </summary>
         """
 )]
@@ -171,9 +160,9 @@ namespace Quaply.Ui.Views.Molecules;
         """,
     PropertyXmlDocumentation = """
         <summary>
-        Gets the corner radius of the frame around the segments. It is the
-        segment radius plus the frame padding, so corners stay concentric. The
-        default is <c>6</c>.
+        Gets the corner radius of the frame around the segments. The default is
+        <c>6</c>. It is the segment radius plus the smallest side of the frame
+        padding, so corners stay concentric.
         </summary>
         """
 )]

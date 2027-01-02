@@ -5,17 +5,12 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Atoms;
 
 /// <summary>
-/// A presentational atom that displays a date and time relative to now.
+/// A label that displays a date and time relative to now.
 /// </summary>
 ///
 /// <remarks>
 /// <para>
-/// The full date and time is shown in a tooltip. The prefix is empty by
-/// default.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
+/// The full date and time is shown in a tooltip.
 /// </para>
 ///
 /// <para><b>Example</b></para>

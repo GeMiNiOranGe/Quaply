@@ -7,8 +7,8 @@ using Quaply.Ui.Foundations;
 namespace Quaply.Ui.Views.Atoms;
 
 /// <summary>
-/// A presentational atom that displays its <see cref="ContentPresenter.Content"/>
-/// with one of three templates, chosen by the available width.
+/// A control that displays its <see cref="ContentPresenter.Content"/> with
+/// one of three templates, chosen by the available width.
 /// </summary>
 ///
 /// <remarks>
@@ -26,11 +26,7 @@ namespace Quaply.Ui.Views.Atoms;
 /// the consumer is overwritten.
 /// </para>
 /// <para>
-/// The width is taken from <see cref="ReferenceWidth"/>. When it is
-/// <see cref="double.NaN"/>, the control measures itself, which requires it to
-/// be stretched and not placed in an auto-sized container, because its own
-/// content would then change its width. Nothing is displayed until a width
-/// greater than zero is known.
+/// Nothing is displayed until a width greater than zero is known.
 /// </para>
 /// <para>
 /// The control derives from <see cref="ContentPresenter"/>, so it has no
@@ -42,12 +38,14 @@ namespace Quaply.Ui.Views.Atoms;
 /// &lt;atoms:AdaptiveContent
 ///   Breakpoints="0;500;700"
 ///   Content="{Binding}"
-///   ReferenceWidth="{Binding ActualWidth, ElementName=Container}"&gt;
+///   ReferenceWidth="{Binding ActualWidth, ElementName=Container}"
+/// &gt;
 ///   &lt;atoms:AdaptiveContent.Compact&gt;
 ///     &lt;DataTemplate&gt;
 ///       &lt;Button Content="{Binding SummaryText}" /&gt;
 ///     &lt;/DataTemplate&gt;
 ///   &lt;/atoms:AdaptiveContent.Compact&gt;
+///
 ///   &lt;atoms:AdaptiveContent.Expanded&gt;
 ///     &lt;DataTemplate&gt;
 ///       &lt;TextBlock Text="{Binding DetailText}" /&gt;
@@ -115,7 +113,9 @@ namespace Quaply.Ui.Views.Atoms;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the width compared against <see cref="Breakpoints"/>. The
-        default is <see cref="double.NaN"/>, which measures the control itself.
+        default is <see cref="double.NaN"/>, which measures the control itself;
+        the control must then be stretched and not placed in an auto-sized
+        container, because its own content would change its width.
         </summary>
         """
 )]

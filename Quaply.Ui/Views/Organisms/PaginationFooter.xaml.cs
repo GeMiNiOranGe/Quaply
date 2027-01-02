@@ -7,8 +7,8 @@ using Quaply.Ui.Views.Molecules;
 namespace Quaply.Ui.Views.Organisms;
 
 /// <summary>
-/// A presentational organism that displays a summary text on the left and the
-/// page size selector with page navigation on the right.
+/// A control that displays summary text on the left and the page size selector
+/// with page navigation on the right.
 /// </summary>
 ///
 /// <remarks>
@@ -19,31 +19,12 @@ namespace Quaply.Ui.Views.Organisms;
 /// size, the page indicator text, the commands executed by the navigation
 /// buttons and the tooltips shown on them.
 /// </para>
-///
 /// <para>
 /// The control does not calculate pages, slice data or track the current page.
 /// Whether a navigation button is enabled is decided entirely by the
 /// <c>CanExecute</c> logic of <see cref="PreviousPageCommand"/> and
 /// <see cref="NextPageCommand"/>.
 /// </para>
-///
-/// <para>
-/// The secondary text is hidden by default. Setting <see cref="SecondaryText"/>
-/// does not make it visible automatically; visibility is controlled independently
-/// through <see cref="IsSecondaryTextVisible"/>.
-/// </para>
-///
-/// <para>
-/// The control does not provide any display text of its own. The navigation
-/// tooltips are empty unless the consumer sets <see cref="PreviousPageToolTip"/>
-/// and <see cref="NextPageToolTip"/>.
-/// </para>
-///
-/// <para>
-/// <see cref="PageSize"/> binds two-way by default, so the size chosen by the
-/// user flows back to the consumer without specifying <c>Mode=TwoWay</c>.
-/// </para>
-///
 /// <para>
 /// The control does not set its own <c>DataContext</c>, so bindings on its
 /// properties resolve against the consumer.
@@ -121,7 +102,9 @@ namespace Quaply.Ui.Views.Organisms;
     PropertyXmlDocumentation = """
         <summary>
         Gets or sets the currently selected page size. The default is
-        <see langword="null"/>, which means no page size is selected.
+        <see langword="null"/>, which means no page size is selected. The
+        property binds two-way by default, so the size chosen by the user flows
+        back to the consumer.
         </summary>
         """
 )]

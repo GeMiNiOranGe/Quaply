@@ -4,7 +4,7 @@ using Wpf.Ui.Controls;
 namespace Quaply.Ui;
 
 /// <summary>
-/// Interaction logic for MainWindow.xaml
+/// The application's main window.
 /// </summary>
 public partial class MainWindow : FluentWindow
 {

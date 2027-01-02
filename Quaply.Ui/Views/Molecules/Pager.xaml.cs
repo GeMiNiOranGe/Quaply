@@ -6,8 +6,7 @@ using DependencyPropertyGenerator;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays a text between previous and next
-/// buttons.
+/// A control that displays text between previous and next buttons.
 /// </summary>
 ///
 /// <remarks>

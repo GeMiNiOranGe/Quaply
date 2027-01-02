@@ -7,8 +7,8 @@ using Wpf.Ui.Controls;
 namespace Quaply.Ui.Views.Molecules;
 
 /// <summary>
-/// A presentational molecule that displays an optional icon, title,
-/// description and action area.
+/// A control that displays an optional icon, title, description and action
+/// area.
 /// </summary>
 ///
 /// <remarks>
@@ -20,10 +20,6 @@ namespace Quaply.Ui.Views.Molecules;
 /// <para>
 /// Every part is optional. An area whose value is empty or <see langword="null"/>
 /// is collapsed together with its spacing.
-/// </para>
-/// <para>
-/// The visual structure lives in the default <see cref="ControlTemplate"/>
-/// (Themes/Generic.xaml) and can be replaced by the consumer.
 /// </para>
 ///
 /// <para><b>Example</b></para>
