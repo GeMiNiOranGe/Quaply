@@ -35,9 +35,9 @@
   <shells:SplitScaffoldShell
     MaxWidth="{StaticResource PageMaxWidthTable}"
     IsPaneEmpty="{Binding IsPreviewEmpty}"
-    IsPaneOpen="{Binding IsPreviewPanelOpen}"
+    IsPaneOpen="{Binding IsPreviewPanelOpen, Mode=TwoWay}"
     IsPaneOverlay="{Binding IsPreviewOverlayMode, Mode=OneWayToSource}"
-    IsPanePinned="{Binding IsPreviewPanelPinned}"
+    IsPanePinned="{Binding IsPreviewPanelPinned, Mode=TwoWay}"
     OverlayBreakpoint="{StaticResource PreviewOverlayBreakpoint}"
     OverlayPaneLength="{StaticResource PreviewOverlayWidth}">
     <shells:SplitScaffoldShell.HeaderContent>

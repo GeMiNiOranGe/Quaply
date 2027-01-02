@@ -20,7 +20,8 @@ namespace Quaply.Ui.Views.Shells;
 /// <para>
 /// <see cref="HeaderContent"/> and <see cref="FooterContent"/> take no space
 /// while they are <see langword="null"/>. <see cref="IsPaneOpen"/> and
-/// <see cref="IsPanePinned"/> bind two-way by default.
+/// <see cref="IsPanePinned"/> bind one-way by default; use two-way bindings
+/// when the consumer needs to receive changes made by the pane.
 /// <see cref="IsPaneOverlay"/> is reported by the template (the pane switches
 /// to an overlay when the width is small), so bind it one-way-to-source. The
 /// inherited <see cref="Control.Padding"/> is the outer spacing of the whole
@@ -33,7 +34,7 @@ namespace Quaply.Ui.Views.Shells;
 ///
 /// <para><b>Example</b></para>
 /// <code>
-/// &lt;shells:SplitScaffoldShell IsPaneOpen="{Binding IsDetailOpen}"&gt;
+/// &lt;shells:SplitScaffoldShell IsPaneOpen="{Binding IsDetailOpen, Mode=TwoWay}"&gt;
 ///   &lt;shells:SplitScaffoldShell.HeaderContent&gt;
 ///     &lt;TextBlock Text="{Binding HeaderText}" /&gt;
 ///   &lt;/shells:SplitScaffoldShell.HeaderContent&gt;
@@ -94,26 +95,20 @@ namespace Quaply.Ui.Views.Shells;
     XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneEmptyProperty\"/>",
     GetterXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneEmpty\"/>"
 )]
-// Keep these separate: the nested SplitView writes IsPaneOpen and IsPanePinned
-// back to the shell (TwoWay), and computes IsPaneOverlay back to it
-// (OneWayToSource). AddOwner shares a property identifier, not values between
-// the two instances, and TemplateBinding only supports the shell-to-child flow.
-[DependencyProperty<bool>(
+[AddOwner<bool, SplitView>(
     "IsPaneOpen",
-    DefaultBindingMode = DefaultBindingMode.TwoWay,
     XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneOpenProperty\"/>",
-    PropertyXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneOpen\"/>"
+    GetterXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneOpen\"/>"
 )]
-[DependencyProperty<bool>(
+[AddOwner<bool, SplitView>(
     "IsPaneOverlay",
     XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneOverlayProperty\"/>",
-    PropertyXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneOverlay\"/>"
+    GetterXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPaneOverlay\"/>"
 )]
-[DependencyProperty<bool>(
+[AddOwner<bool, SplitView>(
     "IsPanePinned",
-    DefaultBindingMode = DefaultBindingMode.TwoWay,
     XmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPanePinnedProperty\"/>",
-    PropertyXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPanePinned\"/>"
+    GetterXmlDocumentation = "<inheritdoc cref=\"Quaply.Ui.Views.Atoms.SplitView.IsPanePinned\"/>"
 )]
 [AddOwner<double, SplitView>(
     "OverlayBreakpoint",

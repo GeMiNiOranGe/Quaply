@@ -39,8 +39,8 @@ namespace Quaply.Ui.Views.Atoms;
 /// <para>
 /// When <see cref="IsPaneEmpty"/> becomes true, or <see cref="IsPanePinned"/>
 /// becomes false, an empty and unpinned pane closes itself by clearing
-/// <see cref="IsPaneOpen"/>. Bind <see cref="IsPaneOpen"/> two-way (the
-/// default) so the consumer sees that change.
+/// <see cref="IsPaneOpen"/>. Its binding default is one-way; use a two-way
+/// binding when the consumer needs to receive that change.
 /// </para>
 /// <para>
 /// The control has no commands. To close the pane, set
@@ -75,7 +75,7 @@ namespace Quaply.Ui.Views.Atoms;
 /// <code>
 /// &lt;atoms:SplitView
 ///   IsPaneEmpty="{Binding IsSummaryEmpty}"
-///   IsPaneOpen="{Binding IsSummaryOpen}"
+///   IsPaneOpen="{Binding IsSummaryOpen, Mode=TwoWay}"
 ///   MinPaneLength="400"
 ///   OverlayBreakpoint="1120"
 ///   PanePlacement="Right"&gt;
@@ -141,7 +141,6 @@ namespace Quaply.Ui.Views.Atoms;
 [DependencyProperty<bool>(
     "IsPaneOpen",
     OnChanged = nameof(OnLayoutPropertyChanged),
-    DefaultBindingMode = DefaultBindingMode.TwoWay,
     XmlDocumentation = """
         <summary>
         Identifies the <see cref="IsPaneOpen"/> dependency property.
@@ -151,7 +150,8 @@ namespace Quaply.Ui.Views.Atoms;
         <summary>
         Gets or sets whether the pane is requested to be open. The control
         clears it when it closes the pane itself. The default is
-        <see langword="false"/>.
+        <see langword="false"/>. Use a two-way binding if the consumer needs
+        to receive control-initiated changes.
         </summary>
         """
 )]
@@ -174,7 +174,6 @@ namespace Quaply.Ui.Views.Atoms;
 [DependencyProperty<bool>(
     "IsPanePinned",
     OnChanged = nameof(OnIsPanePinnedChanged),
-    DefaultBindingMode = DefaultBindingMode.TwoWay,
     XmlDocumentation = """
         <summary>
         Identifies the <see cref="IsPanePinned"/> dependency property.

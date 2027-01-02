@@ -22,7 +22,7 @@
             <atoms:SplitView
               Grid.Row="1"
               IsLightDismissEnabled="True"
-              IsPaneEmpty="{Binding IsPaneEmpty, RelativeSource={RelativeSource TemplatedParent}}"
+              IsPaneEmpty="{TemplateBinding IsPaneEmpty}"
               IsPaneOpen="{Binding IsPaneOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
               IsPaneOverlay="{Binding IsPaneOverlay, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWayToSource}"
               IsPanePinned="{Binding IsPanePinned, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
